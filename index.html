@@ -125,6 +125,39 @@ textarea{min-height:76px;resize:vertical}
 .tsel button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px solid var(--l);border-radius:12px;background:var(--b2);color:var(--t);font-size:14px;font-weight:600}
 @media(max-width:600px){header{position:static;padding:10px 14px;gap:8px 10px}.logo small{display:none}.who{flex:1 1 100%}.who input{flex:1;width:auto}.hsp{display:none}.hb{flex:1;justify-content:center}.sst{flex:1 1 100%;white-space:normal;order:5;justify-content:center}nav.tabs{padding:12px 14px 0}.app{padding:12px 14px 24px}.vhd h2{font-size:20px}.v3{height:min(62vh,440px)}.inf{grid-template-columns:105px 1fr}.vtb{left:8px;right:8px;top:8px;gap:4px}.vtb button{height:30px;padding:0 9px;font-size:12px}.vtb .sp{display:none}.vtb .add{order:-1;flex:1 1 100%;height:38px;font-size:14px}.vtb .vlab{font-size:12px}.v3{height:min(66vh,480px)}}
 .tsel button svg{width:64px;height:34px;color:var(--b)}.tsel button.sel{background:var(--b);border-color:var(--b);color:#fff}.tsel button.sel svg{color:#fff}
+/* ===== Handy-Ansicht (automatisch bei schmalem Bildschirm, z. B. iPhone 14) ===== */
+.mbar{display:none}
+body.mob{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body.mob header{position:sticky;padding:8px 12px calc(8px) 12px;padding-top:max(8px,env(safe-area-inset-top,0px));gap:6px 10px}
+body.mob .logo svg{width:32px;height:32px}body.mob .logo h1{font-size:17px}body.mob .logo small{display:none}
+body.mob .hsp,body.mob #saveB,body.mob #dirB{display:none}
+body.mob .who{flex:1 1 auto;font-size:13px}body.mob .who #whoT{font-size:13.5px}body.mob #logout{height:30px!important}
+body.mob .sst{flex:1 1 100%;order:5;justify-content:center;font-size:12px;padding:4px 10px}
+body.mob nav.tabs{display:none}
+body.mob .app{padding:10px 12px 16px;gap:12px}body.mob #setup{padding:10px 12px 0}
+body.mob .vhd h2{font-size:20px}body.mob .vhd{margin-bottom:10px}
+body.mob .v3c{margin:0 -12px 12px;border-radius:0;border-left:0;border-right:0}
+body.mob .v3{height:min(58svh,520px)}
+body.mob .vtb{left:8px;right:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;gap:5px;pointer-events:auto;scrollbar-width:none}body.mob .vtb::-webkit-scrollbar{display:none}
+body.mob .vtb button{flex:none;height:32px;padding:0 11px;font-size:13px}body.mob .vtb .sp,body.mob #addD{display:none}
+body.mob .vtb .vlab{flex:none;font-size:12px}
+body.mob .vft{padding:8px 10px;font-size:11.5px}
+body.mob .card{border-radius:16px;padding:14px}
+body.mob .vm{padding:14px}body.mob .vt b{font-size:17px}
+body.mob .dl{padding:12px 4px}body.mob .th{width:54px;height:54px}
+body.mob input,body.mob select,body.mob textarea{font-size:16px}
+body.mob .ov{align-items:flex-end;padding:0}
+body.mob .md{max-width:none;border-radius:20px 20px 0 0;max-height:92svh;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+body.mob .row>*{min-height:48px}
+body.mob .ts{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+body.mob .nb{height:52px}
+body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(14,20,34,.96);backdrop-filter:blur(10px);border-top:1px solid var(--l);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));align-items:flex-end}
+.mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--m);font-size:11px;padding:4px 0;min-height:52px;justify-content:center}
+.mbar button svg{width:24px;height:24px}.mbar button.on{color:var(--b);font-weight:700}
+.mbar .madd span{display:grid;place-items:center;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:#d93025;color:#fff;font-size:30px;font-weight:600;line-height:1;box-shadow:0 6px 18px rgba(217,48,37,.45);border:3px solid var(--bg)}
+.mbar .madd{color:#ff8f86;font-weight:600}.mbar .madd.on span{background:var(--wn);color:#1a1400;box-shadow:0 6px 18px rgba(251,191,36,.4)}.mbar .madd.dis{opacity:.45}
+.mbar .msave{color:#4ade80;font-weight:600}.mbar .msave.pend svg{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
 </style>
 </head>
 <body data-v="list">
@@ -175,6 +208,13 @@ textarea{min-height:76px;resize:vertical}
 </div>
 </div>
 
+<nav id="mbar" class="mbar">
+<button data-m="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>Fahrzeuge</button>
+<button data-m="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Verlauf</button>
+<button data-m="add" class="madd"><span>+</span>Schaden</button>
+<button data-m="save" class="msave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Speichern</button>
+<button data-m="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h6l2 2h10v10H3z"/></svg>Datei</button>
+</nav>
 <div id="ov" class="ov" hidden></div>
 <div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
 <div id="ts" class="ts" hidden></div>
@@ -212,7 +252,9 @@ function login(){const o=$('#login');o.hidden=false;const us=users();
  o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2><p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
  (us.length?'<label>Schon einmal angemeldet</label><div id="lus">'+us.map(u=>'<button type="button" class="chip" data-u="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+
  '<label>Vor- und Nachname *</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
- '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div></form>';
+ '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div>'+
+ '<p class="k" style="margin-top:14px">Neues Gerät? Zuerst '+(FSD?'<button type="button" class="lnk" id="lld">Speicherordner laden</button>':'<button type="button" class="lnk" id="lld">Datei öffnen</button>')+', damit dein Passwort bekannt ist.'+(Object.keys(DATA.fahrzeuge).length?' <span style="color:var(--ok)">Daten geladen.</span>':'')+'</p></form>';
+ $('#lld').onclick=()=>{o.hidden=true;const back=()=>{if(!me)login()};if(FSD){(oldDir?reconnect():pickFolder()).then(back)}else{$('#jsonIn').click();window.addEventListener('focus',()=>setTimeout(back,700),{once:true})}};
  const ok=x=>{const w=x.trim().split(/\s+/);return w.length>=2&&w.every(p=>/^[\p{L}][\p{L}'.-]+$/u.test(p))};
  const chk=()=>{const v=$('#lname').value;$('#lgo').disabled=!ok(v);$('#lhint').textContent=v.trim()&&!ok(v)?'Bitte Vor- und Nachnamen eingeben':''};
  $('#lname').oninput=chk;$('#lname').focus();
@@ -275,7 +317,7 @@ function merge(src){for(const k of KEYS){const s=src&&src[k];if(!s)continue;DATA
 function covers(j){for(const k of KEYS)for(const id in DATA[k]){const b=j[k]&&j[k][id];if(!b||(b.u||0)<(DATA[k][id].u||0))return false}return true}
 function touch(){dirty=true;changedAt=Date.now();render();status();clearTimeout(saveT);saveT=setTimeout(save,400)}
 const unsaved=()=>changedAt>exportedAt&&Object.keys(DATA.fahrzeuge).length>0;
-let dirH=null,oldDir=null,merged=new Set();
+let dirH=null,oldDir=null,merged=new Set(),restoreSnap=null;
 function status(msg,cls){const e=$('#sst');let t,c;const hm=x=>new Date(x).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
  if(msg){t=msg;c=cls}else if(localFail){t='Browser-Speicher gesperrt – bitte speichern';c='bad'}
  else if(unsaved()){t='Ungespeicherte Änderungen';c=''}
@@ -307,7 +349,7 @@ async function save(){
 const idb=(m,k,v)=>new Promise((res,rej)=>{try{const r=indexedDB.open('fahrzeug-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const s=r.result.transaction('kv',m==='get'?'readonly':'readwrite').objectStore('kv');const q=m==='get'?s.get(k):s.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 /* mehrere Stände zusammenführen; ist alles aus dem Browser enthalten, gilt der Stand als gespeichert */
 function takeAll(list){if(!list.length)return;const U={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};const keep=DATA;DATA=U;list.forEach(merge);DATA=keep;
- const cov=covers(U);merge(U);if(cov)exportedAt=Math.max(exportedAt,changedAt,1);else changedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});dirty=true;save();render();status()}
+ const cov=covers(U);merge(U);if(cov)exportedAt=Date.now();else changedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});dirty=true;save();render();status()}
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+'-'+z(d.getMinutes())+'-'+z(d.getSeconds())};
 const newName=()=>'Fahrzeugtracker_'+stamp()+'_'+(me||'').split(' ').pop().replace(/[^\p{L}0-9-]/gu,'')+'.'+FMT;
 async function fileBlob(){const enc=await encPayload();return FMT==='pdf'?new Blob([pdfBytes(enc)],{type:'application/pdf'}):new Blob([enc],{type:'application/json'})}
@@ -323,8 +365,8 @@ async function saveFile(){
  try{const r=await readFolder();const fresh=r.out.filter((_,i)=>!merged.has(r.names[i]));if(fresh.length){const keep=exportedAt;takeAll(fresh)}r.names.forEach(n=>merged.add(n));
   const name=newName(),fh=await dirH.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fileBlob());await w.close();
   exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});
-  let arch=0;try{const ad=await dirH.getDirectoryHandle('Archiv',{create:true});for(const n of r.names){if(n===name)continue;try{const f=await (await dirH.getFileHandle(n)).getFile();const ah=await ad.getFileHandle(n,{create:true});const aw=await ah.createWritable();await aw.write(f);await aw.close();await dirH.removeEntry(n);arch++}catch(e){}}}catch(e){}
-  merged=new Set([name]);status();render();toast('Gespeichert als „'+name+'“'+(arch?' · '+arch+' ältere Stände ins Archiv':''));
+  let arch=0;try{const ad=await dirH.getDirectoryHandle('Archiv',{create:true});const prev=[...r.names].sort().pop();for(const n of r.names){if(n===name||n===prev)continue;try{const f=await (await dirH.getFileHandle(n)).getFile();const ah=await ad.getFileHandle(n,{create:true});const aw=await ah.createWritable();await aw.write(f);await aw.close();await dirH.removeEntry(n);arch++}catch(e){}}}catch(e){}
+  merged=new Set([name,...(prev?[prev]:[])]);status();render();toast('Gespeichert als „'+name+'“'+(arch?' · '+arch+' ältere Stände ins Archiv':''));
  }catch(e){status('Nicht gespeichert','bad');toast('Speichern fehlgeschlagen: '+(e.message||e))}
 }
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -696,14 +738,16 @@ function render(){
  document.body.dataset.v=view==='veh'&&!hasV?'list':view;
  for(const s of['home','veh','log'])$('#s-'+s).hidden=rv!==s;
  for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.go===(view==='log'?'log':'list'));
- rSetup();rList();rTrash();if(rv==='veh')rVeh();else if(rv==='log')rLog();
+ rSetup();rList();rTrash();if(typeof mbarState==='function')mbarState();if(rv==='veh')rVeh();else if(rv==='log')rLog();
 }
 function rSetup(){
- const el=$('#setup');
- if(dirH||Object.keys(DATA.fahrzeuge).length&&!(FSD&&oldDir)){el.innerHTML='';return}
- el.innerHTML='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1 1 260px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner':'Schon gespeicherte Dateien?')+'</h2><p class="k" style="margin:0">'+
-  (FSD?'Wähle den Ordner, in dem die Fahrzeug-Tracker-Dateien liegen (z. B. auf dem Laufwerk). Beim Öffnen werden alle Stände darin geladen und zusammengeführt. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Öffne deine gespeicherte(n) PDF- oder JSON-Datei(en), dann ist alles wieder da. Mehrere auf einmal werden zusammengeführt.')+'</p></div>'+
-  (FSD&&oldDir?'<button class="g" data-fa="re">Ordner „'+esc(oldDir.name)+'“ laden</button>':'')+(FSD?'<button class="'+(oldDir?'s':'p')+'" data-fa="dir">'+(oldDir?'Anderen Ordner':'Ordner wählen')+'</button>':'')+'<button class="s" data-fa="open">Dateien öffnen</button></div>';
+ const el=$('#setup');let h='';
+ if(restoreSnap)h+='<div class="card setup" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#7a5a12"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">Ungespeicherte Änderungen gefunden</h2><p class="k" style="margin:0">Vom '+esc(fmt(restoreSnap.at))+' auf diesem Gerät, nie in eine Datei gespeichert. Wiederherstellen und danach speichern?</p></div><button class="g" data-fa="rs">Wiederherstellen</button><button class="s" data-fa="rx">Verwerfen</button></div>';
+ const empty=!Object.keys(DATA.fahrzeuge).length;
+ if(!dirH&&empty)h+='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap'+(h?';margin-top:10px':'')+'"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner laden':'Datei öffnen')+'</h2><p class="k" style="margin:0">'+
+  (FSD?'Das Programm lädt immer aus den Dateien im Speicherordner und führt alle Stände zusammen. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Öffne die neueste Fahrzeug-Tracker-Datei (PDF oder JSON), z. B. aus der Dateien-App. Mehrere auf einmal werden zusammengeführt. Nach Änderungen auf <b style="color:#4ade80">Speichern</b> tippen.')+'</p></div>'+
+  (FSD&&oldDir?'<button class="g" data-fa="re">Ordner „'+esc(oldDir.name)+'“ laden</button>':'')+(FSD?'<button class="'+(oldDir?'s':'p')+'" data-fa="dir">'+(oldDir?'Anderen Ordner':'Ordner wählen')+'</button>':'')+'<button class="'+(FSD?'s':'p')+'" data-fa="open">Datei öffnen</button></div>';
+ el.innerHTML=h;
 }
 function fileModal(){
  modal('<h2>Datei</h2><p class="k">'+(dirH?'Speicherordner: <b style="color:var(--t)">„'+esc(dirH.name)+'“</b>. Jedes „Speichern“ legt dort eine neue Datei an, ältere Stände kommen in „Archiv“.':FSD?'Noch kein Speicherordner. Beim ersten „Speichern“ wählst du ihn aus.':'Am Handy lädt „Speichern“ jedes Mal eine neue Datei herunter. Zum Laden öffnest du sie hier, auch mehrere auf einmal.')+'</p>'+
@@ -715,7 +759,7 @@ function fileModal(){
  $('#fmt').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;FMT=b.dataset.fmt;try{localStorage.setItem('ft_fmt',FMT)}catch(x){}$('#fmt').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const a=b.dataset.fa;if(a!=='open')close();
- if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect()});
+ if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect();else if(a==='rs'&&restoreSnap){try{const j=JSON.parse(restoreSnap.txt);restoreSnap=null;merge(j);changedAt=Date.now();dirty=true;save();render();status();toast('Wiederhergestellt – bitte speichern')}catch(x){restoreSnap=null;render()}}else if(a==='rx'){restoreSnap=null;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});render();status()}});
 const ruefe=v=>[v.funk,...(v.funkHist||[]).map(h=>h.alt)].filter(Boolean).join(' ');
 function vCard(v){const ds=dOf(v.id);const o=ds.filter(d=>d.status==='o');const ohne=o.filter(d=>!d.sm).length;
  return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,TYP[v.typ]].filter(Boolean).join(' · '))+'</span><div class="vbs">'+
@@ -758,8 +802,8 @@ function rLog(){
 /* ================= Dialoge ================= */
 function modal(h,cls){const o=$('#ov');o.innerHTML='<div class="md '+(cls||'')+'">'+h+'</div>';o.hidden=false;hydrate(o)}
 function close(){$('#ov').hidden=true;$('#ov').innerHTML='';if(T3.tmp){T3.tmp=null;buildPins()}if(T3.add)setAdd(false)}
-function setAdd(on){if(on&&!needName())return;T3.add=!!on;$('#v3').classList.toggle('adding',T3.add);const b=$('#addD');if(b){b.textContent=T3.add?'Abbrechen':'+ Schaden hinzufügen';b.classList.toggle('on',T3.add)}hint()}
-function hint(){const v=DATA.fahrzeuge[cur],tr=v&&v.trash,touchy=matchMedia('(pointer:coarse)').matches;$('#vhint').innerHTML=tr?'Nur Ansicht – Fahrzeug liegt im Löschordner':T3.add?'<b style="color:var(--wn)">'+(touchy?'Tippe':'Klicke')+' jetzt genau auf die beschädigte Stelle</b>':(touchy?'Wischen':'Ziehen')+' = drehen · Schaden eintragen: <b style="color:var(--t)">„+ Schaden hinzufügen“</b>';$('#addD').hidden=!!tr}
+function setAdd(on){if(on&&!needName())return;T3.add=!!on;if(typeof mbarState==='function')mbarState();$('#v3').classList.toggle('adding',T3.add);const b=$('#addD');if(b){b.textContent=T3.add?'Abbrechen':'+ Schaden hinzufügen';b.classList.toggle('on',T3.add)}hint()}
+function hint(){const v=DATA.fahrzeuge[cur],tr=v&&v.trash,touchy=matchMedia('(pointer:coarse)').matches;$('#vhint').innerHTML=tr?'Nur Ansicht – Fahrzeug liegt im Löschordner':T3.add?'<b style="color:var(--wn)">'+(touchy?'Tippe':'Klicke')+' jetzt genau auf die beschädigte Stelle</b>':(touchy?'Wischen':'Ziehen')+' = drehen · Schaden eintragen: <b style="color:var(--t)">'+(document.body.classList.contains('mob')?'unten „+ Schaden“':'„+ Schaden hinzufügen“')+'</b>';$('#addD').hidden=!!tr}
 $('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')close()});
 $('#ov').addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.querySelector('.big');if(b)b.remove();else if(!$('#ov').hidden)close()}});
@@ -874,11 +918,19 @@ $('#dlist').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.
 $('#pins').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.schaeden[p.dataset.d];if(d)detail(d)}};
 document.querySelector('.vtb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addD')return setAdd(!T3.add);if(b.dataset.view)goTo(VIEWS[b.dataset.view])};
 matchMedia('(min-width:900px)').addEventListener('change',render);
-init3d();status();render();showWho();if(!me)login();
-(async()=>{try{const t=await idb('get','data');if(t){merge(JSON.parse(t));savedAt=Date.now()}changedAt=(await idb('get','chg'))||0;exportedAt=(await idb('get','exp'))||0}catch(e){}
+const mq=matchMedia('(max-width:760px)');const setMob=()=>{document.body.classList.toggle('mob',mq.matches);render();resize3()};mq.addEventListener('change',setMob);setMob();
+$('#mbar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+ if(m==='list'){if(view==='veh'||view==='log')go('list');else go('list')}else if(m==='log')go('log');else if(m==='save')saveFile();else if(m==='file')fileModal();
+ else if(m==='add'){const v=DATA.fahrzeuge[cur];if(!v||view!=='veh'&&!wide()){toast('Erst ein Fahrzeug antippen');return}if(v.trash){toast('Fahrzeug liegt im Löschordner');return}setAdd(!T3.add)}};
+function mbarState(){const b=$('#mbar');if(!b)return;b.querySelectorAll('[data-m]').forEach(x=>{const m=x.dataset.m;x.classList.toggle('on',m==='list'?view!=='log':m==='log'?view==='log':m==='add'?!!T3.add:false)});
+ const v=DATA.fahrzeuge[cur];b.querySelector('.madd').classList.toggle('dis',!(v&&!v.trash&&view==='veh'));b.querySelector('.msave').classList.toggle('pend',unsaved())}
+init3d();status();render();showWho();
+(async()=>{let snap=null,chg=0,exp=0;try{snap=await idb('get','data');chg=(await idb('get','chg'))||0;exp=(await idb('get','exp'))||0}catch(e){}
+ if(snap&&chg>exp){restoreSnap={txt:snap,at:chg}}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
- status();render();if(!FSD)return;try{const h=await idb('get','dir');if(!h)return;oldDir=h;
- if((await h.queryPermission({mode:'readwrite'}))==='granted'){dirH=h;await loadFolder(true)}render()}catch(e){}})();
+ status();render();if(FSD){try{const h=await idb('get','dir');if(h){oldDir=h;
+  if((await h.queryPermission({mode:'readwrite'}))==='granted'){dirH=h;await loadFolder(true)}}}catch(e){}}
+ if(!me)login();render()})();
 }
 </script>
 </body>

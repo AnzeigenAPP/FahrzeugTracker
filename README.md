@@ -12,8 +12,9 @@ Vor- und Nachname. Beim ersten Mal legt jeder ein persönliches Passwort fest, d
 
 Die Seite selbst enthält **keine Daten**. Gespeichert wird über den grünen Button **Speichern** als PDF (lesbare Übersicht, Daten verschlüsselt im Anhang) oder als JSON. Fotos sind enthalten.
 
-- **PC (Edge/Chrome):** Einmal einen Speicherordner wählen, z. B. auf dem Laufwerk. Jedes Speichern legt dort eine **neue** Datei an. Beim Öffnen werden alle Stände im Ordner gelesen und zusammengeführt, ältere Stände wandern in den Unterordner `Archiv`. So geht nichts kaputt, wenn mehrere gleichzeitig arbeiten.
-- **Handy:** Über **Datei → Dateien öffnen** laden (mehrere werden zusammengeführt). **Speichern** lädt jeweils eine neue Datei herunter.
+- **PC (Edge/Chrome):** Einmal einen Speicherordner wählen, z. B. auf dem Laufwerk oder einem synchronisierten Cloud-Ordner. Jedes Speichern legt dort eine **neue** Datei an. Beim Öffnen werden alle Stände im Ordner gelesen und zusammengeführt. Im Ordner bleiben die neueste und die vorherige Datei, ältere wandern in `Archiv`. So geht nichts kaputt, wenn mehrere gleichzeitig arbeiten.
+- **Handy:** Die Seite schaltet automatisch auf eine Handy-Ansicht mit Leiste unten. Beim Start die neueste Datei öffnen (mehrere werden zusammengeführt). **Speichern** lädt jeweils eine neue Datei herunter.
+- Geladen wird immer aus den Dateien. Der Browser hält nur eine Notfall-Kopie ungespeicherter Änderungen und fragt dann, ob sie wiederhergestellt werden sollen.
 - **iPhone:** Seite über Teilen → „Zum Home-Bildschirm“ hinzufügen.
 
 **Datendateien (PDF/JSON) niemals in dieses Repository hochladen.** Sie enthalten Kennzeichen, Namen und Fotos. Die Datei `.gitignore` verhindert das.
