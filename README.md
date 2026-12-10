@@ -8,14 +8,17 @@ Schäden an Funkstreifenwagen (Mercedes-Benz Vito, Ford S-Max) an einem drehbare
 
 Vor- und Nachname. Beim ersten Mal legt jeder ein persönliches Passwort fest, danach wird es bei jeder Anmeldung abgefragt. Löschen ist zusätzlich durch ein Lösch-Passwort geschützt.
 
-## Speichern
+## Speichern und Laden
 
-Die Seite selbst enthält **keine Daten**. Gespeichert wird über den grünen Button **Speichern** als PDF (lesbare Übersicht, Daten verschlüsselt im Anhang) oder als JSON. Fotos sind enthalten.
+Alles läuft lokal im Browser, es gibt keinen Server und keine automatische Synchronisation. Die Seite selbst enthält **keine Daten**.
 
-- **PC (Edge/Chrome):** Einmal einen Speicherordner wählen, z. B. auf dem Laufwerk oder einem synchronisierten Cloud-Ordner. Jedes Speichern legt dort eine **neue** Datei an. Beim Öffnen werden alle Stände im Ordner gelesen und zusammengeführt. Im Ordner bleiben die neueste und die vorherige Datei, ältere wandern in `Archiv`. So geht nichts kaputt, wenn mehrere gleichzeitig arbeiten.
-- **Handy:** Die Seite schaltet automatisch auf eine Handy-Ansicht mit Leiste unten. Beim Start die neueste Datei öffnen (mehrere werden zusammengeführt). **Speichern** lädt jeweils eine neue Datei herunter.
-- Geladen wird immer aus den Dateien. Der Browser hält nur eine Notfall-Kopie ungespeicherter Änderungen und fragt dann, ob sie wiederhergestellt werden sollen.
-- **iPhone:** Seite über Teilen → „Zum Home-Bildschirm“ hinzufügen.
+1. **Laden:** Beim Start die neueste Fahrzeug-Tracker-PDF laden. Mehrere PDFs auf einmal werden zusammengeführt.
+2. Arbeiten: Fahrzeuge und Schäden eintragen.
+3. **Speichern:** Das lädt eine **neue** PDF herunter, z. B. `Fahrzeugtracker_2026-12-10_23-06-58_Mustermann.pdf`. Die alte bleibt erhalten.
+
+Die PDF zeigt eine lesbare Schadensübersicht. Alle Daten und Fotos stecken verschlüsselt als Anhang darin, daraus lädt der Tracker wieder. Haben zwei Kollegen parallel gespeichert, einfach beide PDFs zusammen laden: Sie werden pro Fahrzeug und Schaden zusammengeführt.
+
+Auf dem Handy schaltet die Seite automatisch auf eine Handy-Ansicht. Der Browser hält nur eine Notfall-Kopie ungespeicherter Änderungen und fragt beim nächsten Öffnen, ob sie wiederhergestellt werden soll.
 
 **Datendateien (PDF/JSON) niemals in dieses Repository hochladen.** Sie enthalten Kennzeichen, Namen und Fotos. Die Datei `.gitignore` verhindert das.
 
