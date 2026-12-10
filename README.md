@@ -1,24 +1,22 @@
 # Fahrzeug Tracker
 
-Schäden an Funkstreifenwagen (Mercedes-Benz Vito, Ford S-Max) an einem drehbaren 3D-Modell im NRW-Dekor dokumentieren.
+Schäden an Funkstreifenwagen (Mercedes-Benz Vito, Ford S-Max) an einem drehbaren 3D-Modell im NRW-Dekor dokumentieren. Die Daten werden in PDF- oder JSON-Dateien gespeichert und lassen sich daraus wieder laden.
 
 **Öffnen:** https://anzeigenapp.github.io/FahrzeugTracker/ (am Handy oder am PC)
 
-## Die Datendatei
+## Anmelden
 
-Alle Fahrzeuge, Schäden und Fotos stehen in **einer Datei**: `Fahrzeugtracker-Daten.json`. Die Seite selbst enthält keine Daten.
+Vor- und Nachname. Beim ersten Mal legt jeder ein persönliches Passwort fest, danach wird es bei jeder Anmeldung abgefragt. Löschen ist zusätzlich durch ein Lösch-Passwort geschützt.
 
-**Am PC (Microsoft Edge oder Google Chrome)**
-1. Beim ersten Mal auf **Neue Datei anlegen** klicken (oder **Datei öffnen**, wenn es schon eine gibt) und die Datei z. B. auf dem Laufwerk ablegen.
-2. Ab dann lädt das Programm die Datei beim Öffnen und speichert jede Änderung sofort hinein. Beim nächsten Besuch reicht ein Klick auf „… öffnen“.
+## Speichern
 
-**Am Handy**
-1. Oben auf **Datendatei** → **Datei öffnen** und die `Fahrzeugtracker-Daten.json` auswählen, z. B. aus Dateien/Downloads oder einem Mail-Anhang.
-2. Nach Änderungen erscheint der Hinweis „Änderungen sind noch nicht in der Datendatei“ → **Datei herunterladen**.
+Die Seite selbst enthält **keine Daten**. Gespeichert wird über den grünen Button **Speichern** als PDF (lesbare Übersicht, Daten verschlüsselt im Anhang) oder als JSON. Fotos sind enthalten.
 
-Beim Öffnen wird der Inhalt mit dem zusammengeführt, was schon im Browser liegt. Es geht nichts verloren. Zusätzlich hält jeder Browser eine eigene Kopie.
+- **PC (Edge/Chrome):** Einmal einen Speicherordner wählen, z. B. auf dem Laufwerk. Jedes Speichern legt dort eine **neue** Datei an. Beim Öffnen werden alle Stände im Ordner gelesen und zusammengeführt, ältere Stände wandern in den Unterordner `Archiv`. So geht nichts kaputt, wenn mehrere gleichzeitig arbeiten.
+- **Handy:** Über **Datei → Dateien öffnen** laden (mehrere werden zusammengeführt). **Speichern** lädt jeweils eine neue Datei herunter.
+- **iPhone:** Seite über Teilen → „Zum Home-Bildschirm“ hinzufügen.
 
-**iPhone:** Seite über Teilen → „Zum Home-Bildschirm“ hinzufügen, sonst kann Safari die Browser-Kopie nach längerer Nichtnutzung löschen.
+**Datendateien (PDF/JSON) niemals in dieses Repository hochladen.** Sie enthalten Kennzeichen, Namen und Fotos. Die Datei `.gitignore` verhindert das.
 
 ## Technik
 

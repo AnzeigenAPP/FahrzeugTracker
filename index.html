@@ -24,8 +24,9 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#163f99
 .hsp{flex:1}
 .hb{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;white-space:nowrap}
 .hb:hover{background:rgba(255,255,255,.2)}
+.hb.save{background:#1f9d55;border-color:#1f9d55;font-weight:700}.hb.save:hover{background:#22b061}.hb.save.pend{box-shadow:0 0 0 3px rgba(74,222,128,.45);animation:sp 1.6s infinite}@keyframes sp{50%{box-shadow:0 0 0 6px rgba(74,222,128,.15)}}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}.who input{width:180px;height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,10,40,.25);color:#fff;font-size:14px}
-.who input::placeholder{color:#c9d8ff}
+.who #whoT{font-weight:600;font-size:14px}
 .sst{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 11px;border-radius:99px;background:rgba(0,10,40,.3);white-space:nowrap}
 .sst i{width:9px;height:9px;border-radius:50%;background:var(--wn)}.sst.ok i{background:var(--ok)}.sst.bad i{background:var(--r)}
 nav.tabs{display:flex;gap:6px;padding:14px 22px 0;max-width:1500px;margin:0 auto}
@@ -99,7 +100,8 @@ textarea{min-height:76px;resize:vertical}
 .vtb{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
 .vtb button{pointer-events:auto;height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(11,17,31,.72);backdrop-filter:blur(6px);color:var(--t);font-size:13px}
 .vtb button:hover{border-color:var(--b);color:#fff}
-.vtb .sp{flex:1}
+.vtb .sp{flex:1}.vtb .vlab{align-self:center;font-size:13px;font-weight:600;color:var(--m);padding:0 2px;pointer-events:none}.vtb .add{background:#d93025;border-color:#d93025;color:#fff;font-weight:700;height:38px;padding:0 16px;font-size:14px}.vtb .add.on{background:var(--wn);border-color:var(--wn);color:#1a1400}
+.v3.adding canvas{cursor:crosshair}.v3.adding .pn{pointer-events:none;opacity:.5}.v3.adding{box-shadow:inset 0 0 0 3px var(--wn)}
 .vft{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(8,12,22,.85));pointer-events:none;font-size:12.5px;color:var(--m)}
 .vft .flt{pointer-events:auto}
 .flt{display:flex;gap:6px;flex-wrap:wrap}
@@ -121,7 +123,7 @@ textarea{min-height:76px;resize:vertical}
 .big{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out}.big img{max-width:100%;max-height:100%;border-radius:8px}
 .tsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tsel button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px solid var(--l);border-radius:12px;background:var(--b2);color:var(--t);font-size:14px;font-weight:600}
-@media(max-width:600px){header{position:static;padding:10px 14px;gap:8px 10px}.logo small{display:none}.who{flex:1 1 100%}.who input{flex:1;width:auto}.hsp{display:none}.hb{flex:1;justify-content:center}.sst{flex:1 1 100%;white-space:normal;order:5;justify-content:center}nav.tabs{padding:12px 14px 0}.app{padding:12px 14px 24px}.vhd h2{font-size:20px}.v3{height:min(62vh,440px)}.inf{grid-template-columns:105px 1fr}}
+@media(max-width:600px){header{position:static;padding:10px 14px;gap:8px 10px}.logo small{display:none}.who{flex:1 1 100%}.who input{flex:1;width:auto}.hsp{display:none}.hb{flex:1;justify-content:center}.sst{flex:1 1 100%;white-space:normal;order:5;justify-content:center}nav.tabs{padding:12px 14px 0}.app{padding:12px 14px 24px}.vhd h2{font-size:20px}.v3{height:min(62vh,440px)}.inf{grid-template-columns:105px 1fr}.vtb{left:8px;right:8px;top:8px;gap:4px}.vtb button{height:30px;padding:0 9px;font-size:12px}.vtb .sp{display:none}.vtb .add{order:-1;flex:1 1 100%;height:38px;font-size:14px}.vtb .vlab{font-size:12px}.v3{height:min(66vh,480px)}}
 .tsel button svg{width:64px;height:34px;color:var(--b)}.tsel button.sel{background:var(--b);border-color:var(--b);color:#fff}.tsel button.sel svg{color:#fff}
 </style>
 </head>
@@ -132,8 +134,9 @@ textarea{min-height:76px;resize:vertical}
 <div><h1>Fahrzeug Tracker</h1><small>Schäden an Funkstreifenwagen dokumentieren</small></div>
 </div>
 <span class="hsp"></span>
-<label class="who" style="margin:0">Bearbeiter<input id="me" placeholder="Name / Kürzel" autocomplete="off"></label>
+<span class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="whoT">Nicht angemeldet</span><button class="hb" id="logout" style="height:32px;padding:0 10px;font-size:12.5px">Abmelden</button></span>
 <span class="sst" id="sst"><i></i><span id="sstT">Kein Ordner verbunden</span></span>
+<button class="hb save" id="saveB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Speichern</button>
 <button class="hb" id="dirB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg><span id="dirT">Datendatei</span></button>
 </header>
 <nav class="tabs" id="nav">
@@ -145,7 +148,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="app">
 <aside>
 <div class="sth"><h2>Fahrzeuge</h2><span class="k" id="vcount"></span></div>
-<div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Kennzeichen, Rufname, Wache" autocomplete="off"></div>
+<div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Kennzeichen oder Rufname" autocomplete="off"></div>
 <div id="vl"></div>
 <button class="nb" id="addV">+ Fahrzeug anlegen</button>
 <div id="trash"></div>
@@ -158,7 +161,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="vg">
 <div class="card v3c">
 <div class="v3" id="v3"><canvas id="cv"></canvas><div id="pins"></div>
-<div class="vtb"><button data-view="front">Vorne</button><button data-view="left">Links</button><button data-view="right">Rechts</button><button data-view="back">Hinten</button><button data-view="top">Oben</button><span class="sp"></span><button data-view="home">Zurücksetzen</button></div>
+<div class="vtb"><span class="vlab">Ansicht:</span><button data-view="front">Vorne</button><button data-view="left">Links</button><button data-view="right">Rechts</button><button data-view="back">Hinten</button><button data-view="top">Oben</button><button data-view="bottom">Unten</button><span class="sp"></span><button data-view="home">Zurücksetzen</button><button class="add" id="addD">+ Schaden hinzufügen</button></div>
 <div class="vft"><span id="vhint">Ziehen = drehen · <b style="color:var(--t)">Klick auf das Fahrzeug = Schaden markieren</b></span><div class="flt" id="vflt"></div></div>
 </div>
 </div>
@@ -173,9 +176,9 @@ textarea{min-height:76px;resize:vertical}
 </div>
 
 <div id="ov" class="ov" hidden></div>
+<div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
 <div id="ts" class="ts" hidden></div>
-<input type="file" id="jsonIn" hidden>
-<datalist id="wachen"></datalist>
+<input type="file" id="jsonIn" multiple hidden>
 
 <script>/**
  * @license
@@ -189,15 +192,45 @@ textarea{min-height:76px;resize:vertical}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const FN='Fahrzeugtracker-Daten.json';
-const FSA='showOpenFilePicker' in window&&'showSaveFilePicker' in window;
+let FMT='pdf';try{FMT=localStorage.getItem('ft_fmt')||'pdf'}catch(e){}
+const FSD='showDirectoryPicker' in window;
+const FNRE=/^Fahrzeugtracker.*\.(pdf|json)$/i;
 const KEYS=['fahrzeuge','schaeden','verlauf','einstellungen'];
-const WACHE_STD='PI 1 – Wache West',RUF_PRAEFIX='11';
+const RUF_PRAEFIX='11';
 let DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};
 let savedAt=0,localFail=false,fh=null,oldFh=null,lastMod=0,changedAt=0,exportedAt=0,dirty=false,saving=false,broken=false,saveT=null;
 let view='list',cur=null,filt={o:1,rep:0},trashOpen=false;
-let me='';try{me=localStorage.getItem('ft_name')||''}catch(e){}
-$('#me').value=me;$('#me').oninput=e=>{me=e.target.value.trim();try{localStorage.setItem('ft_name',me)}catch(x){}};
+let me='';try{me=sessionStorage.getItem('ft_me')||''}catch(e){}
+function showWho(){$('#whoT').textContent=me?me:'Nicht angemeldet';$('#logout').textContent=me?'Abmelden':'Anmelden'}
+const users=()=>{try{return JSON.parse(localStorage.getItem('ft_users')||'[]')}catch(e){return []}};
+const ukey=n=>'u:'+n.trim().toLowerCase().replace(/\s+/g,' ');
+const urec=n=>{const r=DATA.einstellungen[ukey(n)];return r&&!r.del&&r.hash?r:null};
+async function kdf(pw,salt){if(!(window.crypto&&crypto.subtle))return 'x:'+salt+pw.length;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const capN=x=>x.trim().replace(/\s+/g,' ').replace(/(^|[ -])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+function login(){const o=$('#login');o.hidden=false;const us=users();
+ o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2><p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
+ (us.length?'<label>Schon einmal angemeldet</label><div id="lus">'+us.map(u=>'<button type="button" class="chip" data-u="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+
+ '<label>Vor- und Nachname *</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
+ '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div></form>';
+ const ok=x=>{const w=x.trim().split(/\s+/);return w.length>=2&&w.every(p=>/^[\p{L}][\p{L}'.-]+$/u.test(p))};
+ const chk=()=>{const v=$('#lname').value;$('#lgo').disabled=!ok(v);$('#lhint').textContent=v.trim()&&!ok(v)?'Bitte Vor- und Nachnamen eingeben':''};
+ $('#lname').oninput=chk;$('#lname').focus();
+ if($('#lus'))$('#lus').onclick=e=>{const b=e.target.closest('[data-u]');if(b)pwStep(b.dataset.u)};
+ $('#lf').onsubmit=e=>{e.preventDefault();if(ok($('#lname').value))pwStep(capN($('#lname').value))}}
+function pwStep(n){const o=$('#login'),r=urec(n);
+ o.innerHTML='<form class="md" id="lf2" autocomplete="off" style="max-width:440px"><h2>'+(r?'Passwort':'Passwort festlegen')+'</h2><p class="k"><b style="color:var(--t)">'+esc(n)+'</b>'+(r?'':' meldet sich zum ersten Mal an. Lege dein persönliches Passwort fest (mind. 6 Zeichen). Du brauchst es bei jeder Anmeldung.')+'</p>'+
+ '<label>Passwort</label><input type="password" id="lp1" autocomplete="'+(r?'current-password':'new-password')+'">'+(r?'':'<label>Passwort wiederholen</label><input type="password" id="lp2" autocomplete="new-password">')+
+ '<div class="prev w" id="lh2"></div><div class="row"><button class="s" type="button" id="lback">Zurück</button><button class="p" id="lgo2" type="submit">'+(r?'Anmelden':'Festlegen und anmelden')+'</button></div>'+
+ (r?'':'<p class="k" style="margin-top:12px">Hast du schon ein Passwort, aber auf diesem Gerät noch keine Daten? Dann zuerst den Speicherordner oder deine Datei laden: <button type="button" class="lnk" id="lload">Daten laden</button></p>')+'</form>';
+ $('#lp1').focus();$('#lback').onclick=login;if($('#lload'))$('#lload').onclick=()=>{o.hidden=true;if(FSD)pickFolder().then(()=>login());else{$('#jsonIn').click();setTimeout(login,400)}};
+ $('#lf2').onsubmit=async e=>{e.preventDefault();const a=$('#lp1').value;
+  if(r){if(await kdf(a,r.salt)!==r.hash){$('#lh2').textContent='Falsches Passwort';$('#lp1').select();return}}
+  else{if(a.length<6){$('#lh2').textContent='Mindestens 6 Zeichen';return}if(a!==$('#lp2').value){$('#lh2').textContent='Passwörter stimmen nicht überein';return}
+   const salt=uid();DATA.einstellungen[ukey(n)]={id:ukey(n),name:n,salt,hash:await kdf(a,salt),at:Date.now(),u:Date.now()};me=n;touch();log(null,'Benutzer angelegt: '+n)}
+  const l=[n,...users().filter(u=>u!==n)].slice(0,8);try{localStorage.setItem('ft_users',JSON.stringify(l));sessionStorage.setItem('ft_me',n)}catch(x){}
+  me=n;o.hidden=true;o.innerHTML='';showWho();render()}}
+$('#logout').onclick=()=>{if(me){me='';try{sessionStorage.removeItem('ft_me')}catch(e){}if(T3.add)setAdd(false);showWho()}login()};
 
 const ST={o:{t:'Vorhanden',c:'#ff5a4e',bd:'n'},rep:{t:'Repariert',c:'#22a85a',bd:'ok'}};
 const TYP={vito:'Mercedes-Benz Vito',smax:'Ford S-Max'};
@@ -207,10 +240,12 @@ const ARTEN=['Kratzer','Delle','Lackschaden','Steinschlag','Riss / Bruch','Teil 
 const GR=['klein','mittel','groß'];
 const SIDES=['links','rechts'];
 const ZONES=['Stoßstange vorne','Front / Kühlergrill','Motorhaube','Frontscheibe','Dach','Sondersignalanlage (Dach)','Heckscheibe','Heckklappe','Stoßstange hinten',
- ...SIDES.flatMap(s=>['Scheinwerfer '+s,'Rückleuchte '+s,'Außenspiegel '+s,'Kotflügel vorne '+s,(s==='links'?'Fahrertür links':'Beifahrertür rechts'),'Tür hinten / Schiebetür '+s,'Seitenwand hinten '+s,'Schweller '+s,'Seitenscheibe vorne '+s,'Seitenscheibe hinten '+s,'Rad / Felge vorne '+s,'Rad / Felge hinten '+s]),'Innenraum','Unterboden','Sonstiges'];
+ ...SIDES.flatMap(s=>['Scheinwerfer '+s,'Rückleuchte '+s,'Außenspiegel '+s,'Kotflügel vorne '+s,(s==='links'?'Fahrertür links':'Beifahrertür rechts'),'Tür hinten / Schiebetür '+s,'Seitenwand hinten '+s,'Schweller '+s,'Seitenscheibe vorne '+s,'Seitenscheibe hinten '+s,'Rad / Felge vorne '+s,'Rad / Felge hinten '+s]),'Kennzeichen vorne','Kennzeichen hinten','Antenne vorne (Dach)','Antenne hinten (Dach)','Unterboden vorne','Unterboden Mitte','Unterboden hinten','Auspuff','Achse vorne','Achse hinten','Innenraum','Sonstiges'];
 
 const fmt=t=>t?new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
 const fdt=s=>{if(!s)return '–';const [y,m,d]=String(s).split('-');return d&&m&&y?d+'.'+m+'.'+y:s};
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fdtt=d=>fdt(d.date)+(d.time?', '+d.time+' Uhr':'');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const who=n=>n||'Unbekannt';
 function toast(t){const e=$('#ts');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)}
@@ -224,10 +259,12 @@ function normRuf(s){const raw=String(s||'').trim();if(!raw)return '';const t=raw
  return raw}
 const kzOk=k=>/^NRW \d-\d{1,5}$/.test(k);
 
-/* ================= Datendatei =================
-   Alles (inkl. Fotos) steht in einer Datei „Fahrzeugtracker-Daten.json“.
-   PC (Edge/Chrome): Datei wird verbunden, beim Öffnen geladen und bei jeder Änderung beschrieben.
-   Handy: Datei öffnen (merge) und nach Änderungen wieder herunterladen. Zusätzlich immer Kopie im Browser. */
+/* ================= Datendatei / Speicherordner =================
+   Jedes „Speichern“ legt eine NEUE Datei (PDF oder JSON) an, nichts wird überschrieben.
+   PC (Edge/Chrome): ein Speicherordner wird gemerkt; beim Öffnen werden alle Stände darin gelesen und zusammengeführt,
+   nach dem Speichern wandern die zusammengeführten älteren Stände in den Unterordner „Archiv“.
+   Handy: Dateien öffnen (auch mehrere, werden zusammengeführt), Speichern lädt eine neue Datei herunter.
+   Inhalt der Dateien inkl. Fotos und Benutzer-Passwörtern (nur als Hash) ist verschlüsselt (Basisschutz). */
 const all=k=>Object.values(DATA[k]).filter(x=>!x.del);
 const V=()=>all('fahrzeuge').filter(v=>!v.trash),TR=()=>all('fahrzeuge').filter(v=>v.trash),D=()=>all('schaeden'),L=()=>all('verlauf');
 function put(k,id,o){DATA[k][id]={...(DATA[k][id]||{}),...o,id,u:Date.now()};touch()}
@@ -237,50 +274,126 @@ function log(v,t){put('verlauf',uid(),{at:Date.now(),by:me,vid:v?v.id:null,kz:v?
 function merge(src){for(const k of KEYS){const s=src&&src[k];if(!s)continue;DATA[k]=DATA[k]||{};for(const id in s){const a=DATA[k][id],b=s[id];if(!a||(b.u||0)>(a.u||0))DATA[k][id]=b}}}
 function covers(j){for(const k of KEYS)for(const id in DATA[k]){const b=j[k]&&j[k][id];if(!b||(b.u||0)<(DATA[k][id].u||0))return false}return true}
 function touch(){dirty=true;changedAt=Date.now();render();status();clearTimeout(saveT);saveT=setTimeout(save,400)}
-const fileOutdated=()=>!fh&&changedAt>exportedAt&&(V().length||TR().length);
+const unsaved=()=>changedAt>exportedAt&&Object.keys(DATA.fahrzeuge).length>0;
+let dirH=null,oldDir=null,merged=new Set();
 function status(msg,cls){const e=$('#sst');let t,c;const hm=x=>new Date(x).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
- if(msg){t=msg;c=cls}else if(dirty||saving){t='Speichere …';c=''}else if(broken){t='Datendatei beschädigt';c='bad'}
- else if(fh){t='In „'+fh.name+'“ gespeichert '+hm(lastMod||Date.now());c='ok'}else if(localFail){t='Nicht gespeichert (Browser-Speicher gesperrt)';c='bad'}
- else if(fileOutdated()){t='Im Browser gespeichert · Datei nicht aktuell';c=''}
- else{t=savedAt?'Gespeichert '+hm(savedAt):'Bereit';c='ok'}
- e.className='sst '+(c||'');$('#sstT').textContent=t;$('#dirT').textContent=fh?fh.name:'Datendatei'}
-const payload=()=>JSON.stringify({app:'Fahrzeug Tracker',format:4,gespeichertAm:new Date().toISOString(),gespeichertVon:me,...DATA});
-async function readFh(){const f=await fh.getFile();return {f,txt:await f.text()}}
+ if(msg){t=msg;c=cls}else if(localFail){t='Browser-Speicher gesperrt – bitte speichern';c='bad'}
+ else if(unsaved()){t='Ungespeicherte Änderungen';c=''}
+ else if(exportedAt){t='Gespeichert '+hm(exportedAt)+(dirH?' · Ordner „'+dirH.name+'“':'');c='ok'}
+ else{t=dirH?'Ordner „'+dirH.name+'“':'Bereit';c='ok'}
+ e.className='sst '+(c||'');$('#sstT').textContent=t;$('#dirT').textContent='Datei';$('#saveB').classList.toggle('pend',unsaved())}
+/* ---- Verschlüsselung (AES-GCM, fester App-Schlüssel: schützt vor einfachem Mitlesen, nicht vor Profis) ---- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const unb64=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+let appKey=null;
+async function getKey(){if(appKey)return appKey;const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('Fahrzeug-Tracker|FuStW|v5|9f3c1a7e'),'PBKDF2',false,['deriveKey']);
+ return appKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('ft-salt-2026'),iterations:60000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const plain=()=>JSON.stringify({app:'Fahrzeug Tracker',format:4,gespeichertAm:new Date().toISOString(),gespeichertVon:me,...DATA});
+const payload=plain;
+async function encPayload(){const raw=new TextEncoder().encode(plain());
+ if(!(window.crypto&&crypto.subtle))return plain();
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await getKey(),raw));
+ return JSON.stringify({app:'Fahrzeug Tracker',format:5,verschluesselt:true,gespeichertAm:new Date().toISOString(),iv:b64(iv),daten:b64(ct)})}
+async function decObj(o){if(o&&o.verschluesselt&&o.daten){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await getKey(),unb64(o.daten));return JSON.parse(new TextDecoder().decode(pt))}return o}
+async function parseFile(f){const buf=new Uint8Array(await f.arrayBuffer());if(!buf.length)return {empty:true};
+ if(buf[0]===0x25&&buf[1]===0x50&&buf[2]===0x44&&buf[3]===0x46){const j=await pdfData(buf);if(!j)throw new Error('In dieser PDF stecken keine Fahrzeug-Tracker-Daten');return j}
+ const t=new TextDecoder().decode(buf);if(!t.trim())return {empty:true};return await decObj(JSON.parse(t))}
 async function save(){
  if(!dirty)return;
  if(saving){clearTimeout(saveT);saveT=setTimeout(save,500);return}
- saving=true;status();let err=null;
- if(fh&&!broken){try{const ex=await readFh();if(ex.txt.trim()&&ex.f.lastModified!==lastMod){const j=JSON.parse(ex.txt);if(j&&j.fahrzeuge)merge(j)}
-  const w=await fh.createWritable();dirty=false;await w.write(payload());await w.close();lastMod=(await fh.getFile()).lastModified;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{})}catch(e){err=e}}
- dirty=false;try{await idb('put','data',payload());await idb('put','chg',changedAt);savedAt=Date.now();localFail=false}catch(e){localFail=true}
- saving=false;
- if(err){if(err.name==='NotAllowedError'){oldFh=fh;fh=null}status('Datei nicht gespeichert','bad');toast('In die Datendatei konnte nicht gespeichert werden'+(err.name==='NotAllowedError'?' – bitte Datei neu öffnen.':': '+(err.message||err)))}else status();
- render();
+ saving=true;dirty=false;try{await idb('put','data',plain());await idb('put','chg',changedAt);savedAt=Date.now();localFail=false}catch(e){localFail=true}
+ saving=false;status();
 }
 const idb=(m,k,v)=>new Promise((res,rej)=>{try{const r=indexedDB.open('fahrzeug-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const s=r.result.transaction('kv',m==='get'?'readonly':'readwrite').objectStore('kv');const q=m==='get'?s.get(k):s.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
-/* Datei-Inhalt übernehmen: zusammenführen, nichts geht verloren */
-function takeIn(j){const cov=covers(j);merge(j);dirty=true;if(!cov)changedAt=Date.now();else if(!fh)exportedAt=Math.max(exportedAt,changedAt);idb('put','exp',exportedAt).catch(()=>{});render();status();save()}
-const TYPES=[{description:'Fahrzeug Tracker Daten',accept:{'application/json':['.json']}}];
-async function connectFile(h,isNew){
- try{if((await h.requestPermission({mode:'readwrite'}))!=='granted'){toast('Ohne Schreibrecht kann nicht in die Datei gespeichert werden');return}}catch(e){}
- fh=h;oldFh=h;broken=false;try{await idb('put','file',h)}catch(e){}
- if(isNew){dirty=true;await save();toast('Neue Datendatei „'+h.name+'“ angelegt');return}
- try{const ex=await readFh();lastMod=ex.f.lastModified;
-  if(ex.txt.trim()){let j;try{j=JSON.parse(ex.txt)}catch(e){broken=true;status();render();toast('Die Datei ist beschädigt. Es wird nichts überschrieben.');return}
-   if(!j||!j.fahrzeuge){fh=null;status();render();toast('Das ist keine Fahrzeug-Tracker-Datei');return}
-   takeIn(j)}else{dirty=true;save()}
-  toast('Daten aus „'+h.name+'“ geladen');
- }catch(e){fh=null;status();render();toast('Datei nicht lesbar: '+(e.message||e))}
+/* mehrere Stände zusammenführen; ist alles aus dem Browser enthalten, gilt der Stand als gespeichert */
+function takeAll(list){if(!list.length)return;const U={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};const keep=DATA;DATA=U;list.forEach(merge);DATA=keep;
+ const cov=covers(U);merge(U);if(cov)exportedAt=Math.max(exportedAt,changedAt,1);else changedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});dirty=true;save();render();status()}
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+'-'+z(d.getMinutes())+'-'+z(d.getSeconds())};
+const newName=()=>'Fahrzeugtracker_'+stamp()+'_'+(me||'').split(' ').pop().replace(/[^\p{L}0-9-]/gu,'')+'.'+FMT;
+async function fileBlob(){const enc=await encPayload();return FMT==='pdf'?new Blob([pdfBytes(enc)],{type:'application/pdf'}):new Blob([enc],{type:'application/json'})}
+async function readFolder(){const out=[],names=[];for await(const [name,h] of dirH.entries()){if(h.kind!=='file'||!FNRE.test(name))continue;try{const j=await parseFile(await h.getFile());if(j&&j.fahrzeuge){out.push(j);names.push(name)}}catch(e){}}return {out,names}}
+async function loadFolder(quiet){if(!dirH)return;try{const r=await readFolder();takeAll(r.out);r.names.forEach(n=>merged.add(n));if(!quiet)toast(r.names.length?r.names.length+' Stand/Stände aus „'+dirH.name+'“ geladen':'Ordner „'+dirH.name+'“ ist noch leer')}catch(e){toast('Ordner nicht lesbar: '+(e.message||e))}render();status()}
+async function pickFolder(){try{const h=await window.showDirectoryPicker({id:'fahrzeugtracker',mode:'readwrite'});if((await h.requestPermission({mode:'readwrite'}))!=='granted'){toast('Ohne Schreibrecht kann nicht gespeichert werden');return false}
+ dirH=h;oldDir=h;merged=new Set();try{await idb('put','dir',h)}catch(e){}await loadFolder();return true}catch(e){if(e.name!=='AbortError')toast('Ordner konnte nicht geöffnet werden: '+(e.message||e));return false}}
+async function reconnect(){if(!oldDir)return;try{if((await oldDir.requestPermission({mode:'readwrite'}))==='granted'){dirH=oldDir;merged=new Set();await loadFolder()}else toast('Zugriff nicht erlaubt')}catch(e){toast('Zugriff nicht möglich')}}
+async function saveFile(){
+ if(!needName())return;
+ if(!FSD){download(newName(),await fileBlob());exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();toast('Neue Datei heruntergeladen');return}
+ if(!dirH){if(oldDir){try{if((await oldDir.requestPermission({mode:'readwrite'}))==='granted'){dirH=oldDir}}catch(e){}}if(!dirH&&!(await pickFolder()))return}
+ try{const r=await readFolder();const fresh=r.out.filter((_,i)=>!merged.has(r.names[i]));if(fresh.length){const keep=exportedAt;takeAll(fresh)}r.names.forEach(n=>merged.add(n));
+  const name=newName(),fh=await dirH.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fileBlob());await w.close();
+  exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});
+  let arch=0;try{const ad=await dirH.getDirectoryHandle('Archiv',{create:true});for(const n of r.names){if(n===name)continue;try{const f=await (await dirH.getFileHandle(n)).getFile();const ah=await ad.getFileHandle(n,{create:true});const aw=await ah.createWritable();await aw.write(f);await aw.close();await dirH.removeEntry(n);arch++}catch(e){}}}catch(e){}
+  merged=new Set([name]);status();render();toast('Gespeichert als „'+name+'“'+(arch?' · '+arch+' ältere Stände ins Archiv':''));
+ }catch(e){status('Nicht gespeichert','bad');toast('Speichern fehlgeschlagen: '+(e.message||e))}
 }
-async function openFile(){if(!FSA){$('#jsonIn').click();return}
- try{const [h]=await window.showOpenFilePicker({id:'fahrzeugtracker',types:TYPES,multiple:false});await connectFile(h,false)}catch(e){if(e.name!=='AbortError')toast('Datei konnte nicht geöffnet werden: '+(e.message||e))}}
-async function newFile(){if(!FSA){exportFile();return}
- try{const h=await window.showSaveFilePicker({id:'fahrzeugtracker',suggestedName:FN,types:TYPES});await connectFile(h,true)}catch(e){if(e.name!=='AbortError')toast('Datei konnte nicht angelegt werden: '+(e.message||e))}}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-function exportFile(){download(FN,new Blob([payload()],{type:'application/json'}));exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();toast('„'+FN+'“ heruntergeladen')}
-$('#jsonIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!j.fahrzeuge)throw 0;close();takeIn(j);toast('Daten aus „'+f.name+'“ geladen')}catch(x){toast('Das ist keine Fahrzeug-Tracker-Datei')}};
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-setInterval(async()=>{if(!fh||saving||dirty||broken)return;try{const ex=await readFh();if(ex.f.lastModified!==lastMod&&ex.txt.trim()){const j=JSON.parse(ex.txt);lastMod=ex.f.lastModified;if(j&&j.fahrzeuge){merge(j);render();status()}}}catch(e){}},15000);
+async function exportCopy(){download(newName(),await fileBlob());toast('Kopie heruntergeladen')}
+$('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];let bad=0;
+ for(const f of fs){try{const j=await parseFile(f);if(j&&j.fahrzeuge)ok.push(j);else bad++}catch(x){bad++}}
+ close();if(ok.length){takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''))}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
+window.addEventListener('beforeunload',e=>{if(dirty||unsaved()){e.preventDefault();e.returnValue=''}});
+/* neue Stände von Kollegen im Ordner automatisch übernehmen */
+setInterval(async()=>{if(!dirH||saving)return;try{const r=await readFolder();const fresh=r.out.filter((_,i)=>!merged.has(r.names[i]));r.names.forEach(n=>merged.add(n));if(fresh.length){const u=unsaved();takeAll(fresh);if(!u&&!unsaved())status();toast('Neuer Stand von Kollegen übernommen')}}catch(e){}},30000);
+
+/* ================= PDF: lesbare Übersicht + alle Daten als Anhang ================= */
+const WIN={'›':155,'‹':139,'–':150,'—':151,'„':132,'“':147,'”':148,'‚':130,'‘':145,'’':146,'…':133,'€':128,'•':149};
+function win(t){let o='';for(const ch of String(t??'')){const c=ch.codePointAt(0);if(c<128||(c>=160&&c<256))o+=ch;else if(WIN[ch])o+=String.fromCharCode(WIN[ch]);else if(ch==='→')o+='->';else if(ch==='✓')o+='ja';else o+='?'}return o.replace(/[\\()]/g,m=>'\\'+m)}
+const bin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+function pdfBytes(enc){
+ const H=842,ML=50,MW=495,pages=[];let c='',y=0;
+ const T=(t,x,yy,sz,b,col)=>{c+='BT /'+(b?'F2':'F1')+' '+sz+' Tf '+(col||'0.1 0.12 0.16')+' rg '+x+' '+yy.toFixed(1)+' Td ('+win(t)+') Tj ET\n'};
+ const page=()=>{if(c)pages.push(c);c='';y=H-56};
+ const need=h=>{if(y-h<64)page()};
+ const wrap=(t,sz,w)=>{const max=Math.max(10,Math.floor(w/(sz*.5))),out=[];for(const para of String(t||'').split(/\n/)){let line='';for(const wd of para.split(/\s+/)){if((line+' '+wd).trim().length>max){if(line)out.push(line);line=wd}else line=(line+' '+wd).trim()}out.push(line)}return out};
+ const rule=(yy,g)=>{c+=(g||'0.82')+' G 0.6 w '+ML+' '+yy.toFixed(1)+' m '+(ML+MW)+' '+yy.toFixed(1)+' l S\n'};
+ const act=V().sort((a,b)=>a.kz.localeCompare(b.kz,'de')),ds=D();
+ page();
+ c+='0.12 0.34 0.78 rg '+ML+' '+(y-4)+' 6 26 re f\n';
+ T('Fahrzeug Tracker – Schadensübersicht',ML+14,y+4,17,1);y-=22;
+ T('Stand '+fmt(Date.now())+' · erstellt von '+(me||'–')+' · '+act.length+' Fahrzeuge · '+ds.filter(d=>d.status==='o').length+' vorhandene Schäden',ML+14,y,9,0,'0.4 0.44 0.5');y-=14;
+ T('Diese PDF enthält alle Daten und Fotos verschlüsselt als Anhang. Im Fahrzeug Tracker über „Datei“ wieder einlesen.',ML+14,y,8,0,'0.4 0.44 0.5');y-=22;
+ const veh=(v,tr)=>{const list=dOf(v.id),o=list.filter(d=>d.status==='o');need(60);rule(y+12,'0.7');
+  T(v.kz,ML,y-4,13,1);T([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · ')+(tr?' · im Löschordner':''),ML+110,y-4,9.5,0,'0.3 0.34 0.4');y-=18;
+  T(o.length+' vorhanden · '+(list.length-o.length)+' repariert · '+o.filter(d=>!d.sm).length+' ohne Schadensmeldung'+'',ML,y,8.5,0,'0.4 0.44 0.5');y-=16;
+  if(!list.length){T('Keine Schäden dokumentiert.',ML+12,y,9,0,'0.4 0.44 0.5');y-=16}
+  list.slice().sort((a,b)=>(a.status>b.status?1:-1)||(b.date||'').localeCompare(a.date||'')).forEach(d=>{const lines=wrap(d.text,9,MW-30);need(30+lines.length*11);
+   c+=(d.status==='o'?'0.94 0.33 0.29':'0.13 0.66 0.35')+' rg '+(ML+2)+' '+(y-3)+' 18 13 re f\n';T(String(numOf(d)),ML+(numOf(d)>9?4:8),y,8.5,1,'1 1 1');
+   T(d.art+' · '+d.zone+(d.size?' · '+d.size:''),ML+28,y,10,1);T(d.status==='o'?'vorhanden':'repariert',ML+MW-60,y,9,1,d.status==='o'?'0.8 0.2 0.18':'0.1 0.5 0.25');y-=12;
+   T('festgestellt '+fdtt(d)+' · dokumentiert von '+who(d.by)+' · Schadensmeldung: '+(d.sm?'ja':'nein')+((d.photos||[]).length?' · '+d.photos.length+' Foto(s)':''),ML+28,y,8.5,0,'0.35 0.39 0.45');y-=11;
+   lines.forEach(l=>{if(l){T(l,ML+28,y,9);y-=11}});y-=7});
+  y-=8};
+ act.forEach(v=>veh(v,false));
+ const tr=TR();if(tr.length){need(40);T('Löschordner',ML,y-6,12,1,'0.5 0.4 0.1');y-=26;tr.forEach(v=>veh(v,true))}
+ pages.push(c);
+ const n=pages.length,json=new TextEncoder().encode(enc),objs=[];
+ const fname='Fahrzeugtracker-Daten.json';
+ objs[1]='<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [('+fname+') 5 0 R] >> >> /AF [5 0 R] >>';
+ objs[2]='<< /Type /Pages /Count '+n+' /Kids ['+pages.map((_,k)=>(7+2*k)+' 0 R').join(' ')+'] >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ objs[5]='<< /Type /Filespec /F ('+fname+') /UF ('+fname+') /Desc (Fahrzeug-Tracker-Daten) /AFRelationship /Data /EF << /F 6 0 R /UF 6 0 R >> >>';
+ objs[6]=[ '<< /Type /EmbeddedFile /Subtype /application#2Fjson /Params << /Size '+json.length+' >> /Length '+json.length+' >>\nstream\n',json,'\nendstream'];
+ pages.forEach((pc,k)=>{const foot='BT /F1 8 Tf 0.5 0.54 0.6 rg '+ML+' 36 Td (Fahrzeug Tracker · '+win(fmt(Date.now()))+') Tj ET\nBT /F1 8 Tf 0.5 0.54 0.6 rg '+(ML+MW-50)+' 36 Td (Seite '+(k+1)+' / '+n+') Tj ET\n';const body=bin(pc+foot);
+  objs[7+2*k]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(8+2*k)+' 0 R >>';
+  objs[8+2*k]=['<< /Length '+body.length+' >>\nstream\n',body,'\nendstream']});
+ const parts=[],offs=[];let len=0;const push=x=>{const u=typeof x==='string'?bin(x):x;parts.push(u);len+=u.length};
+ push('%PDF-1.7\n%\xe2\xe3\xcf\xd3\n');
+ for(let i=1;i<objs.length;i++){offs[i]=len;push(i+' 0 obj\n');[].concat(objs[i]).forEach(push);push('\nendobj\n')}
+ const xo=len;let xr='xref\n0 '+objs.length+'\n0000000000 65535 f \n';for(let i=1;i<objs.length;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ push(xr+'trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF\n');
+ const out=new Uint8Array(len);let o=0;for(const u of parts){out.set(u,o);o+=u.length}return out;
+}
+async function pdfData(buf){
+ let s='';for(let i=0;i<buf.length;i+=65536)s+=String.fromCharCode.apply(null,buf.subarray(i,i+65536));
+ const re=/\/Type\s*\/EmbeddedFile\b/g;let m;
+ while((m=re.exec(s))){let k=s.indexOf('stream',m.index);if(k<0)break;const dict=s.slice(Math.max(0,m.index-400),k);k+=6;if(s[k]==='\r')k++;if(s[k]==='\n')k++;
+  let e=s.indexOf('endstream',k);if(e<0)continue;const lm=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);if(lm&&k+(+lm[1])<=e)e=k+(+lm[1]);else{while(e>k&&(s[e-1]==='\n'||s[e-1]==='\r'))e--}
+  let data=buf.slice(k,e);
+  try{if(/\/FlateDecode/.test(dict)){const ds=new DecompressionStream('deflate');data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer())}
+   const j=await decObj(JSON.parse(new TextDecoder().decode(data)));if(j&&j.fahrzeuge)return j}catch(x){}}
+ return null;
+}
 
 /* Fotos: verkleinert und direkt in der Datendatei */
 async function shrink(file){try{const bm=await createImageBitmap(file);const s=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.78))}catch(e){return file}}
@@ -294,30 +407,34 @@ const img=(p,c)=>'<img class="'+c+'" alt="Schadensfoto" data-ph="'+esc(p)+'">';
 async function hashPw(pw,salt){const s=salt+'|'+pw;
  if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return 'sha256:'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}
  let h=2166136261;for(let r=0;r<2000;r++)for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)+r;h=Math.imul(h,16777619)>>>0}return 'fnv:'+h.toString(16)}
-const pwRec=()=>{const p=DATA.einstellungen&&DATA.einstellungen.pw;return p&&!p.del&&p.hash?p:null};
-async function pwCheck(pw){const p=pwRec();if(!p)return false;const h=await hashPw(pw,p.salt);return h===p.hash}
+/* festes Lösch-Passwort (nur als Hash im Code) */
+const PWH=['sha256:a6d28cc4671544bb0eff23fc0b5445035e33284610b54b245ffa579a28f44c71','fnv:7c0e84a5'];
+async function pwCheck(pw){const h=await hashPw(String(pw||''),'ft-del');return PWH.includes(h)}
+function askPw(title,text,okLabel,onOk){modal('<h2>'+title+'</h2><p class="k">'+text+'</p><label>Lösch-Passwort</label><input type="password" id="pp" autocomplete="current-password"><div class="row"><button class="s" data-x>Abbrechen</button><button class="dd" id="pg" disabled>'+okLabel+'</button></div>','dz');
+ $('#pp').focus();$('#pp').oninput=()=>$('#pg').disabled=!$('#pp').value;$('#pp').onkeydown=e=>{if(e.key==='Enter'&&$('#pp').value)$('#pg').click()};
+ $('#pg').onclick=async()=>{if(!(await pwCheck($('#pp').value))){toast('Falsches Passwort');$('#pp').select();return}onOk()}}
 
 /* ================= 3D-Modell ================= */
 /* Karosserie als Loft: Querschnitte entlang der Länge (vorne = +x, oben = +y, rechts = +z) */
 const SPEC={
  vito:{xr:-2.57,xf:2.58,
   yt:[[-2.57,1.8],[-2.5,1.87],[-2.32,1.9],[.92,1.9],[1.02,1.86],[1.72,1.22],[1.86,1.15],[2.3,1.07],[2.46,1.02],[2.54,.96],[2.58,.88]],
-  yb:[[-2.57,.46],[-2.49,.36],[-2.3,.33],[2.3,.33],[2.48,.37],[2.58,.47]],
+  yb:[[-2.57,.44],[-2.49,.32],[-2.3,.28],[2.3,.28],[2.48,.33],[2.58,.45]],
   w:[[-2.57,.9],[-2.5,.95],[-2.3,.965],[2.15,.965],[2.42,.945],[2.52,.9],[2.58,.84]],
-  belt:[[-2.57,1.2],[2.58,1.16]],taper:.09,rb:.1,rt:.11,clad:.48,st:[.66,1.06],
+  belt:[[-2.57,1.26],[1.0,1.25],[1.72,1.19],[2.58,1.1]],taper:.09,rb:.06,rt:.11,clad:.32,st:[.6,1.0],
   win:[[.64,1.6],[-.86,.48],[-2.42,-1]],ws:[1.06,1.68],rw:null,
-  wheels:[1.62,-1.6],r:.345,gaps:[1.69,.56,-.93],handles:[.78,.38],
-  hood:1.75,roofR:-2.45,fd:1.69,dd:.56,rd:-.93,frontWin:.56,lb:.55,mirrorX:1.62,
+  wheels:[1.68,-1.7],r:.355,gaps:[1.69,.56,-.93],handles:[.78,.38],
+  hood:1.75,roofR:-2.45,fd:1.69,dd:.56,rd:-.93,frontWin:.56,lb:.55,mirrorX:1.62,mirrorCol:0x15171c,pillarCol:0xc9cdd3,antF:.8,antR:-2.25,polX:1.12,starX:.25,chev:[.42,.8],
   txt:[-.15,.865,1.45],hoodTxt:[2.14,1.25],rearTxtY:1.06,rearWin:[1.26,1.72,.72],tl:{y:1.3,h:.55,w:.12,z:.8},
   hl:{y:.95,h:.15,w:.34,z:.52},grill:{y:.78,h:.26,w:.7}},
  smax:{xr:-2.4,xf:2.42,
   yt:[[-2.4,1.02],[-2.38,1.2],[-2.3,1.42],[-2.02,1.58],[-1.72,1.645],[.15,1.66],[.34,1.62],[1.3,1.08],[1.55,1.0],[2.15,.93],[2.33,.86],[2.42,.76]],
-  yb:[[-2.4,.48],[-2.3,.37],[-2.1,.32],[2.1,.32],[2.32,.37],[2.42,.47]],
+  yb:[[-2.4,.44],[-2.3,.31],[-2.1,.25],[2.1,.25],[2.32,.31],[2.42,.43]],
   w:[[-2.4,.84],[-2.3,.92],[-2.02,.96],[1.85,.96],[2.22,.935],[2.35,.88],[2.42,.8]],
-  belt:[[-2.4,1.08],[-1.9,1.12],[-.6,1.08],[1.3,1.0],[2.42,.93]],taper:.17,rb:.1,rt:.15,clad:.46,st:[.62,.92],
+  belt:[[-2.4,1.12],[-1.9,1.16],[1.3,1.03],[2.42,.95]],taper:.17,rb:.06,rt:.15,clad:.32,st:[.6,.95],
   win:[[.12,1.2],[-1.22,.02],[-1.92,-1.34]],ws:[.4,1.26],rw:[-2.3,-1.76],
-  wheels:[1.42,-1.4],r:.35,gaps:[1.27,.06,-1.22],handles:[.28,-1.02],
-  hood:1.3,roofR:-1.8,fd:1.27,dd:.06,rd:-1.22,frontWin:.07,lb:-.25,mirrorX:1.22,
+  wheels:[1.4,-1.5],r:.365,gaps:[1.27,.06,-1.22],handles:[.28,-1.02],
+  hood:1.3,roofR:-1.8,fd:1.27,dd:.06,rd:-1.22,frontWin:.07,lb:-.25,mirrorX:1.22,mirrorCol:0xc9cdd3,pillarCol:0x15171c,antF:.1,antR:-1.6,polX:.66,starX:-.42,chev:[.46,.73],
   txt:[-.55,.78,1.3],hoodTxt:[1.85,1.3],rearTxtY:.8,rearWin:null,tl:{y:1.0,h:.14,w:.3,z:.62},
   hl:{y:.8,h:.09,w:.42,z:.5},grill:{y:.56,h:.24,w:1.0}}
 };
@@ -334,40 +451,86 @@ function ringPts(S,x){
 }
 const inR=(r,x)=>r&&x>r[0]&&x<r[1];
 function segReg(S,j,xc){
- if(j===0)return 'under';if(j<=4)return 'clad';if(j===5)return 'neon';if(j<=7)return 'body';
+ if(j===0)return 'under';if(j<=1)return 'clad';if(j<=4)return 'sill';if(j===5)return 'neon';if(j<=7)return 'body';
  if(j===8)return S.win.some(r=>inR(r,xc))?'glass':xc>S.hood?'hood':'pillar';
  if(j>=10){if(inR(S.ws,xc))return 'ws';if(inR(S.rw,xc))return 'rw'}
  return xc>S.hood?'hood':'top';
 }
 function buildBody(S,COL){
- const xs=new Set();for(let x=S.xr;x<S.xf;x+=.05)xs.add(+x.toFixed(3));
+ const xs=new Set();for(let x=S.xr;x<S.xf;x+=.04)xs.add(+x.toFixed(3));
  [S.xr,S.xf,...S.yt.map(a=>a[0]),...S.win.flat(),...(S.ws||[]),...(S.rw||[])].forEach(x=>xs.add(+x.toFixed(3)));
  const X=[...xs].filter(x=>x>=S.xr&&x<=S.xf).sort((a,b)=>a-b);
- const R=X.map(x=>ringPts(S,x)),NP=R[0].length;
+ const R=X.map(x=>ringPts(S,x)),NP=R[0].length,L=S.xf-S.xr;
  const N=R.map(r=>r.map(()=>[0,0,0]));
  const P3=(i,j)=>[X[i],R[i][j][1],R[i][j][0]];
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  for(let i=0;i<X.length-1;i++)for(let j=0;j<NP-1;j++){const A=P3(i,j),B=P3(i+1,j),C=P3(i+1,j+1),Dd=P3(i,j+1);const n=crs(sub(C,A),sub(Dd,B));for(const [a,b] of[[i,j],[i+1,j],[i+1,j+1],[i,j+1]]){N[a][b][0]+=n[0];N[a][b][1]+=n[1];N[a][b][2]+=n[2]}}
  N.forEach(r=>r.forEach((n,j)=>{if(j===0||j===NP-1)n[2]=0;const l=Math.hypot(...n)||1;n[0]/=l;n[1]/=l;n[2]/=l}));
- const pos=[],nor=[],col=[],reg=[];
- const pv=(p,n,c)=>{pos.push(...p);nor.push(...n);col.push(c.r,c.g,c.b)};
- const tri=(a,b,c,na,nb,nc,rg)=>{const cc=COL[rg]||COL.body;pv(a,na,cc);pv(b,nb,cc);pv(c,nc,cc);reg.push(rg)};
+ const mk=()=>({pos:[],nor:[],col:[],uv:[],reg:[]});const G={rest:mk(),R:mk(),L:mk()};
+ const pv=(g,p,n,c,side)=>{g.pos.push(...p);g.nor.push(...n);if(c)g.col.push(c.r,c.g,c.b);if(side)g.uv.push(side>0?(p[0]-S.xr)/L:(S.xf-p[0])/L,p[1]/2)};
+ const tri=(g,a,b,c,na,nb,nc,rg,side)=>{const cc=side?null:(COL[rg]||COL.body);pv(g,a,na,cc,side);pv(g,b,nb,cc,side);pv(g,c,nc,cc,side);g.reg.push(rg)};
  const M=p=>[p[0],p[1],-p[2]],Mn=n=>[n[0],n[1],-n[2]];
  for(let i=0;i<X.length-1;i++)for(let j=0;j<NP-1;j++){
   const A=P3(i,j),B=P3(i+1,j),C=P3(i+1,j+1),Dd=P3(i,j+1),nA=N[i][j],nB=N[i+1][j],nC=N[i+1][j+1],nD=N[i][j+1];
-  const rg=segReg(S,j,(X[i]+X[i+1])/2);
-  tri(A,B,C,nA,nB,nC,rg);tri(A,C,Dd,nA,nC,nD,rg);
-  tri(M(A),M(C),M(B),Mn(nA),Mn(nC),Mn(nB),rg);tri(M(A),M(Dd),M(C),Mn(nA),Mn(nD),Mn(nC),rg);
+  const rg=segReg(S,j,(X[i]+X[i+1])/2),sd=j>=4&&j<=7;
+  tri(sd?G.R:G.rest,A,B,C,nA,nB,nC,rg,sd?1:0);tri(sd?G.R:G.rest,A,C,Dd,nA,nC,nD,rg,sd?1:0);
+  tri(sd?G.L:G.rest,M(A),M(C),M(B),Mn(nA),Mn(nC),Mn(nB),rg,sd?-1:0);tri(sd?G.L:G.rest,M(A),M(Dd),M(C),Mn(nA),Mn(nD),Mn(nC),rg,sd?-1:0);
  }
  for(const [i,sg,rg] of[[X.length-1,1,'front'],[0,-1,'rear']]){
-  const r=R[i],O=[X[i],(r[0][1]+r[NP-1][1])/2,0],n=[sg,0,0];
+  const r=R[i],O=[X[i],(r[0][1]+r[NP-1][1])/2,0],n=[sg,0,0],g=G.rest;
   for(let j=0;j<NP-1;j++){const a=P3(i,j),b=P3(i,j+1);
-   if(sg>0){tri(O,b,a,n,n,n,rg);tri(O,M(a),M(b),n,n,n,rg)}else{tri(O,a,b,n,n,n,rg);tri(O,M(b),M(a),n,n,n,rg)}}
+   if(sg>0){tri(g,O,b,a,n,n,n,rg);tri(g,O,M(a),M(b),n,n,n,rg)}else{tri(g,O,a,b,n,n,n,rg);tri(g,O,M(b),M(a),n,n,n,rg)}}
  }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
- return {geo,reg};
+ const out={};for(const k in G){const g=G[k],geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(g.pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.nor,3));
+  if(g.col.length)geo.setAttribute('color',new THREE.Float32BufferAttribute(g.col,3));if(g.uv.length)geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uv,2));
+  out[k]={geo,reg:g.reg}}
+ return out;
 }
+/* Seitendekor Polizei NRW (nach Foto): Neongelb unter den Fenstern, blaues Band mit POLIZEI und Stern,
+   reflektierende Strichreihen, blau-gelbe Schrägstreifen unten, Silber am Schweller */
+function sideTex(S,side){
+ const CW=4096,CH=1024,L=S.xf-S.xr,c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
+ const PX=m=>side>0?(m-S.xr)/L*CW:(S.xf-m)/L*CW,PY=y=>CH-y/2*CH,ppx=CW/L,ppy=CH/2,kx=ppx/ppy;
+ const box=(x0,x1,y0,y1,col)=>{const a=PX(x0),b=PX(x1);x.fillStyle=col;x.fillRect(Math.min(a,b),PY(y1),Math.abs(b-a),PY(y0)-PY(y1))};
+ const SIL='#cdd2d9',BLU='#1e62da',YEL='#dcf500',xa=S.xr+.02,xb=S.xf-.02;
+ x.fillStyle=SIL;x.fillRect(0,0,CW,CH);
+ const belt=xx=>I(S.belt,xx);
+ const step=.02;
+ for(let m=xa;m<xb;m+=step){const bt=belt(m);
+  box(m,m+step+.002,bt-.13,bt+.02,YEL);
+  box(m,m+step+.002,S.chev[1]-.015,bt-.13,BLU);
+ }
+ const cy0=S.chev[0],cy1=S.chev[1]-.02,fw=S.wheels[0]+S.r+.04,rw=S.wheels[1]-S.r-.04,cw=.3,sl=.16;
+ box(xa,xb,cy0,cy1,BLU);
+ box(fw,xb,cy0,cy1,YEL);box(xa,rw,cy0,cy1,YEL);
+ for(let m=rw+.1;m<fw-.05;m+=cw*2){const m1=Math.min(m+cw,fw);x.fillStyle=YEL;x.beginPath();
+  const p=[[m,cy0],[m1,cy0],[Math.min(m1+sl,fw),cy1],[Math.min(m+sl,fw),cy1]];p.forEach(([a,b],i)=>i?x.lineTo(PX(a),PY(b)):x.moveTo(PX(a),PY(b)));x.closePath();x.fill()}
+ const dashes=(yc,x0,x1)=>{for(let m=x0;m<x1;m+=.115){const a=PX(m),b=PX(Math.min(m+.085,x1));x.fillStyle='#e6e9ee';x.fillRect(Math.min(a,b),PY(yc+.013),Math.abs(b-a),PY(yc-.013)-PY(yc+.013));x.strokeStyle='#8a93a3';x.lineWidth=1.5;x.strokeRect(Math.min(a,b),PY(yc+.013),Math.abs(b-a),PY(yc-.013)-PY(yc+.013))}};
+ for(let m=xa;m<xb;m+=.115)dashes(belt(m)-.16,m,Math.min(m+.115,xb));
+ dashes(S.chev[1]+.005,xa,xb);
+ const fill=(t,mx,my,h,col,font)=>{x.save();x.translate(PX(mx),PY(my));x.scale(kx,1);x.font=font||('700 '+(h*ppy)+'px Arial, Helvetica, sans-serif');x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,0);x.restore()};
+ const py=(S.chev[1]+belt(S.polX)-.17)/2;
+ x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=4;fill('POLIZEI',S.polX,py,.16,'#d7dbe1');x.restore();
+ {const cx=PX(S.starX),cy=PY(py),rr=.075*ppy;x.save();x.translate(cx,cy);x.scale(kx,1);x.fillStyle='#e8ebef';x.beginPath();
+  for(let k=0;k<16;k++){const a=k*Math.PI/8-Math.PI/2,r=k%2?rr*.5:rr;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle='#2e7d32';x.beginPath();x.arc(0,0,rr*.34,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(0,0,rr*.2,0,7);x.fill();x.restore()}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;
+}
+function rimTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);
+ x.fillStyle='#15171b';x.beginPath();x.arc(0,0,128,0,7);x.fill();
+ x.fillStyle='#c3c9d2';x.beginPath();x.arc(0,0,124,0,7);x.arc(0,0,104,0,7,true);x.fill();
+ for(let k=0;k<5;k++){x.save();x.rotate(k*Math.PI*2/5);x.fillStyle='#d3d8df';x.beginPath();x.moveTo(-14,-30);x.lineTo(14,-30);x.lineTo(26,-108);x.lineTo(-26,-108);x.closePath();x.fill();x.fillStyle='#9aa3b0';x.fillRect(-3,-104,6,70);x.restore()}
+ x.fillStyle='#b9c0ca';x.beginPath();x.arc(0,0,34,0,7);x.fill();x.fillStyle='#2a2f38';x.beginPath();x.arc(0,0,14,0,7);x.fill();
+ for(let k=0;k<5;k++){const a=k*Math.PI*2/5+Math.PI/5;x.fillStyle='#4a515c';x.beginPath();x.arc(Math.cos(a)*24,Math.sin(a)*24,4,0,7);x.fill()}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+function plateTex(kz){const c=document.createElement('canvas');c.width=1040;c.height=220;const x=c.getContext('2d');
+ x.fillStyle='#111';x.fillRect(0,0,1040,220);x.fillStyle='#fbfbf7';x.fillRect(8,8,1024,204);
+ x.fillStyle='#1d3f9e';x.fillRect(8,8,110,204);x.fillStyle='#ffcc00';for(let k=0;k<12;k++){const a=k*Math.PI/6;x.beginPath();x.arc(63+Math.cos(a)*30,70+Math.sin(a)*30,5,0,7);x.fill()}
+ x.fillStyle='#fff';x.font='700 64px Arial';x.textAlign='center';x.fillText('D',63,180);
+ x.fillStyle='#111';x.font='700 150px "DIN Alternate","Arial Narrow",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+ const t=kz||'';let fs=150;x.font='700 '+fs+'px "Arial Narrow",Arial,sans-serif';while(x.measureText(t).width>860&&fs>60){fs-=6;x.font='700 '+fs+'px "Arial Narrow",Arial,sans-serif'}x.fillText(t,580,118);
+ const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;return tx}
 const T3={ok:false,th:-.7,ph:1.15,r:12,goal:null,type:null,vid:null,meshes:[],pins:[],tmp:null,ro:false};
 const HOME={th:-.7,ph:1.15};
 function textTex(txt,col){const c=document.createElement('canvas');c.width=1024;c.height=170;const x=c.getContext('2d');x.font='900 128px Arial, Helvetica, sans-serif';x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,512,92);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
@@ -376,49 +539,68 @@ function buildCar(type){
  const S=SPEC[type],g=new THREE.Group(),meshes=[];
  const lin=h=>new THREE.Color(h).convertSRGBToLinear();
  const M=(c,o)=>{o=Object.assign({roughness:.5,metalness:.15},o||{});if(o.emissive!=null)o.emissive=lin(o.emissive);return new THREE.MeshStandardMaterial(Object.assign(o,{color:lin(c)}))};
- /* NRW-Dekor: Silber, Polizeiblau, Neongelb */
- const BLUE=0x1c3f91,SILV=0xc4cad3,NEON=0xd8f20a;
- const COL={body:lin(BLUE),hood:lin(BLUE),rear:lin(BLUE),neon:lin(NEON),top:lin(SILV),pillar:lin(SILV),front:lin(SILV),glass:lin(0x0b1322),ws:lin(0x0b1322),rw:lin(0x0b1322),clad:lin(0x23272f),under:lin(0x121418)};
+ const BLUE=0x1e62da,SILV=0xcdd2d9,YEL=0xdcf500;
+ const COL={body:lin(BLUE),hood:lin(BLUE),rear:lin(BLUE),neon:lin(YEL),top:lin(SILV),pillar:lin(S.pillarCol),front:lin(BLUE),glass:lin(0x0b1322),ws:lin(0x0b1322),rw:lin(0x0b1322),clad:lin(0x2a2e36),sill:lin(SILV),under:lin(0x2b2f37)};
  const add=(geo,mat,part,pos,rot)=>{const m=new THREE.Mesh(geo,mat);m.userData.part=part;if(pos)m.position.set(...pos);if(rot)m.rotation.set(...rot);g.add(m);meshes.push(m);return m};
- const b=buildBody(S,COL);const body=add(b.geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.3}),'body');body.userData.reg=b.reg;
- const mDark=M(0x1b1e25,{roughness:.75}),mTire=M(0x101216,{roughness:.92}),mRim=M(0xb9c2cf,{roughness:.28,metalness:.85}),mHub=M(0x2a2f38,{roughness:.5,metalness:.5}),
+ const b=buildBody(S,COL);
+ add(b.rest.geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.3}),'body').userData.reg=b.rest.reg;
+ add(b.R.geo,new THREE.MeshStandardMaterial({map:sideTex(S,1),roughness:.33,metalness:.25}),'body').userData.reg=b.R.reg;
+ add(b.L.geo,new THREE.MeshStandardMaterial({map:sideTex(S,-1),roughness:.33,metalness:.25}),'body').userData.reg=b.L.reg;
+ const mDark=M(0x1b1e25,{roughness:.75}),mTire=M(0x121418,{roughness:.92}),mHub=M(0x2a2f38,{roughness:.5,metalness:.5}),
   mBlue=M(0x2f7bff,{emissive:0x1d55e0,emissiveIntensity:.8,roughness:.25}),mWhite=M(0xeef2fb,{roughness:.4}),mHL=M(0xe9eef8,{emissive:0x8b97ad,emissiveIntensity:.55,roughness:.15,metalness:.4}),
-  mTL=M(0xc81e28,{emissive:0x6a0c10,emissiveIntensity:.7,roughness:.25}),mBodyP=M(0xc4cad3,{roughness:.3,metalness:.45}),mGlass=M(0x0b1322,{roughness:.1,metalness:.6}),mChrome=M(0xc9d1dc,{roughness:.2,metalness:.9});
+  mTL=M(0xc81e28,{emissive:0x6a0c10,emissiveIntensity:.7,roughness:.25}),mMir=M(S.mirrorCol,{roughness:.35,metalness:.4}),mGlass=M(0x0b1322,{roughness:.1,metalness:.6}),
+  mChrome=M(0xc9d1dc,{roughness:.2,metalness:.9}),mYel=M(YEL,{roughness:.45}),mSil=M(SILV,{roughness:.3,metalness:.45}),mUnder=M(0x30343c,{roughness:.85}),mMetal=M(0x6b7280,{roughness:.4,metalness:.7});
+ const mRim=new THREE.MeshStandardMaterial({map:rimTex(),roughness:.3,metalness:.6});
  const W=x=>I(S.w,x),BL=x=>I(S.belt,x);
  for(const sg of[1,-1]){
   for(const wx of S.wheels){
    const wz=W(wx);
-   const arch=add(new THREE.CircleGeometry(S.r+.085,32,0,Math.PI),mDark,'wheel',[wx,S.r,sg*(wz+.003)],[0,sg>0?0:Math.PI,0]);
-   add(new THREE.CylinderGeometry(S.r,S.r,.23,36),mTire,'wheel',[wx,S.r,sg*(wz-.07)],[Math.PI/2,0,0]);
-   add(new THREE.CylinderGeometry(S.r*.66,S.r*.66,.03,28),mRim,'wheel',[wx,S.r,sg*(wz+.045)],[Math.PI/2,0,0]);
-   add(new THREE.CylinderGeometry(S.r*.2,S.r*.2,.035,16),mHub,'wheel',[wx,S.r,sg*(wz+.05)],[Math.PI/2,0,0]);
-   for(let k=0;k<5;k++){const a=k*Math.PI*2/5;add(new THREE.BoxGeometry(.035,S.r*.62,.012),mHub,'wheel',[wx+Math.sin(a)*S.r*.33,S.r+Math.cos(a)*S.r*.33,sg*(wz+.062)],[0,0,-a])}
+   add(new THREE.CircleGeometry(S.r+.085,32,0,Math.PI),mDark,'wheel',[wx,S.r,sg*(wz+.003)],[0,sg>0?0:Math.PI,0]);
+   add(new THREE.CylinderGeometry(S.r,S.r,.23,40),mTire,'wheel',[wx,S.r,sg*(wz-.07)],[Math.PI/2,0,0]);
+   add(new THREE.TorusGeometry(S.r*.86,S.r*.14,10,40),mTire,'wheel',[wx,S.r,sg*(wz+.03)]);
+   add(new THREE.CircleGeometry(S.r*.72,40),mRim,'wheel',[wx,S.r,sg*(wz+.048)],[0,sg>0?0:Math.PI,0]);
   }
-  for(const gx of S.gaps){const y0=S.clad,y1=BL(gx)-.01;add(new THREE.PlaneGeometry(.014,y1-y0),mDark,'body',[gx,(y0+y1)/2,sg*(W(gx)+.004)],[0,sg>0?0:Math.PI,0])}
-  for(const hx of S.handles)add(new THREE.BoxGeometry(.2,.035,.03),mChrome,'body',[hx,BL(hx)-.12,sg*(W(hx)+.012)]);
-  const mx=S.mirrorX,my=BL(mx)+.07;add(new THREE.BoxGeometry(.2,.16,.2),mBodyP,'mirror',[mx,my,sg*(W(mx)+.13)]);add(new THREE.BoxGeometry(.03,.13,.17),mGlass,'mirror',[mx-.1,my,sg*(W(mx)+.14)]);add(new THREE.BoxGeometry(.1,.04,.1),mDark,'mirror',[mx+.02,my-.06,sg*(W(mx)+.04)]);
-  add(new THREE.PlaneGeometry(S.txt[2],S.txt[2]*170/1024),new THREE.MeshBasicMaterial({map:textTex('POLIZEI','#ffffff'),transparent:true}),'body',[S.txt[0],S.txt[1],sg*(W(S.txt[0])+.006)],[0,sg>0?0:Math.PI,0]);
+  for(const gx of S.gaps){const y0=.42,y1=BL(gx)+.01;add(new THREE.PlaneGeometry(.012,y1-y0),mDark,'body',[gx,(y0+y1)/2,sg*(W(gx)+.004)],[0,sg>0?0:Math.PI,0])}
+  for(const hx of S.handles)add(new THREE.BoxGeometry(.2,.035,.03),S.mirrorCol===0x15171c?mDark:mChrome,'body',[hx,BL(hx)-.15,sg*(W(hx)+.012)]);
+  const mx=S.mirrorX,my=BL(mx)+.08,big=type==='vito'?1.25:1;
+  add(new THREE.BoxGeometry(.2*big,.17*big,.21),mMir,'mirror',[mx,my,sg*(W(mx)+.14)]);add(new THREE.BoxGeometry(.03,.14*big,.18),mGlass,'mirror',[mx-.105*big,my,sg*(W(mx)+.15)]);add(new THREE.BoxGeometry(.1,.04,.12),mMir,'mirror',[mx+.02,my-.07,sg*(W(mx)+.05)]);
   const hl=S.hl;add(new THREE.BoxGeometry(.05,hl.h,hl.w),mHL,'light_f',[S.xf-.025,hl.y,sg*hl.z],[0,sg*.22,0]);
+  add(new THREE.SphereGeometry(.035,12,8),mBlue,'light_f',[S.xf+.035,.56,sg*(hl.z+.08)]);
   const tl=S.tl;add(new THREE.BoxGeometry(.06,tl.h,tl.w),mTL,'light_r',[S.xr+(type==='smax'?.02:-.01),tl.y,sg*tl.z]);
  }
  const gr=S.grill;add(new THREE.BoxGeometry(.05,gr.h,gr.w),mDark,'grill',[S.xf+.005,gr.y,0]);
- for(let k=0;k<3;k++)add(new THREE.BoxGeometry(.055,.018,gr.w*.92),mChrome,'grill',[S.xf+.01,gr.y-gr.h*.3+k*gr.h*.3,0]);
+ for(let k=0;k<3;k++)add(new THREE.BoxGeometry(.055,.018,gr.w*.92),type==='vito'?mChrome:mDark,'grill',[S.xf+.01,gr.y-gr.h*.3+k*gr.h*.3,0]);
  const fw=I(S.w,S.xf-.12)*2-.08,rw=I(S.w,S.xr+.12)*2-.08;
- add(new THREE.BoxGeometry(.16,.24,fw),mDark,'body',[S.xf-.04,.5,0]);
+ add(new THREE.BoxGeometry(.16,.26,fw),mYel,'body',[S.xf-.04,.5,0]);
+ add(new THREE.BoxGeometry(.17,.1,fw*.55),mDark,'grill',[S.xf-.035,.45,0]);
  add(new THREE.BoxGeometry(.16,.24,rw),mDark,'body',[S.xr+.04,.5,0]);
- add(new THREE.BoxGeometry(.02,.11,.5),mWhite,'body',[S.xf+.05,.5,0]);
- add(new THREE.BoxGeometry(.02,.11,.5),mWhite,'body',[S.xr-.05,.5,0]);
+ /* Kennzeichen vorne und hinten */
+ const pg=new THREE.PlaneGeometry(.52,.11);
+ const pf=add(pg,new THREE.MeshStandardMaterial({map:plateTex(''),roughness:.5}),'plate_f',[S.xf+.045,.56,0],[0,Math.PI/2,0]);
+ const pr=add(pg,new THREE.MeshStandardMaterial({map:plateTex(''),roughness:.5}),'plate_r',[S.xr-.045,.56,0],[0,-Math.PI/2,0]);
+ g.userData.plates=[pf,pr];
  if(S.rearWin){const [y0,y1,hw]=S.rearWin;add(new THREE.PlaneGeometry(hw*2,y1-y0),mGlass,'rw',[S.xr-.004,(y0+y1)/2,0],[0,-Math.PI/2,0])}
- add(new THREE.PlaneGeometry(.95,.95*170/1024),new THREE.MeshBasicMaterial({map:textTex('POLIZEI','#ffffff'),transparent:true}),'body',[S.xr-.006,S.rearTxtY,0],[0,-Math.PI/2,0]);
+ add(new THREE.PlaneGeometry(.95,.95*170/1024),new THREE.MeshBasicMaterial({map:textTex('POLIZEI','#e4e7ec'),transparent:true}),'body',[S.xr-.006,S.rearTxtY,0],[0,-Math.PI/2,0]);
  {const hx=S.hoodTxt[0],tw=S.hoodTxt[1],a=Math.atan2(I(S.yt,hx-.25)-I(S.yt,hx+.25),.5);
-  const ht=new THREE.Mesh(new THREE.PlaneGeometry(tw,tw*170/1024),new THREE.MeshBasicMaterial({map:textTex('POLIZEI','#ffffff'),transparent:true}));
+  const ht=new THREE.Mesh(new THREE.PlaneGeometry(tw,tw*170/1024),new THREE.MeshBasicMaterial({map:textTex('POLIZEI','#e4e7ec'),transparent:true}));
   ht.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0)));
   ht.rotateOnWorldAxis(new THREE.Vector3(0,0,1),a);ht.position.set(hx,I(S.yt,hx)+.012,0);ht.userData.part='body';g.add(ht);meshes.push(ht)}
+ /* Dach: Sondersignalanlage und zwei Antennen */
  const ry=I(S.yt,S.lb),lw=I(S.w,S.lb)*1.3;
- add(new THREE.BoxGeometry(.3,.06,lw),mDark,'lightbar',[S.lb,ry+.03,0]);
+ add(new THREE.BoxGeometry(.3,.06,lw),mSil,'lightbar',[S.lb,ry+.03,0]);
  add(new THREE.BoxGeometry(.28,.09,lw*.96),mBlue,'lightbar',[S.lb,ry+.1,0]);
- add(new THREE.BoxGeometry(.29,.07,lw*.28),mWhite,'lightbar',[S.lb,ry+.1,0]);
- const sm=new THREE.Mesh(new THREE.PlaneGeometry(6.6,3.3),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sm.rotation.x=-Math.PI/2;sm.position.y=.002;g.add(sm);
+ add(new THREE.BoxGeometry(.29,.07,lw*.3),mSil,'lightbar',[S.lb,ry+.1,0]);
+ for(const [ax,nm] of[[S.antF,'ant_f'],[S.antR,'ant_r']]){const ay=I(S.yt,ax);
+  add(new THREE.CylinderGeometry(.03,.035,.03,12),mDark,nm,[ax,ay+.015,0]);
+  add(new THREE.CylinderGeometry(.005,.007,.3,6),mDark,nm,[ax-.035,ay+.16,0],[0,0,.25])}
+ /* Unterboden: Achsen, Tank, Auspuff */
+ const yb=.33;
+ for(const wx of S.wheels)add(new THREE.CylinderGeometry(.045,.045,W(wx)*2-.15,10),mMetal,wx>0?'axle_f':'axle_r',[wx,S.r,0],[Math.PI/2,0,0]);
+ add(new THREE.BoxGeometry(.7,.14,.9),mUnder,'tank',[-.2,yb-.06,-.2]);
+ add(new THREE.CylinderGeometry(.035,.035,(S.xf-S.xr)*.75,10),mMetal,'exhaust',[-.2,yb-.05,.35],[0,0,Math.PI/2]);
+ add(new THREE.BoxGeometry(.5,.16,.3),mMetal,'exhaust',[S.wheels[1]+.6,yb-.07,.35]);
+ add(new THREE.BoxGeometry(.6,.2,.6),mUnder,'under_f',[S.wheels[0]+.1,yb-.06,0]);
+ const sm=new THREE.Mesh(new THREE.PlaneGeometry(6.6,3.3),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sm.rotation.x=-Math.PI/2;sm.position.y=.002;g.add(sm);g.userData.shadow=sm;
  return {g,meshes};
 }
 function zoneOf(h,type){
@@ -428,15 +610,18 @@ function zoneOf(h,type){
  if(part==='mirror')return 'Außenspiegel '+sd;
  if(part==='light_f')return 'Scheinwerfer '+sd;if(part==='light_r')return 'Rückleuchte '+sd;
  if(part==='grill')return 'Front / Kühlergrill';if(part==='rw')return 'Heckscheibe';
+ if(part==='plate_f')return 'Kennzeichen vorne';if(part==='plate_r')return 'Kennzeichen hinten';
+ if(part==='ant_f')return 'Antenne vorne (Dach)';if(part==='ant_r')return 'Antenne hinten (Dach)';
+ if(part==='axle_f')return 'Achse vorne';if(part==='axle_r')return 'Achse hinten';if(part==='exhaust')return 'Auspuff';if(part==='tank')return 'Unterboden Mitte';if(part==='under_f')return 'Unterboden vorne';
  const rg=h.object.userData.reg?h.object.userData.reg[h.faceIndex]:null;
  const side=()=>p.x>S.fd?'Kotflügel vorne '+sd:p.x>S.dd?(sd==='links'?'Fahrertür links':'Beifahrertür rechts'):p.x>S.rd?'Tür hinten / Schiebetür '+sd:'Seitenwand hinten '+sd;
  if(rg==='ws')return 'Frontscheibe';if(rg==='rw')return 'Heckscheibe';
  if(rg==='glass')return 'Seitenscheibe '+(p.x>S.frontWin?'vorne':'hinten')+' '+sd;
- if(rg==='under')return 'Unterboden';
+ if(rg==='under')return p.x>S.wheels[0]-.5?'Unterboden vorne':p.x<S.wheels[1]+.5?'Unterboden hinten':'Unterboden Mitte';
  if(rg==='front'||(p.x>S.xf-.1&&p.y<.7))return p.y<.66?'Stoßstange vorne':'Front / Kühlergrill';
  if(rg==='rear'||(p.x<S.xr+.1&&p.y<.7))return p.y<.66?'Stoßstange hinten':'Heckklappe';
  if(rg==='top'||rg==='hood'||rg==='pillar')return p.x>S.hood?'Motorhaube':p.x<S.roofR?'Heckklappe':rg==='pillar'?side():'Dach';
- if(rg==='clad'){if(p.x>S.xf-.45)return 'Stoßstange vorne';if(p.x<S.xr+.45)return 'Stoßstange hinten';return 'Schweller '+sd}
+ if(rg==='clad'||rg==='sill'){if(p.x>S.xf-.45)return 'Stoßstange vorne';if(p.x<S.xr+.45)return 'Stoßstange hinten';return 'Schweller '+sd}
  return side();
 }
 function init3d(){
@@ -448,11 +633,12 @@ function init3d(){
  const l1=new THREE.DirectionalLight(0xffffff,1.15);l1.position.set(5,9,4);scene.add(l1);
  const l2=new THREE.DirectionalLight(0xa9c2ff,.5);l2.position.set(-6,4,-5);scene.add(l2);
  const l3=new THREE.DirectionalLight(0xffffff,.35);l3.position.set(-2,3,6);scene.add(l3);
+ const l4=new THREE.DirectionalLight(0xc8d4f0,.45);l4.position.set(1,-6,2);scene.add(l4);
  Object.assign(T3,{ok:true,R,scene,cam,tgt:new THREE.Vector3(0,.8,0),ray:new THREE.Raycaster()});
  new ResizeObserver(resize3).observe($('#v3'));
  const cv=$('#cv');let st=null;
  cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;st={x:e.clientX,y:e.clientY,th:T3.th,ph:T3.ph,t:Date.now(),drag:false};cv.setPointerCapture(e.pointerId)});
- cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.hypot(dx,dy)>5)st.drag=true;if(st.drag){T3.goal=null;T3.th=st.th+dx*.009;T3.ph=Math.max(.12,Math.min(1.52,st.ph-dy*.009));req()}});
+ cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.hypot(dx,dy)>5)st.drag=true;if(st.drag){T3.goal=null;T3.th=st.th+dx*.009;T3.ph=Math.max(.12,Math.min(2.95,st.ph-dy*.009));req()}});
  cv.addEventListener('pointerup',e=>{if(st&&!st.drag&&Date.now()-st.t<700)pick(e);st=null});
  cv.addEventListener('pointercancel',()=>st=null);
 }
@@ -461,18 +647,20 @@ let rq=0;const req=()=>{if(T3.ok&&!rq)rq=requestAnimationFrame(frame)};
 function frame(){rq=0;
  if(T3.goal){let done=true;for(const k of['th','ph']){if(T3.goal[k]==null)continue;const d=T3.goal[k]-T3[k];if(Math.abs(d)>.002){T3[k]+=d*.16;done=false}else T3[k]=T3.goal[k]}if(done)T3.goal=null;else req()}
  const {th,ph,r,tgt,cam}=T3;cam.position.set(tgt.x+r*Math.sin(ph)*Math.cos(th),tgt.y+r*Math.cos(ph),tgt.z+r*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt);
- T3.R.render(T3.scene,cam);placePins();
+ if(T3.model)T3.model.userData.shadow.visible=cam.position.y>.15;T3.R.render(T3.scene,cam);placePins();
 }
 function goTo(o){const g={...o};if(g.th!=null){let d=g.th-T3.th;d=Math.atan2(Math.sin(d),Math.cos(d));g.th=T3.th+d}T3.goal=g;req()}
-const VIEWS={front:{th:0,ph:1.35},back:{th:Math.PI,ph:1.35},left:{th:-Math.PI/2,ph:1.38},right:{th:Math.PI/2,ph:1.38},top:{ph:.14},home:HOME};
+const VIEWS={front:{th:0,ph:1.35},back:{th:Math.PI,ph:1.35},left:{th:-Math.PI/2,ph:1.38},right:{th:Math.PI/2,ph:1.38},top:{ph:.14},bottom:{ph:2.9},home:HOME};
 function setModel(v){
  if(!T3.ok)return;const typ=SPEC[v.typ]?v.typ:'vito';
  if(T3.type!==typ){if(T3.model)T3.scene.remove(T3.model);const b=buildCar(typ);T3.model=b.g;T3.meshes=b.meshes;T3.scene.add(b.g);T3.type=typ}
  if(T3.vid!==v.id){T3.vid=v.id;Object.assign(T3,HOME);T3.goal=null}
+ if(T3.model.userData.plateKz!==v.kz){T3.model.userData.plateKz=v.kz;for(const p of T3.model.userData.plates){p.material.map.dispose();p.material.map=plateTex(v.kz);p.material.needsUpdate=true}}
  resize3();req();
 }
 function pick(e){
  const v=DATA.fahrzeuge[cur];if(!v||!T3.ok||T3.ro)return;
+ if(!T3.add){toast('Zum Eintragen zuerst „+ Schaden hinzufügen“ drücken');return}
  const rc=$('#cv').getBoundingClientRect();const ndc=new THREE.Vector2(((e.clientX-rc.left)/rc.width)*2-1,-((e.clientY-rc.top)/rc.height)*2+1);
  T3.ray.setFromCamera(ndc,T3.cam);const h=T3.ray.intersectObjects(T3.meshes,false)[0];if(!h)return;
  const n=h.face?h.face.normal.clone().transformDirection(h.object.matrixWorld):new THREE.Vector3(0,1,0);
@@ -508,35 +696,33 @@ function render(){
  document.body.dataset.v=view==='veh'&&!hasV?'list':view;
  for(const s of['home','veh','log'])$('#s-'+s).hidden=rv!==s;
  for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.go===(view==='log'?'log':'list'));
- $('#wachen').innerHTML=[...new Set([WACHE_STD,...all('fahrzeuge').map(v=>v.wache).filter(Boolean)])].map(w=>'<option value="'+esc(w)+'">').join('');
  rSetup();rList();rTrash();if(rv==='veh')rVeh();else if(rv==='log')rLog();
 }
 function rSetup(){
  const el=$('#setup');
- if(broken){el.innerHTML='<div class="card setup"><h2>Datendatei beschädigt</h2><p class="k">Die Datei ließ sich nicht lesen. Damit nichts verloren geht, wird nicht hineingespeichert. Deine Daten sind weiter im Browser gesichert. Öffne eine andere Datei oder lege eine neue an.</p><div class="row"><button class="s" data-fa="open">Andere Datei öffnen</button><button class="p" data-fa="new">Neue Datei anlegen</button></div></div>';return}
- if(fh){el.innerHTML='';return}
- const any=V().length||TR().length;
- if(FSA){el.innerHTML='<div class="card setup"><h2>Datendatei</h2><p class="k">Alle Fahrzeuge, Schäden und Fotos stehen in <b>einer Datei</b> („'+FN+'“). Leg sie z. B. auf dem Laufwerk ab. Ist sie verbunden, lädt das Programm sie beim Öffnen und speichert jede Änderung sofort hinein.</p><div class="row">'+(oldFh?'<button class="g" data-fa="re">„'+esc(oldFh.name)+'“ öffnen</button>':'')+'<button class="'+(oldFh?'s':'p')+'" data-fa="open">'+(oldFh?'Andere Datei öffnen':'Datei öffnen')+'</button><button class="s" data-fa="new">Neue Datei anlegen</button></div></div>';return}
- if(!any){el.innerHTML='<div class="card setup"><h2>Datendatei öffnen</h2><p class="k">Hast du schon eine „'+FN+'“ (z. B. vom PC oder per Mail)? Dann öffne sie, und alles ist da. Sonst leg einfach los. Gespeichert wird zusätzlich im Browser dieses Geräts.</p><div class="row"><button class="p" data-fa="open">Datei öffnen</button></div></div>';return}
- if(fileOutdated()){el.innerHTML='<div class="card setup" style="padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="k" style="flex:1 1 220px"><b style="color:var(--wn)">Änderungen sind noch nicht in der Datendatei.</b> Lade sie herunter, damit du sie auf anderen Geräten öffnen kannst.</span><button class="p" data-fa="dl">Datei herunterladen</button></div>';return}
- el.innerHTML='';
+ if(dirH||Object.keys(DATA.fahrzeuge).length&&!(FSD&&oldDir)){el.innerHTML='';return}
+ el.innerHTML='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1 1 260px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner':'Schon gespeicherte Dateien?')+'</h2><p class="k" style="margin:0">'+
+  (FSD?'Wähle den Ordner, in dem die Fahrzeug-Tracker-Dateien liegen (z. B. auf dem Laufwerk). Beim Öffnen werden alle Stände darin geladen und zusammengeführt. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Öffne deine gespeicherte(n) PDF- oder JSON-Datei(en), dann ist alles wieder da. Mehrere auf einmal werden zusammengeführt.')+'</p></div>'+
+  (FSD&&oldDir?'<button class="g" data-fa="re">Ordner „'+esc(oldDir.name)+'“ laden</button>':'')+(FSD?'<button class="'+(oldDir?'s':'p')+'" data-fa="dir">'+(oldDir?'Anderen Ordner':'Ordner wählen')+'</button>':'')+'<button class="s" data-fa="open">Dateien öffnen</button></div>';
 }
 function fileModal(){
- modal('<h2>Datendatei</h2><p class="k">'+(fh?'Verbunden mit <b style="color:var(--t)">„'+esc(fh.name)+'“</b>. Jede Änderung wird sofort hineingespeichert.':FSA?'Keine Datei verbunden. Gespeichert wird gerade nur im Browser.':'Auf dem Handy kann der Browser die Datei nicht selbst aktualisieren: Öffne sie zum Laden und lade sie nach Änderungen wieder herunter.')+'</p>'+
- '<div class="row"><button class="p" data-fa="open">Datei öffnen</button>'+(FSA?'<button class="s" data-fa="new">'+(fh?'Speichern unter …':'Neue Datei anlegen')+'</button>':'')+'</div>'+
+ modal('<h2>Datei</h2><p class="k">'+(dirH?'Speicherordner: <b style="color:var(--t)">„'+esc(dirH.name)+'“</b>. Jedes „Speichern“ legt dort eine neue Datei an, ältere Stände kommen in „Archiv“.':FSD?'Noch kein Speicherordner. Beim ersten „Speichern“ wählst du ihn aus.':'Am Handy lädt „Speichern“ jedes Mal eine neue Datei herunter. Zum Laden öffnest du sie hier, auch mehrere auf einmal.')+'</p>'+
+ '<label>Format beim Speichern</label><div class="seg" id="fmt"><button data-fmt="pdf" class="'+(FMT==='pdf'?'sel':'')+'">PDF<small>lesbare Übersicht, Daten verschlüsselt drin</small></button><button data-fmt="json" class="'+(FMT==='json'?'sel':'')+'">JSON<small>reine Datendatei, verschlüsselt</small></button></div>'+
+ '<div class="row">'+(FSD?'<button class="p" data-fa="dir">'+(dirH?'Anderen Ordner wählen':'Ordner wählen')+'</button>':'')+'<button class="'+(FSD?'s':'p')+'" data-fa="open">Dateien öffnen</button></div>'+
  '<div class="row"><button class="s" data-fa="dl">Kopie herunterladen</button></div>'+
- '<p class="k" style="margin-top:12px">Beim Öffnen wird der Inhalt mit den vorhandenen Daten zusammengeführt, es geht nichts verloren. So kommen Daten vom PC aufs Handy und zurück. Fotos sind in der Datei enthalten.</p>'+
+ '<p class="k" style="margin-top:12px">Alle Stände werden beim Öffnen zusammengeführt. Arbeiten zwei Kollegen gleichzeitig, geht so nichts verloren. Fotos und Daten stecken verschlüsselt in der Datei. Die PDF bitte nicht in einem PDF-Programm bearbeiten.</p>'+
  '<div class="row"><button class="s" data-x>Schließen</button></div>');
+ $('#fmt').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;FMT=b.dataset.fmt;try{localStorage.setItem('ft_fmt',FMT)}catch(x){}$('#fmt').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const a=b.dataset.fa;if(a!=='open'||FSA)close();
- if(a==='open')openFile();else if(a==='new')newFile();else if(a==='dl')exportFile();else if(a==='re'&&oldFh)connectFile(oldFh,false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const a=b.dataset.fa;if(a!=='open')close();
+ if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect()});
 const ruefe=v=>[v.funk,...(v.funkHist||[]).map(h=>h.alt)].filter(Boolean).join(' ');
 function vCard(v){const ds=dOf(v.id);const o=ds.filter(d=>d.status==='o');const ohne=o.filter(d=>!d.sm).length;
- return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,v.wache].filter(Boolean).join(' · ')||TYP[v.typ])+'</span><div class="vbs">'+
+ return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,TYP[v.typ]].filter(Boolean).join(' · '))+'</span><div class="vbs">'+
  (isTrash(v)?'<span class="bd m">im Löschordner seit '+esc(new Date(v.trash.at).toLocaleDateString('de-DE'))+'</span>':(o.length?'<span class="bd n">'+o.length+(o.length>1?' Schäden':' Schaden')+'</span>':'<span class="bd ok">keine Schäden</span>')+(ohne?'<span class="bd w">'+ohne+' ohne Meldung</span>':''))+'</div></div></button></div>'}
 function rList(){
  const q=$('#q').value.trim().toLowerCase();const act=V();
- const vs=act.filter(v=>!q||(v.kz+' '+ruefe(v)+' '+(v.wache||'')+' '+(TYP[v.typ]||'')).toLowerCase().includes(q)).sort((a,b)=>a.kz.localeCompare(b.kz,'de'));
+ const vs=act.filter(v=>!q||(v.kz+' '+ruefe(v)+' '+(TYP[v.typ]||'')).toLowerCase().includes(q)).sort((a,b)=>a.kz.localeCompare(b.kz,'de'));
  $('#vcount').textContent=act.length?act.length+(act.length>1?' Fahrzeuge':' Fahrzeug'):'';
  if(!act.length){$('#vl').innerHTML='<div class="card emp"><b>Noch keine Fahrzeuge</b><p class="k">Leg den ersten Funkstreifenwagen an und markiere seine vorhandenen Schäden am 3D-Modell.</p></div>';return}
  if(!vs.length){$('#vl').innerHTML='<div class="card emp k">Kein Treffer für „'+esc(q)+'“</div>';return}
@@ -544,23 +730,23 @@ function rList(){
 }
 function rTrash(){
  const t=TR().sort((a,b)=>b.trash.at-a.trash.at);
- if(!t.length&&!pwRec()){$('#trash').innerHTML='';return}
- $('#trash').innerHTML='<details class="trs"'+(trashOpen?' open':'')+'><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschordner ('+t.length+')</summary>'+(t.length?t.map(vCard).join(''):'<div class="k" style="padding:4px 2px">Leer</div>')+(pwRec()?'<button class="lnk" id="pwChange">Lösch-Passwort ändern</button>':'')+'</details>';
+ if(!t.length){$('#trash').innerHTML='';return}
+ $('#trash').innerHTML='<details class="trs"'+(trashOpen?' open':'')+'><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschordner ('+t.length+')</summary>'+(t.length?t.map(vCard).join(''):'<div class="k" style="padding:4px 2px">Leer</div>')+'</details>';
  const d=$('#trash details');d.ontoggle=()=>trashOpen=d.open;
 }
 function rVeh(){
  const v=DATA.fahrzeuge[cur];const tr=isTrash(v);T3.ro=tr;setModel(v);
  $('#s-veh').classList.toggle('trashed',tr);
- const touchy=matchMedia('(pointer:coarse)').matches;$('#vhint').innerHTML=tr?'Nur Ansicht – Fahrzeug liegt im Löschordner':touchy?'Wischen = drehen · <b style="color:var(--t)">Tippen = Schaden markieren</b>':'Ziehen = drehen · <b style="color:var(--t)">Klick auf das Fahrzeug = Schaden markieren</b>';
+ if(T3.vid!==v.id&&T3.add)setAdd(false);hint();
  const ds=dOf(v.id);const c={o:0,rep:0};ds.forEach(d=>c[d.status]++);
  const sorted=ds.filter(d=>filt[d.status]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
  const vl=L().filter(l=>l.vid===v.id).sort((a,b)=>b.at-a.at).slice(0,8);
  const fh=(v.funkHist||[]).slice(-3).reverse().map(h=>h.alt).filter(Boolean);
- $('#vhead').innerHTML='<div class="vhd"><button class="bb back" id="back" aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button><h2>'+esc(v.kz)+'<span class="k">'+esc([v.funk?'Rufname '+v.funk:'',v.wache,TYP[v.typ],v.notiz].filter(Boolean).join(' · '))+(fh.length?' · früher: '+esc(fh.join(', ')):'')+'</span></h2>'+(tr?'':'<button class="bb" id="editV" title="Fahrzeug bearbeiten" aria-label="Fahrzeug bearbeiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>')+'</div>'+
+ $('#vhead').innerHTML='<div class="vhd"><button class="bb back" id="back" aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button><h2>'+esc(v.kz)+'<span class="k">'+esc([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · '))+(fh.length?' · früher: '+esc(fh.join(', ')):'')+'</span></h2>'+(tr?'':'<button class="bb" id="editV" title="Fahrzeug bearbeiten" aria-label="Fahrzeug bearbeiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>')+'</div>'+
  (tr?'<div class="card trb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div><b>Im Löschordner</b><div class="k">Verschoben am '+esc(fmt(v.trash.at))+' von '+esc(who(v.trash.by))+'. Nur Ansicht, keine Änderungen möglich.</div></div><button class="s" id="restore">Wiederherstellen</button><button class="d" id="purge">Endgültig löschen …</button></div>':'');
  $('#vflt').innerHTML=['o','rep'].map(s=>'<button data-f="'+s+'" class="'+(filt[s]?'on':'')+'" style="--dc:'+ST[s].c+'"><i></i>'+ST[s].t+' '+c[s]+'</button>').join('');
  $('#dlist').innerHTML='<h2>Dokumentierte Schäden <span class="k">'+sorted.length+'</span></h2>'+(sorted.length?sorted.map(d=>{const s=ST[d.status];
-  return '<button class="dl" data-d="'+esc(d.id)+'"><span class="num" style="background:'+s.c+'">'+numOf(d)+'</span><span class="dt"><b>'+esc(d.art)+' · '+esc(d.zone)+'</b><span class="k">festgestellt '+esc(fdt(d.date))+' · '+esc(who(d.by))+(d.size?' · '+esc(d.size):'')+'</span>'+(d.text?'<span class="k" style="color:var(--t);opacity:.85">'+esc(d.text.length>90?d.text.slice(0,90)+' …':d.text)+'</span>':'')+'<span class="vbs">'+(d.status==='rep'?'<span class="bd ok">Repariert</span>':'')+(d.sm?'<span class="bd b">✓ Schadensmeldung</span>':'<span class="bd w">keine Schadensmeldung</span>')+'</span></span>'+(d.photos&&d.photos[0]?img(d.photos[0],'th'):'')+'</button>'}).join(''):'<div class="k">'+(ds.length?'Keine Schäden in diesem Filter.':tr?'Keine Schäden dokumentiert.':'Noch keine Schäden dokumentiert. Klicke links auf die betroffene Stelle am Fahrzeug.')+'</div>');
+  return '<button class="dl" data-d="'+esc(d.id)+'"><span class="num" style="background:'+s.c+'">'+numOf(d)+'</span><span class="dt"><b>'+esc(d.art)+' · '+esc(d.zone)+'</b><span class="k">festgestellt '+esc(fdtt(d))+' · '+esc(who(d.by))+(d.size?' · '+esc(d.size):'')+'</span>'+(d.text?'<span class="k" style="color:var(--t);opacity:.85">'+esc(d.text.length>90?d.text.slice(0,90)+' …':d.text)+'</span>':'')+'<span class="vbs">'+(d.status==='rep'?'<span class="bd ok">Repariert</span>':'')+(d.sm?'<span class="bd b">✓ Schadensmeldung</span>':'<span class="bd w">keine Schadensmeldung</span>')+'</span></span>'+(d.photos&&d.photos[0]?img(d.photos[0],'th'):'')+'</button>'}).join(''):'<div class="k">'+(ds.length?'Keine Schäden in diesem Filter.':tr?'Keine Schäden dokumentiert.':'Noch keine Schäden dokumentiert. Klicke links auf die betroffene Stelle am Fahrzeug.')+'</div>');
  $('#vlog').innerHTML='<h2>Verlauf dieses Fahrzeugs</h2>'+(vl.length?vl.map(l=>'<div class="tr"><span class="tt">'+esc(fmt(l.at))+'</span><span>'+esc(l.t)+'<div class="k">'+esc(who(l.by))+'</div></span></div>').join(''):'<div class="k">Noch keine Einträge.</div>');
  hydrate($('#dlist'));buildPins();
 }
@@ -571,11 +757,13 @@ function rLog(){
 
 /* ================= Dialoge ================= */
 function modal(h,cls){const o=$('#ov');o.innerHTML='<div class="md '+(cls||'')+'">'+h+'</div>';o.hidden=false;hydrate(o)}
-function close(){$('#ov').hidden=true;$('#ov').innerHTML='';if(T3.tmp){T3.tmp=null;buildPins()}}
+function close(){$('#ov').hidden=true;$('#ov').innerHTML='';if(T3.tmp){T3.tmp=null;buildPins()}if(T3.add)setAdd(false)}
+function setAdd(on){if(on&&!needName())return;T3.add=!!on;$('#v3').classList.toggle('adding',T3.add);const b=$('#addD');if(b){b.textContent=T3.add?'Abbrechen':'+ Schaden hinzufügen';b.classList.toggle('on',T3.add)}hint()}
+function hint(){const v=DATA.fahrzeuge[cur],tr=v&&v.trash,touchy=matchMedia('(pointer:coarse)').matches;$('#vhint').innerHTML=tr?'Nur Ansicht – Fahrzeug liegt im Löschordner':T3.add?'<b style="color:var(--wn)">'+(touchy?'Tippe':'Klicke')+' jetzt genau auf die beschädigte Stelle</b>':(touchy?'Wischen':'Ziehen')+' = drehen · Schaden eintragen: <b style="color:var(--t)">„+ Schaden hinzufügen“</b>';$('#addD').hidden=!!tr}
 $('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')close()});
 $('#ov').addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.querySelector('.big');if(b)b.remove();else if(!$('#ov').hidden)close()}});
-function needName(){if(me)return true;toast('Bitte oben bei „Bearbeiter“ deinen Namen eintragen');$('#me').focus();return false}
+function needName(){if(me)return true;login();return false}
 
 function vForm(v){
  const n=!v;v=v||{typ:'vito'};let typ=v.typ||'vito';
@@ -583,9 +771,9 @@ function vForm(v){
  '<label>Fahrzeugtyp</label><div class="tsel" id="ftyp">'+Object.keys(TYP).map(t=>'<button data-t="'+t+'" class="'+(t===typ?'sel':'')+'">'+ICON[t]+TYP[t]+'</button>').join('')+'</div>'+
  '<div class="two"><div><label>Kennzeichen *</label><input id="fk" value="'+esc(v.kz||'')+'" placeholder="z. B. 11234" autocomplete="off"><div class="prev" id="fkp"></div></div>'+
  '<div><label>Rufname</label><input id="ff" value="'+esc(v.funk||'')+'" placeholder="z. B. 31 oder 1231" autocomplete="off"><div class="prev" id="ffp"></div></div></div>'+
- '<label>Wache / Dienststelle</label><input id="fw" list="wachen" value="'+esc(n?WACHE_STD:(v.wache||''))+'">'+
- '<label>Bemerkung</label><input id="fn" value="'+esc(v.notiz||'')+'" placeholder="z. B. Pool-Fahrzeug">'+
- '<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="fsave">Speichern</button></div>'+
+ 
+ 
+ '<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="fsave">'+(n?'Hinzufügen':'Speichern')+'</button></div>'+
  (n?'':'<button class="d" id="fdel" style="width:100%;margin-top:14px">Fahrzeug löschen …</button>'));
  $('#ftyp').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;typ=b.dataset.t;$('#ftyp').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const pk=()=>{const raw=$('#fk').value.trim(),k=normKz(raw),dup=k&&all('fahrzeuge').some(x=>x.kz===k&&x.id!==v.id);const e=$('#fkp');
@@ -598,7 +786,7 @@ function vForm(v){
  $('#fsave').onclick=()=>{const kz=normKz($('#fk').value);if(!kz){$('#fk').focus();toast('Kennzeichen fehlt');return}
   if(all('fahrzeuge').some(x=>x.kz===kz&&x.id!==v.id)){toast('Kennzeichen „'+kz+'“ ist schon angelegt');return}
   const funk=normRuf($('#ff').value);
-  const o={kz,funk,typ,wache:$('#fw').value.trim(),notiz:$('#fn').value.trim()};
+  const o={kz,funk,typ};
   if(n){const id=uid();put('fahrzeuge',id,{...o,created:Date.now(),by:me,funkHist:[]});log({id,kz},'Fahrzeug angelegt ('+TYP[typ]+(funk?', Rufname '+funk:'')+')');close();cur=id;go(wide()?'list':'veh');return}
   if(funk!==(v.funk||'')){o.funkHist=[...(v.funkHist||[]),{alt:v.funk||'',neu:funk,at:Date.now(),by:me}];log({id:v.id,kz},'Rufname geändert: '+(v.funk||'–')+' → '+(funk||'–'))}
   if(kz!==v.kz)log({id:v.id,kz},'Kennzeichen geändert: '+v.kz+' → '+kz);
@@ -607,33 +795,17 @@ function vForm(v){
 }
 /* Löschen: 2× nachfragen → Löschordner; endgültig nur mit Passwort */
 function trashStep1(v){
- modal('<h2>'+esc(v.kz)+' löschen?</h2><p class="k">Das Fahrzeug wird zuerst in den <b>Löschordner</b> verschoben und dort ausgegraut. Von dort kann es wiederhergestellt werden. Endgültig gelöscht werden kann es nur mit dem Lösch-Passwort.</p><p class="k">Betroffen: '+dOf(v.id).length+' dokumentierte Schäden.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="d" id="t1">Ja, weiter</button></div>','dz');
- $('#t1').onclick=()=>{
-  modal('<h2>Wirklich in den Löschordner?</h2><p class="k">Zur Sicherheit: Tippe das Kennzeichen ein.</p><label>Kennzeichen</label><input id="tk" placeholder="'+esc(v.kz)+'" autocomplete="off"><div class="row"><button class="s" data-x>Abbrechen</button><button class="dd" id="t2" disabled>In den Löschordner verschieben</button></div>','dz');
-  const tk=$('#tk');tk.focus();tk.oninput=()=>$('#t2').disabled=normKz(tk.value)!==v.kz;
-  $('#t2').onclick=()=>{if(normKz(tk.value)!==v.kz)return;put('fahrzeuge',v.id,{trash:{at:Date.now(),by:me}});log(v,'in den Löschordner verschoben');trashOpen=true;close();toast(v.kz+' liegt jetzt im Löschordner')};
- };
+ modal('<h2>'+esc(v.kz)+' löschen?</h2><p class="k">Das Fahrzeug wird in den <b>Löschordner</b> verschoben und dort ausgegraut. Von dort kann es wiederhergestellt werden.</p><p class="k">Betroffen: '+dOf(v.id).length+' dokumentierte Schäden.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="d" id="t1">Ja, weiter</button></div>','dz');
+ $('#t1').onclick=()=>askPw('Wirklich in den Löschordner?','Zum Löschen bitte das Lösch-Passwort eingeben.','In den Löschordner verschieben',()=>{put('fahrzeuge',v.id,{trash:{at:Date.now(),by:me}});log(v,'in den Löschordner verschoben');trashOpen=true;close();toast(v.kz+' liegt jetzt im Löschordner')});
 }
 function restore(v){unset('fahrzeuge',v.id,'trash');log(v,'aus dem Löschordner wiederhergestellt');toast(v.kz+' wiederhergestellt')}
-function setPw(after){
- modal('<h2>Lösch-Passwort festlegen</h2><p class="k">Ohne dieses Passwort kann niemand Fahrzeuge endgültig löschen. Gut merken – zurücksetzen geht nicht.</p><label>Neues Passwort (mind. 4 Zeichen)</label><input type="password" id="p1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="p2" autocomplete="new-password"><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="ps">Festlegen</button></div>');
- $('#p1').focus();
- $('#ps').onclick=async()=>{const a=$('#p1').value,b=$('#p2').value;if(a.length<4){toast('Mindestens 4 Zeichen');return}if(a!==b){toast('Passwörter stimmen nicht überein');return}
-  const salt=uid();put('einstellungen','pw',{hash:await hashPw(a,salt),salt,at:Date.now(),by:me});log(null,'Lösch-Passwort festgelegt');toast('Lösch-Passwort gespeichert');if(after)after();else close()};
-}
-function changePw(){
- modal('<h2>Lösch-Passwort ändern</h2><label>Bisheriges Passwort</label><input type="password" id="po" autocomplete="current-password"><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="pc">Weiter</button></div>');$('#po').focus();
- $('#pc').onclick=async()=>{if(!(await pwCheck($('#po').value))){toast('Falsches Passwort');return}setPw()};
-}
 function purge(v){
- if(!needName())return;
- if(!pwRec()){setPw(()=>purge(v));return}
- const n=dOf(v.id).length;
+ if(!needName())return;const n=dOf(v.id).length;
  modal('<h2>'+esc(v.kz)+' endgültig löschen</h2><p class="k">Das Fahrzeug, alle '+n+' Schäden und ihre Fotos werden unwiderruflich entfernt.</p><label>Lösch-Passwort</label><input type="password" id="pp" autocomplete="current-password"><label class="ck" style="margin-top:12px"><input type="checkbox" id="pa">Mir ist klar, dass das nicht rückgängig zu machen ist.</label><div class="row"><button class="s" data-x>Abbrechen</button><button class="dd" id="pg" disabled>Weiter</button></div>','dz');
  $('#pp').focus();const chk=()=>$('#pg').disabled=!($('#pa').checked&&$('#pp').value);$('#pa').onchange=chk;$('#pp').oninput=chk;
  $('#pg').onclick=async()=>{if(!(await pwCheck($('#pp').value))){toast('Falsches Passwort');$('#pp').select();return}
   modal('<h2>Letzte Abfrage</h2><p class="k"><b style="color:var(--t)">'+esc(v.kz)+'</b> mit '+n+' Schäden jetzt endgültig löschen?</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="dd" id="pf">Endgültig löschen</button></div>','dz');
-  $('#pf').onclick=async()=>{const ds=dOf(v.id);for(const d of ds){kill('schaeden',d.id)}
+  $('#pf').onclick=()=>{const ds=dOf(v.id);for(const d of ds)kill('schaeden',d.id);
    kill('fahrzeuge',v.id);log({id:null,kz:v.kz},'endgültig gelöscht ('+ds.length+' Schäden)');cur=null;close();go('list');toast(v.kz+' wurde endgültig gelöscht')};
  };
 }
@@ -648,18 +820,18 @@ function addForm(v,p,n,z){
  pend=[];let art='Kratzer',size='klein';T3.tmp={p,n};buildPins();
  modal('<h2>Schaden dokumentieren</h2><div class="k">'+esc(v.kz)+(v.funk?' · '+esc(v.funk):'')+' · '+esc(TYP[v.typ]||'')+'</div>'+
  '<label>Stelle (aus dem Klick erkannt, bei Bedarf ändern)</label><select id="mz">'+ZONES.map(o=>'<option'+(o===z?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>'+
- '<label>Art</label><div id="ma">'+ARTEN.map(a=>'<button class="chip'+(a===art?' sel':'')+'" data-a="'+esc(a)+'">'+esc(a)+'</button>').join('')+'</div>'+
+ '<label>Art des Schadens</label><select id="ma">'+ARTEN.map(a=>'<option'+(a===art?' selected':'')+'>'+esc(a)+'</option>').join('')+'</select>'+
  '<label>Größe</label><div id="mg">'+GR.map(a=>'<button class="chip'+(a===size?' sel':'')+'" data-g="'+a+'">'+a+'</button>').join('')+'</div>'+
- '<label>Festgestellt am</label><input type="date" id="md" value="'+today()+'" style="max-width:220px">'+
+ '<div class="two"><div><label>Festgestellt am</label><input type="date" id="md" value="'+today()+'"></div><div><label>Uhrzeit</label><input type="time" id="mtm" value="'+nowHM()+'"></div></div>'+
  '<label class="ck"><input type="checkbox" id="msm">Schadensmeldung vorhanden</label>'+
  '<label>Beschreibung</label><textarea id="mt" placeholder="z. B. ca. 10 cm Kratzer unterhalb des Türgriffs, Lack bis Grundierung"></textarea>'+
- photoField()+'<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="msave">Speichern</button></div>');
+ photoField()+'<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="msave">Hinzufügen</button></div>');
  bindPhoto();
- $('#ma').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;art=b.dataset.a;$('#ma').querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c===b))};
+ $('#ma').onchange=e=>art=e.target.value;
  $('#mg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;size=b.dataset.g;$('#mg').querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c===b))};
  $('#msave').onclick=async()=>{const b=$('#msave');b.disabled=true;if(pend.length)b.textContent='Speichere Fotos …';
   const photos=await storeAll(v.kz);const id=uid(),now=Date.now(),sm=$('#msm').checked;
-  put('schaeden',id,{vid:v.id,p,n,zone:$('#mz').value,art,size,date:$('#md').value||today(),sm,text:$('#mt').value.trim(),status:'o',created:now,by:me,photos,hist:[{at:now,by:me,a:'dokumentiert'+(sm?' (Schadensmeldung vorhanden)':'')}]});
+  put('schaeden',id,{vid:v.id,p,n,zone:$('#mz').value,art,size,date:$('#md').value||today(),time:$('#mtm').value||'',sm,text:$('#mt').value.trim(),status:'o',created:now,by:me,photos,hist:[{at:now,by:me,a:'dokumentiert'+(sm?' (Schadensmeldung vorhanden)':'')}]});
   T3.tmp=null;log(v,'Schaden dokumentiert: '+art+', '+$('#mz').value);close();toast('Schaden gespeichert')};
 }
 
@@ -667,7 +839,7 @@ function detail(d){
  const v=DATA.fahrzeuge[d.vid]||{};const s=ST[d.status];const ro=isTrash(v);pend=[];focusD(d);
  modal('<div style="display:flex;align-items:center;gap:12px"><span class="num" style="background:'+s.c+';width:34px;height:34px;font-size:14px">'+numOf(d)+'</span><div><h2>'+esc(d.art)+' · '+esc(d.zone)+'</h2><div class="k">'+esc(v.kz||'')+'</div></div></div>'+
  (d.photos&&d.photos.length?'<div class="fg">'+d.photos.map(p=>img(p,'')).join('')+'</div>':'')+
- '<div class="inf"><span>Status</span><span><span class="bd '+s.bd+'">'+s.t+'</span></span><span>Festgestellt am</span><span>'+esc(fdt(d.date))+'</span><span>Dokumentiert</span><span>'+esc(fmt(d.created))+' · '+esc(who(d.by))+'</span><span>Größe</span><span>'+esc(d.size||'–')+'</span>'+(ro?'<span>Schadensmeldung</span><span>'+(d.sm?'vorhanden':'keine')+'</span>':'')+'</div>'+
+ '<div class="inf"><span>Status</span><span><span class="bd '+s.bd+'">'+s.t+'</span></span><span>Festgestellt</span><span>'+esc(fdtt(d))+'</span><span>Dokumentiert</span><span>'+esc(fmt(d.created))+' · '+esc(who(d.by))+'</span><span>Größe</span><span>'+esc(d.size||'–')+'</span>'+(ro?'<span>Schadensmeldung</span><span>'+(d.sm?'vorhanden':'keine')+'</span>':'')+'</div>'+
  (ro?(d.text?'<p>'+esc(d.text)+'</p>':'')+'<div class="row"><button class="s" data-x>Schließen</button></div>':
  '<label class="ck"><input type="checkbox" id="dsm"'+(d.sm?' checked':'')+'>Schadensmeldung vorhanden</label>'+
  '<label>Beschreibung</label><textarea id="dt">'+esc(d.text||'')+'</textarea>'+
@@ -685,29 +857,28 @@ function detail(d){
   if(t!==(d.text||'')){p.text=t;ch.push('Beschreibung geändert')}if(sm!==!!d.sm){p.sm=sm;ch.push(sm?'Schadensmeldung vorhanden':'Schadensmeldung entfernt')}
   if(pend.length){b.textContent='Speichere Fotos …';p.photos=[...(d.photos||[]),...await storeAll(v.kz)];ch.push('Fotos ergänzt')}
   if(ch.length){p.hist=[...(d.hist||[]),{at:Date.now(),by:me,a:ch.join(', ')}];put('schaeden',d.id,p);toast('Gespeichert')}close()};
- $('#ddel').onclick=()=>{modal('<h2>Schaden #'+numOf(d)+' löschen?</h2><p class="k">Nur für Fehleinträge. Ein behobener Schaden sollte als „Repariert“ markiert werden, damit die Historie erhalten bleibt.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="d" id="ddel2">Löschen</button></div>','dz');
-  $('#ddel2').onclick=()=>{log(v,'Schaden gelöscht: '+d.art+', '+d.zone);kill('schaeden',d.id);close()}};
+ $('#ddel').onclick=()=>askPw('Schaden #'+numOf(d)+' löschen?','Nur für Fehleinträge. Ein behobener Schaden sollte als „Repariert“ markiert werden, damit die Historie erhalten bleibt. Zum Löschen bitte das Lösch-Passwort eingeben.','Schaden löschen',()=>{log(v,'Schaden gelöscht: '+d.art+', '+d.zone);kill('schaeden',d.id);close();toast('Schaden gelöscht')});
 }
 
 /* ================= Ereignisse ================= */
 $('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 $('#q').oninput=rList;
 $('#addV').onclick=()=>vForm();
-$('#dirB').onclick=fileModal;
+$('#dirB').onclick=fileModal;$('#saveB').onclick=saveFile;
 const openV=e=>{const b=e.target.closest('[data-v]');if(b){cur=b.dataset.v;go(wide()?'list':'veh')}};
 $('#vl').onclick=openV;
-$('#trash').onclick=e=>{if(e.target.closest('#pwChange'))return changePw();openV(e)};
+$('#trash').onclick=openV;
 $('#vhead').onclick=e=>{const v=DATA.fahrzeuge[cur];if(!v)return;if(e.target.closest('#back'))go('list');if(e.target.closest('#editV'))vForm(v);if(e.target.closest('#restore'))restore(v);if(e.target.closest('#purge'))purge(v)};
 $('#vflt').onclick=e=>{const f=e.target.closest('[data-f]');if(f){filt[f.dataset.f]=filt[f.dataset.f]?0:1;rVeh()}};
 $('#dlist').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.schaeden[p.dataset.d];if(d)detail(d)}};
 $('#pins').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.schaeden[p.dataset.d];if(d)detail(d)}};
-document.querySelector('.vtb').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.view)goTo(VIEWS[b.dataset.view])};
+document.querySelector('.vtb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addD')return setAdd(!T3.add);if(b.dataset.view)goTo(VIEWS[b.dataset.view])};
 matchMedia('(min-width:900px)').addEventListener('change',render);
-init3d();status();render();
+init3d();status();render();showWho();if(!me)login();
 (async()=>{try{const t=await idb('get','data');if(t){merge(JSON.parse(t));savedAt=Date.now()}changedAt=(await idb('get','chg'))||0;exportedAt=(await idb('get','exp'))||0}catch(e){}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
- status();render();if(!FSA)return;try{const h=await idb('get','file');if(!h)return;oldFh=h;
- if((await h.queryPermission({mode:'readwrite'}))==='granted')await connectFile(h,false);else render()}catch(e){}})();
+ status();render();if(!FSD)return;try{const h=await idb('get','dir');if(!h)return;oldDir=h;
+ if((await h.queryPermission({mode:'readwrite'}))==='granted'){dirH=h;await loadFolder(true)}render()}catch(e){}})();
 }
 </script>
 </body>
