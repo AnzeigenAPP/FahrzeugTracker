@@ -218,6 +218,7 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 <div id="ov" class="ov" hidden></div>
 <div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
 <div id="ts" class="ts" hidden></div>
+<input type="file" id="syncIn" accept="application/pdf,.pdf,application/json,.json" hidden>
 <input type="file" id="jsonIn" accept="application/pdf,.pdf,application/json,.json" multiple hidden>
 
 <script>/**
@@ -351,16 +352,21 @@ const idb=(m,k,v)=>new Promise((res,rej)=>{try{const r=indexedDB.open('fahrzeug-
 function takeAll(list){if(!list.length)return;const U={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};const keep=DATA;DATA=U;list.forEach(merge);DATA=keep;
  const cov=covers(U);merge(U);if(cov)exportedAt=Date.now();else changedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});dirty=true;save();render();status()}
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+'-'+z(d.getMinutes())+'-'+z(d.getSeconds())};
-const newName=()=>'Fahrzeugtracker_'+stamp()+'_'+(me||'').split(' ').pop().replace(/[^\p{L}0-9-]/gu,'')+'.'+FMT;
+const newName=()=>'Fahrzeugtracker.pdf';
 async function fileBlob(){const enc=await encPayload();return FMT==='pdf'?new Blob([pdfBytes(enc)],{type:'application/pdf'}):new Blob([enc],{type:'application/json'})}
 async function readFolder(){const out=[],names=[];for await(const [name,h] of dirH.entries()){if(h.kind!=='file'||!FNRE.test(name))continue;try{const j=await parseFile(await h.getFile());if(j&&j.fahrzeuge){out.push(j);names.push(name)}}catch(e){}}return {out,names}}
 async function loadFolder(quiet){if(!dirH)return;try{const r=await readFolder();takeAll(r.out);r.names.forEach(n=>merged.add(n));if(!quiet)toast(r.names.length?r.names.length+' Stand/Stände aus „'+dirH.name+'“ geladen':'Ordner „'+dirH.name+'“ ist noch leer')}catch(e){toast('Ordner nicht lesbar: '+(e.message||e))}render();status()}
 async function pickFolder(){try{const h=await window.showDirectoryPicker({id:'fahrzeugtracker',mode:'readwrite'});if((await h.requestPermission({mode:'readwrite'}))!=='granted'){toast('Ohne Schreibrecht kann nicht gespeichert werden');return false}
  dirH=h;oldDir=h;merged=new Set();try{await idb('put','dir',h)}catch(e){}await loadFolder();return true}catch(e){if(e.name!=='AbortError')toast('Ordner konnte nicht geöffnet werden: '+(e.message||e));return false}}
 async function reconnect(){if(!oldDir)return;try{if((await oldDir.requestPermission({mode:'readwrite'}))==='granted'){dirH=oldDir;merged=new Set();await loadFolder()}else toast('Zugriff nicht erlaubt')}catch(e){toast('Zugriff nicht möglich')}}
+async function doDownload(synced){download(newName(),await fileBlob());exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});log(null,'gespeichert'+(synced?' (mit aktuellem Stand abgeglichen)':' (ohne Abgleich)'));exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();
+ toast('„'+newName()+'“ heruntergeladen – jetzt die alte Datei in der Ablage damit ersetzen')}
 async function saveFile(){
  if(!needName())return;
- if(!FSD){download(newName(),await fileBlob());exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();toast('PDF „'+newName()+'“ heruntergeladen – liegt in deinen Downloads');return}
+ if(!FSD){
+  modal('<h2>Speichern</h2><p class="k">Damit nichts verloren geht, wenn Kollegen in der Zwischenzeit gespeichert haben: <b style="color:var(--t)">Wähle zuerst die aktuelle „Fahrzeugtracker.pdf“</b> aus eurer Ablage. Der Tracker übernimmt deren neue Einträge, fügt deine hinzu und lädt die neue „Fahrzeugtracker.pdf“ herunter.</p><p class="k">Danach die alte Datei in der Ablage durch die neue ersetzen.</p>'+
+   '<div class="row"><button class="g" id="sv1">Aktuelle PDF wählen und speichern</button></div><div class="row"><button class="s" id="sv2">Ohne Abgleich speichern</button><button class="s" data-x>Abbrechen</button></div><p class="k" style="margin-top:8px">„Ohne Abgleich“ nur beim allerersten Speichern oder wenn sicher niemand sonst gespeichert hat.</p>');
+  $('#sv1').onclick=()=>$('#syncIn').click();$('#sv2').onclick=()=>{close();doDownload(false)};return}
  if(!dirH){if(oldDir){try{if((await oldDir.requestPermission({mode:'readwrite'}))==='granted'){dirH=oldDir}}catch(e){}}if(!dirH&&!(await pickFolder()))return}
  try{const r=await readFolder();const fresh=r.out.filter((_,i)=>!merged.has(r.names[i]));if(fresh.length){const keep=exportedAt;takeAll(fresh)}r.names.forEach(n=>merged.add(n));
   const name=newName(),fh=await dirH.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fileBlob());await w.close();
@@ -374,6 +380,10 @@ async function exportCopy(){download(newName(),await fileBlob());toast('Kopie he
 $('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];let bad=0;
  for(const f of fs){try{const j=await parseFile(f);if(j&&j.fahrzeuge)ok.push(j);else bad++}catch(x){bad++}}
  close();if(ok.length){takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''))}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
+$('#syncIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
+ try{j=await parseFile(f);if(!j||!j.fahrzeuge)throw new Error('Das ist keine Fahrzeug-Tracker-Datei')}catch(x){toast(x&&x.message||'Datei nicht lesbar');return}
+ close();const n0=Object.keys(DATA.fahrzeuge).length+Object.keys(DATA.schaeden).length;merge(j);changedAt=Date.now();dirty=true;save();render();
+ const n1=Object.keys(DATA.fahrzeuge).length+Object.keys(DATA.schaeden).length;await doDownload(true);if(n1>n0)toast('Neue Einträge von Kollegen übernommen – „Fahrzeugtracker.pdf“ heruntergeladen, alte Datei ersetzen')};
 window.addEventListener('beforeunload',e=>{if(dirty||unsaved()){e.preventDefault();e.returnValue=''}});
 /* ================= PDF: lesbare Übersicht + alle Daten als Anhang ================= */
 const WIN={'›':155,'‹':139,'–':150,'—':151,'„':132,'“':147,'”':148,'‚':130,'‘':145,'’':146,'…':133,'€':128,'•':149};
@@ -742,7 +752,7 @@ function rSetup(){
  if(restoreSnap)h+='<div class="card setup" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#7a5a12"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">Ungespeicherte Änderungen gefunden</h2><p class="k" style="margin:0">Vom '+esc(fmt(restoreSnap.at))+' auf diesem Gerät, nie in eine Datei gespeichert. Wiederherstellen und danach speichern?</p></div><button class="g" data-fa="rs">Wiederherstellen</button><button class="s" data-fa="rx">Verwerfen</button></div>';
  const empty=!Object.keys(DATA.fahrzeuge).length;
  if(!dirH&&empty)h+='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap'+(h?';margin-top:10px':'')+'"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner laden':'PDF laden')+'</h2><p class="k" style="margin:0">'+
-  (FSD?'Das Programm lädt immer aus den Dateien im Speicherordner und führt alle Stände zusammen. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Lade die neueste Fahrzeug-Tracker-PDF, dann ist alles wieder da. Mehrere auf einmal werden zusammengeführt. Nach der Arbeit einmal auf <b style="color:#4ade80">Speichern</b>: Das lädt eine neue PDF herunter, die alte bleibt erhalten.')+'</p></div>'+
+  (FSD?'Das Programm lädt immer aus den Dateien im Speicherordner und führt alle Stände zusammen. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Lade die aktuelle „Fahrzeugtracker.pdf“, dann ist alles wieder da. Am Ende auf <b style="color:#4ade80">Speichern</b>: Der Tracker gleicht vorher noch einmal mit der aktuellen PDF ab und gibt dann die neue aus, mit der du die alte ersetzt.')+'</p></div>'+
   (FSD&&oldDir?'<button class="g" data-fa="re">Ordner „'+esc(oldDir.name)+'“ laden</button>':'')+(FSD?'<button class="'+(oldDir?'s':'p')+'" data-fa="dir">'+(oldDir?'Anderen Ordner':'Ordner wählen')+'</button>':'')+'<button class="'+(FSD?'s':'p')+'" data-fa="open">PDF laden</button></div>';
  el.innerHTML=h;
 }
