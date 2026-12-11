@@ -27,6 +27,8 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#163f99
 .hb.save{background:#1f9d55;border-color:#1f9d55;font-weight:700}.hb.save:hover{background:#22b061}.hb.save.pend{box-shadow:0 0 0 3px rgba(74,222,128,.45);animation:sp 1.6s infinite}@keyframes sp{50%{box-shadow:0 0 0 6px rgba(74,222,128,.15)}}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}.who input{width:180px;height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,10,40,.25);color:#fff;font-size:14px}
 .who #whoT{font-weight:600;font-size:14px}
+.wav{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;padding:0;flex:none}.ib:hover{background:rgba(255,255,255,.22)}
 .sst{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 11px;border-radius:99px;background:rgba(0,10,40,.3);white-space:nowrap}
 .sst i{width:9px;height:9px;border-radius:50%;background:var(--wn)}.sst.ok i{background:var(--ok)}.sst.bad i{background:var(--r)}
 nav.tabs{display:flex;gap:6px;padding:14px 22px 0;max-width:1500px;margin:0 auto}
@@ -128,11 +130,11 @@ textarea{min-height:76px;resize:vertical}
 /* ===== Handy-Ansicht (automatisch bei schmalem Bildschirm, z. B. iPhone 14) ===== */
 .mbar{display:none}
 body.mob{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
-body.mob header{position:sticky;padding:8px 12px calc(8px) 12px;padding-top:max(8px,env(safe-area-inset-top,0px));gap:6px 10px}
-body.mob .logo svg{width:32px;height:32px}body.mob .logo h1{font-size:17px}body.mob .logo small{display:none}
+body.mob header{position:sticky;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top,0px));gap:4px 8px;flex-wrap:nowrap}
+body.mob .logo{gap:8px;white-space:nowrap}body.mob .logo svg{width:28px;height:28px}body.mob .logo h1{font-size:15.5px}body.mob .logo small{display:none}
 body.mob .hsp,body.mob #saveB,body.mob #dirB{display:none}
-body.mob .who{flex:1 1 auto;font-size:13px}body.mob .who #whoT{font-size:13.5px}body.mob #logout{height:30px!important}
-body.mob .sst{flex:1 1 100%;order:5;justify-content:center;font-size:12px;padding:4px 10px}
+body.mob .who{flex:1 1 auto;justify-content:flex-end;gap:6px;font-size:13px}body.mob .who #whoT{font-size:13px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.mob .wav{width:26px;height:26px;font-size:11px}body.mob .ib{width:32px;height:32px;border-radius:50%}
+body.mob .sst{position:fixed;top:auto;bottom:calc(74px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:30;font-size:11.5px;padding:3px 10px;background:rgba(14,20,34,.9);border:1px solid var(--l);pointer-events:none}body.mob .sst.ok{display:none}
 body.mob nav.tabs{display:none}
 body.mob .app{padding:10px 12px 16px;gap:12px}body.mob #setup{padding:10px 12px 0}
 body.mob .vhd h2{font-size:20px}body.mob .vhd{margin-bottom:10px}
@@ -167,7 +169,8 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 <div><h1>Fahrzeug Tracker</h1><small>Schäden an Funkstreifenwagen dokumentieren</small></div>
 </div>
 <span class="hsp"></span>
-<span class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="whoT">Nicht angemeldet</span><button class="hb" id="logout" style="height:32px;padding:0 10px;font-size:12.5px">Abmelden</button></span>
+<span class="who"><span class="wav" id="wav"></span><span id="whoT">Nicht angemeldet</span><button class="ib" id="setB" title="Einstellungen" aria-label="Einstellungen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="logout" title="Abmelden" aria-label="Abmelden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></span>
+
 <span class="sst" id="sst"><i></i><span id="sstT">Kein Ordner verbunden</span></span>
 <button class="hb" id="dirB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Laden</button>
 <button class="hb save" id="saveB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Speichern</button>
@@ -213,7 +216,7 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 <button data-m="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Verlauf</button>
 <button data-m="add" class="madd"><span>+</span>Schaden</button>
 <button data-m="save" class="msave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Speichern</button>
-<button data-m="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Laden</button>
+<button data-m="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Einstellungen</button>
 </nav>
 <div id="ov" class="ov" hidden></div>
 <div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
@@ -242,20 +245,27 @@ let DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};
 let savedAt=0,localFail=false,fh=null,oldFh=null,lastMod=0,changedAt=0,exportedAt=0,dirty=false,saving=false,broken=false,saveT=null;
 let view='list',cur=null,filt={o:1,rep:0},trashOpen=false;
 let me='';try{me=sessionStorage.getItem('ft_me')||''}catch(e){}
-function showWho(){$('#whoT').textContent=me?me:'Nicht angemeldet';$('#logout').textContent=me?'Abmelden':'Anmelden'}
+function showWho(){$('#whoT').textContent=me?me:'Nicht angemeldet';$('#wav').textContent=me?me.split(' ').map(x=>x[0]).slice(0,2).join(''):'?';$('#logout').hidden=!me}
 const users=()=>{try{return JSON.parse(localStorage.getItem('ft_users')||'[]')}catch(e){return []}};
 const ukey=n=>'u:'+n.trim().toLowerCase().replace(/\s+/g,' ');
 const urec=n=>{const r=DATA.einstellungen[ukey(n)];return r&&!r.del&&r.hash?r:null};
 async function kdf(pw,salt){if(!(window.crypto&&crypto.subtle))return 'x:'+salt+pw.length;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const capN=x=>x.trim().replace(/\s+/g,' ').replace(/(^|[ -])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+let afterLoad=null;
+function startScreen(){const any=Object.keys(DATA.fahrzeuge).length;if(any){if(!me)login();return}
+ const o=$('#login');o.hidden=false;
+ o.innerHTML='<div class="md" style="max-width:460px"><h2>Daten laden</h2><p class="k">Lade zuerst die aktuelle <b style="color:var(--t)">„Fahrzeugtracker.pdf“</b>. Darin stehen alle Fahrzeuge, Schäden und Fotos und auch die Passwörter der Kolleginnen und Kollegen (verschlüsselt). Danach meldest du dich an.</p>'+
+  '<div class="row"><button class="p" id="stLoad">PDF laden</button></div><div class="row"><button class="s" id="stNew">Ohne Datei starten (erstes Mal)</button></div>'+(restoreSnap?'<p class="k" style="margin-top:10px">Auf diesem Gerät gibt es außerdem ungespeicherte Änderungen. Du kannst sie nach dem Anmelden wiederherstellen.</p>':'')+'</div>';
+ $('#stLoad').onclick=()=>{afterLoad=()=>{if(!me)login();else{o.hidden=true;o.innerHTML=''}};$('#jsonIn').click()};
+ $('#stNew').onclick=()=>{if(me){o.hidden=true;o.innerHTML='';render()}else login()}}
 function login(){const o=$('#login');o.hidden=false;const us=users();
  o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2><p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
  (us.length?'<label>Schon einmal angemeldet</label><div id="lus">'+us.map(u=>'<button type="button" class="chip" data-u="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+
  '<label>Vor- und Nachname *</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
  '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div>'+
- '<p class="k" style="margin-top:14px">Neues Gerät? Zuerst '+(FSD?'<button type="button" class="lnk" id="lld">Speicherordner laden</button>':'<button type="button" class="lnk" id="lld">PDF laden</button>')+', damit dein Passwort bekannt ist.'+(Object.keys(DATA.fahrzeuge).length?' <span style="color:var(--ok)">Daten geladen.</span>':'')+'</p></form>';
- $('#lld').onclick=()=>{o.hidden=true;const back=()=>{if(!me)login()};if(FSD){(oldDir?reconnect():pickFolder()).then(back)}else{$('#jsonIn').click();window.addEventListener('focus',()=>setTimeout(back,700),{once:true})}};
+ '<p class="k" style="margin-top:14px">'+(Object.keys(DATA.fahrzeuge).length?'':'Noch keine Daten geladen. ')+'<button type="button" class="lnk" id="lld">PDF laden</button>, damit dein Passwort bekannt ist.'+(Object.keys(DATA.fahrzeuge).length?' <span style="color:var(--ok)">Daten geladen.</span>':'')+'</p></form>';
+ $('#lld').onclick=()=>{afterLoad=()=>login();$('#jsonIn').click()};
  const ok=x=>{const w=x.trim().split(/\s+/);return w.length>=2&&w.every(p=>/^[\p{L}][\p{L}'.-]+$/u.test(p))};
  const chk=()=>{const v=$('#lname').value;$('#lgo').disabled=!ok(v);$('#lhint').textContent=v.trim()&&!ok(v)?'Bitte Vor- und Nachnamen eingeben':''};
  $('#lname').oninput=chk;$('#lname').focus();
@@ -273,7 +283,26 @@ function pwStep(n){const o=$('#login'),r=urec(n);
    const salt=uid();DATA.einstellungen[ukey(n)]={id:ukey(n),name:n,salt,hash:await kdf(a,salt),at:Date.now(),u:Date.now()};me=n;touch();log(null,'Benutzer angelegt: '+n)}
   const l=[n,...users().filter(u=>u!==n)].slice(0,8);try{localStorage.setItem('ft_users',JSON.stringify(l));sessionStorage.setItem('ft_me',n)}catch(x){}
   me=n;o.hidden=true;o.innerHTML='';showWho();render()}}
-$('#logout').onclick=()=>{if(me){me='';try{sessionStorage.removeItem('ft_me')}catch(e){}if(T3.add)setAdd(false);showWho()}login()};
+function doLogout(){me='';try{sessionStorage.removeItem('ft_me')}catch(e){}if(T3.add)setAdd(false);close();showWho();login()}
+$('#logout').onclick=()=>{if(!me)return login();
+ if(unsaved()){modal('<h2>Vor dem Abmelden speichern?</h2><p class="k">Es gibt Änderungen, die noch nicht in der „Fahrzeugtracker.pdf“ sind.</p><div class="row"><button class="g" id="loS">Erst speichern</button></div><div class="row"><button class="d" id="loX">Ohne Speichern abmelden</button><button class="s" data-x>Abbrechen</button></div>');
+  $('#loS').onclick=()=>{close();saveFile()};$('#loX').onclick=doLogout;return}
+ modal('<h2>Abmelden?</h2><p class="k">'+esc(me)+' wird abgemeldet. Alles ist gespeichert.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="loY">Abmelden</button></div>');$('#loY').onclick=doLogout};
+$('#setB').onclick=()=>settings();
+function settings(){if(!me)return login();
+ modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b></span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span></div>'+
+  '<label>Daten</label><div class="row" style="margin-top:4px"><button class="s" id="seL">PDF laden</button><button class="g" id="seS">Speichern</button></div>'+
+  '<label>Konto</label><div class="row" style="margin-top:4px"><button class="s" id="seP">Passwort ändern</button><button class="s" id="seO">Abmelden</button></div>'+
+  '<div class="row"><button class="s" data-x>Schließen</button></div>');
+ $('#seL').onclick=()=>{close();$('#jsonIn').click()};$('#seS').onclick=()=>{close();saveFile()};$('#seO').onclick=()=>{close();$('#logout').click()};$('#seP').onclick=changePw}
+function changePw(){const r=urec(me);
+ modal('<h2>Passwort ändern</h2><p class="k">Für '+esc(me)+'. Das neue Passwort gilt auf anderen Geräten erst, wenn du speicherst und dort die neue PDF lädst.</p>'+
+  (r?'<label>Bisheriges Passwort</label><input type="password" id="cp0" autocomplete="current-password">':'')+'<label>Neues Passwort (mind. 6 Zeichen)</label><input type="password" id="cp1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="cp2" autocomplete="new-password"><div class="prev w" id="cph"></div>'+
+  '<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="cpo">Ändern</button></div>');
+ (r?$('#cp0'):$('#cp1')).focus();
+ $('#cpo').onclick=async()=>{const h=$('#cph');if(r&&(await kdf($('#cp0').value,r.salt))!==r.hash){h.textContent='Bisheriges Passwort falsch';return}
+  const a=$('#cp1').value;if(a.length<6){h.textContent='Mindestens 6 Zeichen';return}if(a!==$('#cp2').value){h.textContent='Passwörter stimmen nicht überein';return}
+  const salt=uid();DATA.einstellungen[ukey(me)]={id:ukey(me),name:me,salt,hash:await kdf(a,salt),at:Date.now(),u:Date.now()};touch();log(null,'Passwort geändert: '+me);close();toast('Passwort geändert – bitte speichern')}}
 
 const ST={o:{t:'Vorhanden',c:'#ff5a4e',bd:'n'},rep:{t:'Repariert',c:'#22a85a',bd:'ok'}};
 const TYP={vito:'Mercedes-Benz Vito',smax:'Ford S-Max'};
@@ -379,7 +408,7 @@ function download(name,blob){const a=document.createElement('a');a.href=URL.crea
 async function exportCopy(){download(newName(),await fileBlob());toast('Kopie heruntergeladen')}
 $('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];let bad=0;
  for(const f of fs){try{const j=await parseFile(f);if(j&&j.fahrzeuge)ok.push(j);else bad++}catch(x){bad++}}
- close();if(ok.length){takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''))}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
+ close();if(ok.length){takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''));if(afterLoad){const f=afterLoad;afterLoad=null;f()}}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
 $('#syncIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
  try{j=await parseFile(f);if(!j||!j.fahrzeuge)throw new Error('Das ist keine Fahrzeug-Tracker-Datei')}catch(x){toast(x&&x.message||'Datei nicht lesbar');return}
  close();const n0=Object.keys(DATA.fahrzeuge).length+Object.keys(DATA.schaeden).length;merge(j);changedAt=Date.now();dirty=true;save();render();
@@ -820,7 +849,7 @@ function vForm(v){
  const n=!v;v=v||{typ:'vito'};let typ=v.typ||'vito';
  modal('<h2>'+(n?'Fahrzeug anlegen':'Fahrzeug bearbeiten')+'</h2>'+
  '<label>Fahrzeugtyp</label><div class="tsel" id="ftyp">'+Object.keys(TYP).map(t=>'<button data-t="'+t+'" class="'+(t===typ?'sel':'')+'">'+ICON[t]+TYP[t]+'</button>').join('')+'</div>'+
- '<div class="two"><div><label>Kennzeichen *</label><input id="fk" value="'+esc(v.kz||'')+'" placeholder="z. B. 11234" autocomplete="off"><div class="prev" id="fkp"></div></div>'+
+ '<div class="two"><div><label>Kennzeichen *</label><input id="fk" value="'+esc(v.kz||'')+'" placeholder="NRW 1-1234" autocomplete="off" inputmode="text"><div class="prev" id="fkp"></div></div>'+
  '<div><label>Rufname</label><input id="ff" value="'+esc(v.funk||'')+'" placeholder="z. B. 31 oder 1231" autocomplete="off"><div class="prev" id="ffp"></div></div></div>'+
  
  
@@ -828,7 +857,7 @@ function vForm(v){
  (n?'':'<button class="d" id="fdel" style="width:100%;margin-top:14px">Fahrzeug löschen …</button>'));
  $('#ftyp').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;typ=b.dataset.t;$('#ftyp').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const pk=()=>{const raw=$('#fk').value.trim(),k=normKz(raw),dup=k&&all('fahrzeuge').some(x=>x.kz===k&&x.id!==v.id);const e=$('#fkp');
-  e.className='prev'+(raw&&(!kzOk(k)||dup)?' w':'');e.textContent=!raw?'':dup?'„'+k+'“ gibt es schon'+(TR().some(x=>x.kz===k)?' (im Löschordner)':''):kzOk(k)?(k!==raw?'→ '+k:'✓ Format passt'):'Format: NRW 1-1234'};
+  e.className='prev'+(raw&&(!kzOk(k)||dup)?' w':'');e.style.color=raw?'':'var(--m)';e.textContent=!raw?'Format NRW 1-1234 · nur die Zahlen tippen reicht, z. B. 11234':dup?'„'+k+'“ gibt es schon'+(TR().some(x=>x.kz===k)?' (im Löschordner)':''):kzOk(k)?(k!==raw?'→ '+k:'✓ Format passt'):'Format: NRW 1-1234'};
  const pf=()=>{const raw=$('#ff').value.trim(),f=normRuf(raw);$('#ffp').textContent=raw&&f!==raw?'→ '+f:''};
  $('#fk').oninput=pk;$('#ff').oninput=pf;
  $('#fk').onblur=()=>{if($('#fk').value.trim())$('#fk').value=normKz($('#fk').value);pk()};
@@ -927,7 +956,7 @@ document.querySelector('.vtb').onclick=e=>{const b=e.target.closest('button');if
 matchMedia('(min-width:900px)').addEventListener('change',render);
 const mq=matchMedia('(max-width:760px)');const setMob=()=>{document.body.classList.toggle('mob',mq.matches);render();resize3()};mq.addEventListener('change',setMob);setMob();
 $('#mbar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
- if(m==='list'){if(view==='veh'||view==='log')go('list');else go('list')}else if(m==='log')go('log');else if(m==='save')saveFile();else if(m==='file')$('#jsonIn').click();
+ if(m==='list'){if(view==='veh'||view==='log')go('list');else go('list')}else if(m==='log')go('log');else if(m==='save')saveFile();else if(m==='set')settings();
  else if(m==='add'){const v=DATA.fahrzeuge[cur];if(!v||view!=='veh'&&!wide()){toast('Erst ein Fahrzeug antippen');return}if(v.trash){toast('Fahrzeug liegt im Löschordner');return}setAdd(!T3.add)}};
 function mbarState(){const b=$('#mbar');if(!b)return;b.querySelectorAll('[data-m]').forEach(x=>{const m=x.dataset.m;x.classList.toggle('on',m==='list'?view!=='log':m==='log'?view==='log':m==='add'?!!T3.add:false)});
  const v=DATA.fahrzeuge[cur];b.querySelector('.madd').classList.toggle('dis',!(v&&!v.trash&&view==='veh'));b.querySelector('.msave').classList.toggle('pend',unsaved())}
@@ -937,7 +966,7 @@ init3d();status();render();showWho();
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  status();render();if(FSD){try{const h=await idb('get','dir');if(h){oldDir=h;
   if((await h.queryPermission({mode:'readwrite'}))==='granted'){dirH=h;await loadFolder(true)}}}catch(e){}}
- if(!me)login();render()})();
+ startScreen();render()})();
 }
 </script>
 </body>
