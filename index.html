@@ -89,6 +89,7 @@ textarea{min-height:76px;resize:vertical}
 .trb div{flex:1 1 260px}.trb b{color:var(--wn)}
 .vhd{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
 .vhd .bb{width:42px;height:42px;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--b);display:grid;place-items:center;flex:none}
+.vhd .bb.wk{background:var(--wnb);border-color:#7a5a12;color:var(--wn)}.wkb b{color:var(--wn)}
 .vhd h2{flex:1;margin:0;font-size:24px;letter-spacing:.03em}.vhd .k{display:block;font-size:13.5px;letter-spacing:0;font-weight:400;margin-top:2px}
 @media(min-width:900px){.vhd .back{display:none}}
 .vg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
@@ -435,7 +436,7 @@ function pdfBytes(enc){
  T('Stand '+fmt(Date.now())+' · erstellt von '+(me||'–')+' · '+act.length+' Fahrzeuge · '+ds.filter(d=>d.status==='o').length+' vorhandene Schäden',ML+14,y,9,0,'0.4 0.44 0.5');y-=14;
  T('Diese PDF enthält alle Daten und Fotos verschlüsselt als Anhang. Im Fahrzeug Tracker über „Laden“ wieder einlesen.',ML+14,y,8,0,'0.4 0.44 0.5');y-=22;
  const veh=(v,tr)=>{const list=dOf(v.id),o=list.filter(d=>d.status==='o');need(60);rule(y+12,'0.7');
-  T(v.kz,ML,y-4,13,1);T([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · ')+(tr?' · im Löschordner':''),ML+110,y-4,9.5,0,'0.3 0.34 0.4');y-=18;
+  T(v.kz,ML,y-4,13,1);T([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · ')+(tr?' · im Löschordner':'')+(v.werk?' · in der Werkstatt seit '+fdt(new Date(v.werk.at).toISOString().slice(0,10)):''),ML+110,y-4,9.5,0,'0.3 0.34 0.4');y-=18;
   T(o.length+' vorhanden · '+(list.length-o.length)+' repariert · '+o.filter(d=>!d.sm).length+' ohne Schadensmeldung'+'',ML,y,8.5,0,'0.4 0.44 0.5');y-=16;
   if(!list.length){T('Keine Schäden dokumentiert.',ML+12,y,9,0,'0.4 0.44 0.5');y-=16}
   list.slice().sort((a,b)=>(a.status>b.status?1:-1)||(b.date||'').localeCompare(a.date||'')).forEach(d=>{const lines=wrap(d.text,9,MW-30);need(30+lines.length*11);
@@ -802,7 +803,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!
 const ruefe=v=>[v.funk,...(v.funkHist||[]).map(h=>h.alt)].filter(Boolean).join(' ');
 function vCard(v){const ds=dOf(v.id);const o=ds.filter(d=>d.status==='o');const ohne=o.filter(d=>!d.sm).length;
  return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,TYP[v.typ]].filter(Boolean).join(' · '))+'</span><div class="vbs">'+
- (isTrash(v)?'<span class="bd m">im Löschordner seit '+esc(new Date(v.trash.at).toLocaleDateString('de-DE'))+'</span>':(o.length?'<span class="bd n">'+o.length+(o.length>1?' Schäden':' Schaden')+'</span>':'<span class="bd ok">keine Schäden</span>')+(ohne?'<span class="bd w">'+ohne+' ohne Meldung</span>':''))+'</div></div></button></div>'}
+ (isTrash(v)?'<span class="bd m">im Löschordner seit '+esc(new Date(v.trash.at).toLocaleDateString('de-DE'))+'</span>':(v.werk?'<span class="bd w">in der Werkstatt</span>':'')+(o.length?'<span class="bd n">'+o.length+(o.length>1?' Schäden':' Schaden')+'</span>':'<span class="bd ok">keine Schäden</span>')+(ohne?'<span class="bd w">'+ohne+' ohne Meldung</span>':''))+'</div></div></button></div>'}
 function rList(){
  const q=$('#q').value.trim().toLowerCase();const act=V();
  const vs=act.filter(v=>!q||(v.kz+' '+ruefe(v)+' '+(TYP[v.typ]||'')).toLowerCase().includes(q)).sort((a,b)=>a.kz.localeCompare(b.kz,'de'));
@@ -825,7 +826,8 @@ function rVeh(){
  const sorted=ds.filter(d=>filt[d.status]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
  const vl=L().filter(l=>l.vid===v.id).sort((a,b)=>b.at-a.at).slice(0,8);
  const fh=(v.funkHist||[]).slice(-3).reverse().map(h=>h.alt).filter(Boolean);
- $('#vhead').innerHTML='<div class="vhd"><button class="bb back" id="back" aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button><h2>'+esc(v.kz)+'<span class="k">'+esc([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · '))+(fh.length?' · früher: '+esc(fh.join(', ')):'')+'</span></h2>'+(tr?'':'<button class="bb" id="editV" title="Fahrzeug bearbeiten" aria-label="Fahrzeug bearbeiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>')+'</div>'+
+ $('#vhead').innerHTML='<div class="vhd"><button class="bb back" id="back" aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button><h2>'+esc(v.kz)+'<span class="k">'+esc([v.funk?'Rufname '+v.funk:'',TYP[v.typ]].filter(Boolean).join(' · '))+(fh.length?' · früher: '+esc(fh.join(', ')):'')+'</span></h2>'+(tr?'':'<button class="bb'+(v.werk?' wk':'')+'" id="werkB" title="'+(v.werk?'Aus der Werkstatt zurück':'In die Werkstatt')+'" aria-label="Werkstatt"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/></svg></button>')+(tr?'':'<button class="bb" id="editV" title="Fahrzeug bearbeiten" aria-label="Fahrzeug bearbeiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>')+'</div>'+
+ (!tr&&v.werk?'<div class="card trb wkb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><div><b>In der Werkstatt</b><div class="k">Seit '+esc(fmt(v.werk.at))+', gemeldet von '+esc(who(v.werk.by))+(v.werk.funk?' · Rufname vorher '+esc(v.werk.funk):'')+'</div></div><button class="g" id="werkB2">Zurück aus der Werkstatt</button></div>':'')+
  (tr?'<div class="card trb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div><b>Im Löschordner</b><div class="k">Verschoben am '+esc(fmt(v.trash.at))+' von '+esc(who(v.trash.by))+'. Nur Ansicht, keine Änderungen möglich.</div></div><button class="s" id="restore">Wiederherstellen</button><button class="d" id="purge">Endgültig löschen …</button></div>':'');
  $('#vflt').innerHTML=['o','rep'].map(s=>'<button data-f="'+s+'" class="'+(filt[s]?'on':'')+'" style="--dc:'+ST[s].c+'"><i></i>'+ST[s].t+' '+c[s]+'</button>').join('');
  $('#dlist').innerHTML='<h2>Dokumentierte Schäden <span class="k">'+sorted.length+'</span></h2>'+(sorted.length?sorted.map(d=>{const s=ST[d.status];
@@ -880,6 +882,20 @@ function vForm(v){
 function trashStep1(v){
  modal('<h2>'+esc(v.kz)+' löschen?</h2><p class="k">Das Fahrzeug wird in den <b>Löschordner</b> verschoben und dort ausgegraut. Von dort kann es wiederhergestellt werden.</p><p class="k">Betroffen: '+dOf(v.id).length+' dokumentierte Schäden.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="d" id="t1">Ja, weiter</button></div>','dz');
  $('#t1').onclick=()=>askPw('Wirklich in den Löschordner?','Zum Löschen bitte das Lösch-Passwort eingeben.','In den Löschordner verschieben',()=>{put('fahrzeuge',v.id,{trash:{at:Date.now(),by:me}});log(v,'in den Löschordner verschoben');trashOpen=true;close();toast(v.kz+' liegt jetzt im Löschordner')});
+}
+/* Werkstatt: rein/raus, mit persönlichem Passwort bestätigt */
+function ownPw(title,text,okLabel,onOk){if(!needName())return;const r=urec(me);
+ modal('<h2>'+title+'</h2>'+text+'<label>Dein Passwort</label><input type="password" id="wp" autocomplete="current-password"><div class="prev w" id="wph"></div><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="wpo" disabled>'+okLabel+'</button></div>');
+ $('#wp').focus();$('#wp').oninput=()=>$('#wpo').disabled=!$('#wp').value;$('#wp').onkeydown=e=>{if(e.key==='Enter'&&$('#wp').value)$('#wpo').click()};
+ $('#wpo').onclick=async()=>{if(!r||(await kdf($('#wp').value,r.salt))!==r.hash){$('#wph').textContent='Falsches Passwort';$('#wp').select();return}onOk()}}
+function werkstatt(v){
+ if(!v.werk){ownPw('In die Werkstatt?','<p class="k"><b style="color:var(--t)">'+esc(v.kz)+'</b>'+(v.funk?' ('+esc(v.funk)+')':'')+' wird als „in der Werkstatt“ markiert. Zur Bestätigung dein Passwort.</p><label>Bemerkung (optional)</label><input id="wn" placeholder="z. B. Inspektion, Unfallschaden hinten">','In die Werkstatt',()=>{const n=$('#wn').value.trim();
+   put('fahrzeuge',v.id,{werk:{at:Date.now(),by:me,funk:v.funk||'',note:n}});log(v,'in die Werkstatt'+(n?': '+n:''));close();toast(v.kz+' ist in der Werkstatt')});return}
+ ownPw('Zurück aus der Werkstatt?','<p class="k"><b style="color:var(--t)">'+esc(v.kz)+'</b> ist seit '+esc(fmt(v.werk.at))+' in der Werkstatt'+(v.werk.note?' ('+esc(v.werk.note)+')':'')+'. Hat sich der Rufname geändert, trag ihn hier ein.</p><label>Rufname jetzt</label><input id="wf" value="'+esc(v.funk||'')+'" placeholder="z. B. 31 oder 1231"><div class="prev" id="wfp"></div>','Zurück melden',()=>{
+  const f=normRuf($('#wf').value),o={werk:null};const days=Math.max(0,Math.round((Date.now()-v.werk.at)/864e5));
+  if(f!==(v.funk||'')){o.funk=f;o.funkHist=[...(v.funkHist||[]),{alt:v.funk||'',neu:f,at:Date.now(),by:me}];log(v,'Rufname geändert: '+(v.funk||'–')+' → '+(f||'–'))}
+  put('fahrzeuge',v.id,o);unset('fahrzeuge',v.id,'werk');log(v,'zurück aus der Werkstatt ('+days+(days===1?' Tag':' Tage')+')');close();toast(v.kz+' ist zurück')});
+ $('#wf').oninput=()=>{const r=$('#wf').value.trim(),f=normRuf(r);$('#wfp').textContent=r&&f!==r?'→ '+f:''};
 }
 function restore(v){unset('fahrzeuge',v.id,'trash');log(v,'aus dem Löschordner wiederhergestellt');toast(v.kz+' wiederhergestellt')}
 function purge(v){
@@ -951,7 +967,7 @@ $('#saveB').onclick=saveFile;
 const openV=e=>{const b=e.target.closest('[data-v]');if(b){cur=b.dataset.v;go(wide()?'list':'veh')}};
 $('#vl').onclick=openV;
 $('#trash').onclick=openV;
-$('#vhead').onclick=e=>{const v=DATA.fahrzeuge[cur];if(!v)return;if(e.target.closest('#back'))go('list');if(e.target.closest('#editV'))vForm(v);if(e.target.closest('#restore'))restore(v);if(e.target.closest('#purge'))purge(v)};
+$('#vhead').onclick=e=>{const v=DATA.fahrzeuge[cur];if(!v)return;if(e.target.closest('#back'))go('list');if(e.target.closest('#editV'))vForm(v);if(e.target.closest('#werkB')||e.target.closest('#werkB2'))werkstatt(v);if(e.target.closest('#restore'))restore(v);if(e.target.closest('#purge'))purge(v)};
 $('#vflt').onclick=e=>{const f=e.target.closest('[data-f]');if(f){filt[f.dataset.f]=filt[f.dataset.f]?0:1;rVeh()}};
 $('#dlist').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.schaeden[p.dataset.d];if(d)detail(d)}};
 $('#pins').onclick=e=>{const p=e.target.closest('[data-d]');if(p){const d=DATA.schaeden[p.dataset.d];if(d)detail(d)}};
