@@ -1,9 +1,17 @@
 <!DOCTYPE html>
+<!--
+  Fahrzeug Tracker
+  Copyright (c) 2026 AnzeigenApp. Alle Rechte vorbehalten.
+  Nutzung, Vervielfältigung, Veränderung und Weitergabe nur mit schriftlicher Zustimmung von AnzeigenApp.
+  Enthält three.js (r147), Copyright (c) 2010-2022 three.js authors, MIT-Lizenz.
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a56c6">
+<meta name="author" content="AnzeigenApp">
+<meta name="copyright" content="© 2026 AnzeigenApp. Alle Rechte vorbehalten.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fz-Tracker">
 <title>Fahrzeug Tracker</title>
@@ -17,6 +25,7 @@
 body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#13204080,transparent),var(--bg);color:var(--t);font:15px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif;min-height:100vh}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+.cr{text-align:center;font-size:12px;color:var(--m);opacity:.75;padding:4px 16px 22px}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .vh{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
 label.p,label.s,label.g,label.hb{cursor:pointer;margin:0;color:inherit}label.p{color:#fff}label.g{color:#fff}label.s{color:var(--b)}label.lnk{display:inline;margin:0;color:var(--m);text-decoration:underline;cursor:pointer}
@@ -222,6 +231,7 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 <button data-m="save" class="msave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Speichern</button>
 <button data-m="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
 </nav>
+<footer class="cr">© 2026 AnzeigenApp · Fahrzeug Tracker · Alle Rechte vorbehalten</footer>
 <div id="ov" class="ov" hidden></div>
 <div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
 <div id="ts" class="ts" hidden></div>
@@ -297,7 +307,7 @@ function settings(){if(!me)return login();
  modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b></span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span></div>'+
   '<label>Daten</label><div class="row" style="margin-top:4px"><label class="s" id="seL" for="jsonIn">PDF laden</label><button class="g" id="seS">Speichern</button></div>'+
   '<label>Konto</label><div class="row" style="margin-top:4px"><button class="s" id="seP">Passwort ändern</button><button class="s" id="seO">Abmelden</button></div>'+
-  '<div class="row"><button class="s" data-x>Schließen</button></div>');
+  '<p class="k" style="margin-top:14px;text-align:center">© 2026 AnzeigenApp · Alle Rechte vorbehalten</p><div class="row"><button class="s" data-x>Schließen</button></div>');
  $('#seL').onclick=()=>setTimeout(close,300);$('#seS').onclick=()=>{close();saveFile()};$('#seO').onclick=()=>{close();$('#logout').click()};$('#seP').onclick=changePw}
 function changePw(){const r=urec(me);
  modal('<h2>Passwort ändern</h2><p class="k">Für '+esc(me)+'. Das neue Passwort gilt auf anderen Geräten erst, wenn du speicherst und dort die neue PDF lädst.</p>'+
@@ -456,7 +466,7 @@ function pdfBytes(enc){
  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
  objs[5]='<< /Type /Filespec /F ('+fname+') /UF ('+fname+') /Desc (Fahrzeug-Tracker-Daten) /AFRelationship /Data /EF << /F 6 0 R /UF 6 0 R >> >>';
  objs[6]=[ '<< /Type /EmbeddedFile /Subtype /application#2Fjson /Params << /Size '+json.length+' >> /Length '+json.length+' >>\nstream\n',json,'\nendstream'];
- pages.forEach((pc,k)=>{const foot='BT /F1 8 Tf 0.5 0.54 0.6 rg '+ML+' 36 Td (Fahrzeug Tracker · '+win(fmt(Date.now()))+') Tj ET\nBT /F1 8 Tf 0.5 0.54 0.6 rg '+(ML+MW-50)+' 36 Td (Seite '+(k+1)+' / '+n+') Tj ET\n';const body=bin(pc+foot);
+ pages.forEach((pc,k)=>{const foot='BT /F1 8 Tf 0.5 0.54 0.6 rg '+ML+' 36 Td (Fahrzeug Tracker · '+win(fmt(Date.now()))+' · '+win('© 2026 AnzeigenApp')+') Tj ET\nBT /F1 8 Tf 0.5 0.54 0.6 rg '+(ML+MW-50)+' 36 Td (Seite '+(k+1)+' / '+n+') Tj ET\n';const body=bin(pc+foot);
   objs[7+2*k]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(8+2*k)+' 0 R >>';
   objs[8+2*k]=['<< /Length '+body.length+' >>\nstream\n',body,'\nendstream']});
  const parts=[],offs=[];let len=0;const push=x=>{const u=typeof x==='string'?bin(x):x;parts.push(u);len+=u.length};

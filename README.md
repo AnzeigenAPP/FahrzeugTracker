@@ -26,3 +26,7 @@ Auf dem Handy schaltet die Seite automatisch auf eine Handy-Ansicht. Der Browser
 ## Technik
 
 Eine einzelne HTML-Datei (`index.html`), läuft auch offline. 3D-Darstellung mit [three.js](https://threejs.org) r147 (MIT-Lizenz), direkt eingebettet.
+
+## Urheberrecht
+
+© 2026 AnzeigenApp. Alle Rechte vorbehalten. Kopieren, Verändern oder Weitergeben nur mit schriftlicher Zustimmung, siehe [LICENSE](LICENSE). Enthält three.js (MIT-Lizenz).
