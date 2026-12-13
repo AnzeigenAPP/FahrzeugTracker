@@ -1,0 +1,5 @@
+# Datendateien mit echten Fahrzeug- und Schadensdaten NIE hochladen
+*.pdf
+*.json
+Archiv/
+Fahrzeugtracker_*
