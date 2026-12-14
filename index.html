@@ -173,6 +173,8 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 .mbar .madd span{display:grid;place-items:center;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:#d93025;color:#fff;font-size:30px;font-weight:600;line-height:1;box-shadow:0 6px 18px rgba(217,48,37,.45);border:3px solid var(--bg)}
 .mbar .madd{color:#ff8f86;font-weight:600}.mbar .madd.on span{background:var(--wn);color:#1a1400;box-shadow:0 6px 18px rgba(251,191,36,.4)}.mbar .madd.dis{opacity:.45}
 .mbar .msave{color:#4ade80;font-weight:600}.mbar .msave.pend svg{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.lsi{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#16213a;border:1px solid #2a3a5e}.lsi.warn,.lsc.warn{border-color:#a16207!important;background:#2a2110}
+.cl{max-height:46vh;overflow:auto;margin:8px 0 10px;display:flex;flex-direction:column;gap:6px}.ci{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#16213a;border-left:3px solid #1a56c6}
 </style>
 </head>
 <body data-v="list">
@@ -392,7 +394,14 @@ const urec=n=>{const r=DATA.einstellungen[ukey(n)];return r&&!r.del&&r.hash?r:nu
 async function kdf(pw,salt){if(!(window.crypto&&crypto.subtle))return 'x:'+salt+pw.length;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const capN=x=>x.trim().replace(/\s+/g,' ').replace(/(^|[ -])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
-let afterLoad=null;
+let afterLoad=null,lastSave=null,lsHide=false;
+/* Wer hat die geladene Datei zuletzt gespeichert? */
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return 'gerade eben';if(m<60)return 'vor '+m+' Min.';const h=Math.round(m/60);if(h<24)return 'vor '+h+' Std.';const d=Math.round(h/24);return 'vor '+d+(d===1?' Tag':' Tagen')};
+const lsRecent=()=>lastSave&&Date.now()-lastSave.at<3*3600e3&&lastSave.by!==me;
+function lastSaveOf(list){let best=null;for(const j of list){let at=Date.parse(j&&j.gespeichertAm||'')||0,by=j&&j.gespeichertVon||'';
+  if(!at&&j&&j.verlauf)for(const e of Object.values(j.verlauf))if(e&&/^gespeichert/.test(e.t||'')&&(e.at||0)>at){at=e.at;by=e.by||''}
+  if(at&&(!best||at>best.at))best={at,by}}return best}
+function lsHtml(){if(!lastSave)return '';return 'Zuletzt gespeichert'+(lastSave.by?' von <b style="color:var(--t)">'+esc(lastSave.by)+'</b>':'')+' am '+esc(fmt(lastSave.at))+' Uhr ('+ago(lastSave.at)+')'}
 function startScreen(){const any=Object.keys(DATA.fahrzeuge).length;if(any){if(!me)login();return}
  const o=$('#login');o.hidden=false;
  o.innerHTML='<div class="md" style="max-width:460px"><h2>Daten laden</h2><p class="k">Lade zuerst die aktuelle <b style="color:var(--t)">„Fahrzeugtracker.pdf“</b>. Darin stehen alle Fahrzeuge, Schäden und Fotos und auch die Passwörter der Kolleginnen und Kollegen (verschlüsselt). Danach meldest du dich an.</p>'+
@@ -400,7 +409,7 @@ function startScreen(){const any=Object.keys(DATA.fahrzeuge).length;if(any){if(!
  $('#stLoad').onclick=()=>{afterLoad=()=>{if(!me)login();else{o.hidden=true;o.innerHTML=''}}};
  $('#stNew').onclick=()=>{if(me){o.hidden=true;o.innerHTML='';render()}else login()}}
 function login(){const o=$('#login');o.hidden=false;const us=users();
- o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2><p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
+ o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2>'+(lastSave?'<p class="k lsi'+(Date.now()-lastSave.at<3*3600e3?' warn':'')+'">Geladene Datei: '+lsHtml()+'.'+(Date.now()-lastSave.at<3*3600e3?' Arbeitet vielleicht gerade noch jemand daran? Am Ende unbedingt mit Abgleich speichern.':'')+'</p>':'')+'<p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
  (us.length?'<label>Schon einmal angemeldet</label><div id="lus">'+us.map(u=>'<button type="button" class="chip" data-u="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+
  '<label>Vor- und Nachname *</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
  '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div>'+
@@ -430,7 +439,7 @@ $('#logout').onclick=()=>{if(!me)return login();
  modal('<h2>Abmelden?</h2><p class="k">'+esc(me)+' wird abgemeldet. Alles ist gespeichert.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="loY">Abmelden</button></div>');$('#loY').onclick=doLogout};
 $('#setB').onclick=()=>settings();
 function settings(){if(!me)return login();
- modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b></span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span></div>'+
+ modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b></span><span>Geladene Datei</span><span>'+(lastSave?esc((lastSave.by||'unbekannt')+', '+fmt(lastSave.at)):'–')+'</span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span></div>'+
   '<label>Daten</label><div class="row" style="margin-top:4px"><label class="s" id="seL" for="jsonIn">PDF laden</label><button class="g" id="seS">Speichern</button></div>'+
   '<label>Konto</label><div class="row" style="margin-top:4px"><button class="s" id="seP">Passwort ändern</button><button class="s" id="seO">Abmelden</button></div>'+
   '<p class="k" style="margin-top:14px;text-align:center">© 2026 AnzeigenApp · Alle Rechte vorbehalten</p><div class="row"><button class="s" data-x>Schließen</button></div>');
@@ -548,11 +557,18 @@ function download(name,blob){const a=document.createElement('a');a.href=URL.crea
 async function exportCopy(){download(newName(),await fileBlob());toast('Kopie heruntergeladen')}
 $('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];let bad=0;
  for(const f of fs){try{const j=await parseFile(f);if(j&&j.fahrzeuge)ok.push(j);else bad++}catch(x){bad++}}
- close();if(ok.length){takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''));if(afterLoad){const f=afterLoad;afterLoad=null;f()}else if(!me)login()}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
+ close();if(ok.length){lastSave=lastSaveOf(ok);lsHide=false;takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''));if(afterLoad){const f=afterLoad;afterLoad=null;f()}else if(!me)login()}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
 $('#syncIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
  try{j=await parseFile(f);if(!j||!j.fahrzeuge)throw new Error('Das ist keine Fahrzeug-Tracker-Datei')}catch(x){toast(x&&x.message||'Datei nicht lesbar');return}
- close();const n0=Object.keys(DATA.fahrzeuge).length+Object.keys(DATA.schaeden).length;merge(j);changedAt=Date.now();dirty=true;save();render();
- const n1=Object.keys(DATA.fahrzeuge).length+Object.keys(DATA.schaeden).length;await doDownload(true);if(n1>n0)toast('Neue Einträge von Kollegen übernommen – „Fahrzeugtracker.pdf“ heruntergeladen, alte Datei ersetzen')};
+ close();const known=DATA.verlauf||{},neu=Object.values(j.verlauf||{}).filter(e=>e&&e.id&&!known[e.id]&&!e.del).sort((a,b)=>(a.at||0)-(b.at||0));
+ let rec=0;for(const k of ['fahrzeuge','schaeden'])for(const id in (j[k]||{})){const a=DATA[k][id],b=j[k][id];if(!a||(b.u||0)>(a.u||0))rec++}
+ const fs=lastSaveOf([j]);merge(j);changedAt=Date.now();dirty=true;save();render();await doDownload(true);lastSave={at:Date.now(),by:me};lsHide=false;rSetup();
+ const acts=neu.filter(e=>!/^(gespeichert|Benutzer|Passwort)/.test(e.t||'')),saves=neu.filter(e=>/^gespeichert/.test(e.t||''));
+ if(!acts.length&&!rec){toast('Keine neuen Einträge von Kollegen – „Fahrzeugtracker.pdf“ heruntergeladen, alte Datei ersetzen');return}
+ const who=[...new Set([...saves.map(e=>e.by),fs&&fs.by].filter(w=>w&&w!==me))];
+ modal('<h2>Gespeichert, Änderungen übernommen</h2><p class="k">Seit du die Datei geladen hast, '+(who.length?'hat '+who.map(w=>'<b style="color:var(--t)">'+esc(w)+'</b>').join(' und ')+' gespeichert'+(fs?' (zuletzt '+esc(fmt(fs.at))+' Uhr)':''):(fs?'wurde sie gespeichert ('+esc(fmt(fs.at))+' Uhr)':'wurde sie geändert'))+'. Diese Einträge sind jetzt in deiner neuen Datei mit drin:</p>'+
+  (acts.length?'<div class="cl">'+acts.slice(-30).reverse().map(e=>'<div class="ci"><span class="k">'+esc(fmt(e.at))+(e.by?' · '+esc(e.by):'')+'</span><span>'+(e.kz?'<b>'+esc(e.kz)+'</b>: ':'')+esc(e.t||'')+'</span></div>').join('')+(acts.length>30?'<div class="k">… und '+(acts.length-30)+' weitere</div>':'')+'</div>':'<p class="k">'+rec+' Eintrag/Einträge an Fahrzeugen oder Schäden wurden geändert.</p>')+
+  '<p class="k">„Fahrzeugtracker.pdf“ ist heruntergeladen. Jetzt die alte Datei in der Ablage damit ersetzen.</p><div class="row"><button class="p" data-x>OK</button></div>')};
 window.addEventListener('beforeunload',e=>{if(dirty||unsaved()){e.preventDefault();e.returnValue=''}});
 /* ================= PDF: lesbare Übersicht + alle Daten als Anhang ================= */
 const WIN={'›':155,'‹':139,'–':150,'—':151,'„':132,'“':147,'”':148,'‚':130,'‘':145,'’':146,'…':133,'€':128,'•':149};
@@ -1316,6 +1332,7 @@ function render(){
 }
 function rSetup(){
  const el=$('#setup');let h='';
+ if(lastSave&&me&&!lsHide)h+='<div class="card setup lsc'+(lsRecent()?' warn':'')+'" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1 1 240px"><p class="k" style="margin:0">'+(lsRecent()?'<b style="color:#fbbf24">Achtung:</b> ':'')+lsHtml()+'.'+(lsRecent()?' Vielleicht arbeitet gerade noch jemand daran. Am Ende mit Abgleich speichern, dann geht nichts verloren.':'')+'</p></div><button class="s" data-fa="lsx" style="padding:6px 12px">Ausblenden</button></div>';
  if(restoreSnap)h+='<div class="card setup" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#7a5a12"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">Ungespeicherte Änderungen gefunden</h2><p class="k" style="margin:0">Vom '+esc(fmt(restoreSnap.at))+' auf diesem Gerät, nie in eine Datei gespeichert. Wiederherstellen und danach speichern?</p></div><button class="g" data-fa="rs">Wiederherstellen</button><button class="s" data-fa="rx">Verwerfen</button></div>';
  const empty=!Object.keys(DATA.fahrzeuge).length;
  if(!dirH&&empty)h+='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap'+(h?';margin-top:10px':'')+'"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner laden':'PDF laden')+'</h2><p class="k" style="margin:0">'+
@@ -1333,7 +1350,7 @@ function fileModal(){
  $('#fmt').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;FMT=b.dataset.fmt;try{localStorage.setItem('ft_fmt',FMT)}catch(x){}$('#fmt').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const a=b.dataset.fa;if(a!=='open')close();
- if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect();else if(a==='rs'&&restoreSnap){try{const j=JSON.parse(restoreSnap.txt);restoreSnap=null;merge(j);changedAt=Date.now();dirty=true;save();render();status();toast('Wiederhergestellt – bitte speichern')}catch(x){restoreSnap=null;render()}}else if(a==='rx'){restoreSnap=null;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});render();status()}});
+ if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect();else if(a==='lsx'){lsHide=true;rSetup()}else if(a==='rs'&&restoreSnap){try{const j=JSON.parse(restoreSnap.txt);restoreSnap=null;merge(j);changedAt=Date.now();dirty=true;save();render();status();toast('Wiederhergestellt – bitte speichern')}catch(x){restoreSnap=null;render()}}else if(a==='rx'){restoreSnap=null;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});render();status()}});
 const ruefe=v=>[v.funk,...(v.funkHist||[]).map(h=>h.alt)].filter(Boolean).join(' ');
 function vCard(v){const ds=dOf(v.id);const o=ds.filter(d=>d.status==='o');const ohne=o.filter(d=>!d.sm).length;
  return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,TYP[v.typ]].filter(Boolean).join(' · '))+'</span><div class="vbs">'+
