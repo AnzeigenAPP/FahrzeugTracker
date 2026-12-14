@@ -175,20 +175,21 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 .mbar .msave{color:#4ade80;font-weight:600}.mbar .msave.pend svg{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
 .lsi{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#16213a;border:1px solid #2a3a5e}.lsi.warn,.lsc.warn{border-color:#a16207!important;background:#2a2110}
 .cl{max-height:46vh;overflow:auto;margin:8px 0 10px;display:flex;flex-direction:column;gap:6px}.ci{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#16213a;border-left:3px solid #1a56c6}
+.ul{display:flex;flex-direction:column;gap:6px;margin-top:6px}.uli{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:#16213a}.ula{display:flex;gap:6px;flex-wrap:wrap}.ula button{padding:6px 10px;font-size:12.5px}
+.ub{font-size:11px;padding:2px 7px;border-radius:99px;background:#1a56c6;color:#fff;margin-left:4px;font-weight:600}.ub.w{background:#a16207}label.chk{display:flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer}label.chk input{width:auto;height:auto}
 </style>
 </head>
 <body data-v="list">
 <header>
 <div class="logo">
 <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a96ff"/><stop offset="1" stop-color="#0d2f7a"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".3"/><rect x="14.5" y="10.6" width="7" height="2.4" rx="1.2" fill="#9cc3ff"/><path d="M5.5 26.5v-6.8l4.6-6.2h16l5.2 6.4v6.6h-2.4a3.3 3.3 0 0 0-6.6 0h-7.4a3.3 3.3 0 0 0-6.6 0z" fill="#fff"/><path d="M11.3 15.3h5.2v4.4H8z" fill="#1a56c6"/><path d="M18.3 15.3h6.9l3.5 4.4H18.3z" fill="#1a56c6"/><path d="M5.5 22.4h25.8" stroke="#d7f205" stroke-width="1.6"/><circle cx="12.5" cy="26.6" r="2.4" fill="#fff"/><circle cx="26" cy="26.6" r="2.4" fill="#fff"/><circle cx="31.2" cy="9.4" r="5.4" fill="#ff5a4e" stroke="#fff" stroke-width="1.6"/><path d="M31.2 6.8v3.3" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="31.2" cy="12.2" r="1" fill="#fff"/></svg>
-<div><h1>Fahrzeug Tracker</h1><small>Schäden an Funkstreifenwagen dokumentieren</small></div>
+<div><h1>Fahrzeug Tracker</h1></div>
 </div>
-<span class="hsp"></span>
-<span class="who"><span class="wav" id="wav"></span><span id="whoT">Nicht angemeldet</span><button class="ib" id="setB" title="Einstellungen" aria-label="Einstellungen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="logout" title="Abmelden" aria-label="Abmelden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></span>
-
 <span class="sst" id="sst"><i></i><span id="sstT">Kein Ordner verbunden</span></span>
 <label class="hb" id="dirB" for="jsonIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Laden</label>
 <button class="hb save" id="saveB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Speichern</button>
+<span class="hsp"></span>
+<span class="who"><span class="wav" id="wav"></span><span id="whoT">Nicht angemeldet</span><button class="ib" id="setB" title="Einstellungen" aria-label="Einstellungen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="logout" title="Abmelden" aria-label="Abmelden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></span>
 </header>
 <nav class="tabs" id="nav">
 <button data-go="list" class="on">Fahrzeuge</button>
@@ -238,8 +239,8 @@ body.mob .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;ba
 <div id="gate" class="ov" style="z-index:95;background:#0b111f" hidden></div>
 <div id="login" class="ov" style="z-index:70;background:rgba(6,10,20,.92)" hidden></div>
 <div id="ts" class="ts" hidden></div>
-<input type="file" id="syncIn" class="vh" accept="application/pdf,.pdf,application/json,.json">
-<input type="file" id="jsonIn" class="vh" accept="application/pdf,.pdf,application/json,.json" multiple>
+<input type="file" id="syncIn" class="vh" accept="application/pdf,.pdf">
+<input type="file" id="jsonIn" class="vh" accept="application/pdf,.pdf">
 
 <script>/**
  * @license
@@ -386,15 +387,34 @@ const RUF_PRAEFIX='11';
 let DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};
 let savedAt=0,localFail=false,fh=null,oldFh=null,lastMod=0,changedAt=0,exportedAt=0,dirty=false,saving=false,broken=false,saveT=null;
 let view='list',cur=null,filt={o:1,rep:0},trashOpen=false;
-let me='';try{me=sessionStorage.getItem('ft_me')||''}catch(e){}
+let me='';try{sessionStorage.removeItem('ft_me')}catch(e){}
 function showWho(){$('#whoT').textContent=me?me:'Nicht angemeldet';$('#wav').textContent=me?me.split(' ').map(x=>x[0]).slice(0,2).join(''):'?';$('#logout').hidden=!me}
 const users=()=>{try{return JSON.parse(localStorage.getItem('ft_users')||'[]')}catch(e){return []}};
 const ukey=n=>'u:'+n.trim().toLowerCase().replace(/\s+/g,' ');
-const urec=n=>{const r=DATA.einstellungen[ukey(n)];return r&&!r.del&&r.hash?r:null};
-async function kdf(pw,salt){if(!(window.crypto&&crypto.subtle))return 'x:'+salt+pw.length;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
- const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const capN=x=>x.trim().replace(/\s+/g,' ').replace(/(^|[ -])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 let afterLoad=null,lastSave=null,lsHide=false;
+/* ===== Schutz der Daten: nur mit Name + persönlichem Passwort lesbar =====
+   Jeder Datenbestand hat einen zufälligen Datenschlüssel. Er steckt für jeden Benutzer einzeln in der Datei,
+   verschlüsselt mit dessen Passwort. Ohne gültigen Zugang ist nichts lesbar; veränderte Dateien werden abgelehnt. */
+let DEK=null,ENV={},PENDING=null;
+const te=new TextEncoder(),td=new TextDecoder();
+async function uidOf(n){const h=await crypto.subtle.digest('SHA-256',te.encode('ft-user|'+String(n).trim().toLowerCase().replace(/\s+/g,' ')));return b64(new Uint8Array(h).slice(0,16))}
+async function kekOf(pw,salt){const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function wrapFor(n,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),raw=new Uint8Array(await crypto.subtle.exportKey('raw',DEK));
+ const k=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await kekOf(pw,salt),raw));ENV[await uidOf(n)]={s:b64(salt),iv:b64(iv),k:b64(k),u:Date.now()}}
+async function unwrapFor(env,n,pw){const e=(env||{})[await uidOf(n)];if(!e||e.del)return {err:'name'};
+ try{const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv)},await kekOf(pw,unb64(e.s)),unb64(e.k));return {key:await crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt'])}}catch(x){return {err:'pw'}}}
+async function openEnv(o,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.daten));return JSON.parse(td.decode(pt))}
+function mergeEnv(e){for(const id in (e||{})){const a=ENV[id],b=e[id];if(b&&(!a||(b.u||0)>(a.u||0)))ENV[id]=b}}
+async function readData(o){if(o&&o.format>=6){if(!DEK)throw new Error('Bitte zuerst anmelden');try{return await openEnv(o,DEK)}catch(e){throw new Error('Diese PDF gehört zu einem anderen Datenbestand oder wurde verändert')}}
+ const j=await decObj(o);if(!j||!j.fahrzeuge)throw new Error('Keine Fahrzeug-Tracker-Datei');return j}
+const urec=n=>{const r=DATA.einstellungen[ukey(n)];return r&&!r.del?r:null};
+const isAdmin=()=>{const r=urec(me);return !!(r&&r.admin)};
+const userList=()=>Object.values(DATA.einstellungen).filter(r=>r&&r.id&&String(r.id).startsWith('u:')&&!r.del&&r.name).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+const startPw=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(8));return 'Start-'+[...r].map(x=>a[x%a.length]).join('')};
+/* Ersteinrichtung: neuer, leerer Datenbestand mit erstem Admin (nicht in der Oberfläche) */
+async function neuerBestand(n,pw){DEK=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);ENV={};DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};
+ await wrapFor(n,pw);DATA.einstellungen[ukey(n)]={id:ukey(n),name:n,admin:true,must:true,at:Date.now(),u:Date.now()};me=n;log(null,'Datenbestand angelegt');const out=await encPayload();me='';return out}
 /* Wer hat die geladene Datei zuletzt gespeichert? */
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return 'gerade eben';if(m<60)return 'vor '+m+' Min.';const h=Math.round(m/60);if(h<24)return 'vor '+h+' Std.';const d=Math.round(h/24);return 'vor '+d+(d===1?' Tag':' Tagen')};
 const lsRecent=()=>lastSave&&Date.now()-lastSave.at<3*3600e3&&lastSave.by!==me;
@@ -402,56 +422,73 @@ function lastSaveOf(list){let best=null;for(const j of list){let at=Date.parse(j
   if(!at&&j&&j.verlauf)for(const e of Object.values(j.verlauf))if(e&&/^gespeichert/.test(e.t||'')&&(e.at||0)>at){at=e.at;by=e.by||''}
   if(at&&(!best||at>best.at))best={at,by}}return best}
 function lsHtml(){if(!lastSave)return '';return 'Zuletzt gespeichert'+(lastSave.by?' von <b style="color:var(--t)">'+esc(lastSave.by)+'</b>':'')+' am '+esc(fmt(lastSave.at))+' Uhr ('+ago(lastSave.at)+')'}
-function startScreen(){const any=Object.keys(DATA.fahrzeuge).length;if(any){if(!me)login();return}
- const o=$('#login');o.hidden=false;
- o.innerHTML='<div class="md" style="max-width:460px"><h2>Daten laden</h2><p class="k">Lade zuerst die aktuelle <b style="color:var(--t)">„Fahrzeugtracker.pdf“</b>. Darin stehen alle Fahrzeuge, Schäden und Fotos und auch die Passwörter der Kolleginnen und Kollegen (verschlüsselt). Danach meldest du dich an.</p>'+
-  '<div class="row"><label class="p" id="stLoad" for="jsonIn">PDF laden</label></div><div class="row"><button class="s" id="stNew">Ohne Datei starten (erstes Mal)</button></div>'+(restoreSnap?'<p class="k" style="margin-top:10px">Auf diesem Gerät gibt es außerdem ungespeicherte Änderungen. Du kannst sie nach dem Anmelden wiederherstellen.</p>':'')+'</div>';
- $('#stLoad').onclick=()=>{afterLoad=()=>{if(!me)login();else{o.hidden=true;o.innerHTML=''}}};
- $('#stNew').onclick=()=>{if(me){o.hidden=true;o.innerHTML='';render()}else login()}}
+function fileInfo(){if(!PENDING)return 'Noch keine Datei gewählt.';const at=Date.parse(PENDING.gespeichertAm||'')||0,rec=at&&Date.now()-at<3*3600e3;
+ return '<span style="color:var(--ok)">✓ '+(PENDING.sitzung?'Aktueller Stand dieser Sitzung':'Datei gewählt')+'</span>'+(at?' · gespeichert am '+esc(fmt(at))+' Uhr ('+ago(at)+')':'')+(PENDING.lokal?' · <b style="color:#fbbf24">enthält ungespeicherte Änderungen</b>':'')+
+  (rec&&!PENDING.sitzung?'<div class="lsi warn" style="margin-top:8px">Diese Datei wurde vor kurzem gespeichert. Arbeitet vielleicht gerade noch jemand daran? Am Ende unbedingt mit Abgleich speichern.</div>':'')}
 function login(){const o=$('#login');o.hidden=false;const us=users();
- o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2>'+(lastSave?'<p class="k lsi'+(Date.now()-lastSave.at<3*3600e3?' warn':'')+'">Geladene Datei: '+lsHtml()+'.'+(Date.now()-lastSave.at<3*3600e3?' Arbeitet vielleicht gerade noch jemand daran? Am Ende unbedingt mit Abgleich speichern.':'')+'</p>':'')+'<p class="k">Vor- und Nachname, beides ist Pflicht.</p>'+
+ o.innerHTML='<form class="md" id="lf" autocomplete="off" style="max-width:440px"><h2>Anmelden</h2>'+
+ '<label>Datei</label><div class="row" style="margin-top:4px"><label class="'+(PENDING?'s':'p')+'" for="jsonIn">'+(PENDING?'Andere PDF wählen':'Fahrzeugtracker.pdf wählen')+'</label></div><div class="k" id="lfi" style="margin-top:6px">'+fileInfo()+'</div>'+
  (us.length?'<label>Schon einmal angemeldet</label><div id="lus">'+us.map(u=>'<button type="button" class="chip" data-u="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+
- '<label>Vor- und Nachname *</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
- '<div class="prev w" id="lhint"></div><div class="row"><button class="p" id="lgo" type="submit" disabled>Weiter</button></div>'+
- '<p class="k" style="margin-top:14px">'+(Object.keys(DATA.fahrzeuge).length?'':'Noch keine Daten geladen. ')+'<label class="lnk" id="lld" for="jsonIn">PDF laden</label>, damit dein Passwort bekannt ist.'+(Object.keys(DATA.fahrzeuge).length?' <span style="color:var(--ok)">Daten geladen.</span>':'')+'</p></form>';
- $('#lld').onclick=()=>{afterLoad=()=>login()};
- const ok=x=>{const w=x.trim().split(/\s+/);return w.length>=2&&w.every(p=>/^[\p{L}][\p{L}'.-]+$/u.test(p))};
- const chk=()=>{const v=$('#lname').value;$('#lgo').disabled=!ok(v);$('#lhint').textContent=v.trim()&&!ok(v)?'Bitte Vor- und Nachnamen eingeben':''};
- $('#lname').oninput=chk;$('#lname').focus();
- if($('#lus'))$('#lus').onclick=e=>{const b=e.target.closest('[data-u]');if(b)pwStep(b.dataset.u)};
- $('#lf').onsubmit=e=>{e.preventDefault();if(ok($('#lname').value))pwStep(capN($('#lname').value))}}
-function pwStep(n){const o=$('#login'),r=urec(n);
- o.innerHTML='<form class="md" id="lf2" autocomplete="off" style="max-width:440px"><h2>'+(r?'Passwort':'Passwort festlegen')+'</h2><p class="k"><b style="color:var(--t)">'+esc(n)+'</b>'+(r?'':' meldet sich zum ersten Mal an. Lege dein persönliches Passwort fest (mind. 6 Zeichen). Du brauchst es bei jeder Anmeldung.')+'</p>'+
- '<label>Passwort</label><input type="password" id="lp1" autocomplete="'+(r?'current-password':'new-password')+'">'+(r?'':'<label>Passwort wiederholen</label><input type="password" id="lp2" autocomplete="new-password">')+
- '<div class="prev w" id="lh2"></div><div class="row"><button class="s" type="button" id="lback">Zurück</button><button class="p" id="lgo2" type="submit">'+(r?'Anmelden':'Festlegen und anmelden')+'</button></div>'+
- (r?'':'<p class="k" style="margin-top:12px">Hast du schon ein Passwort, aber auf diesem Gerät noch keine Daten? Dann zuerst den Speicherordner oder deine Datei laden: <label class="lnk" id="lload" for="jsonIn">Daten laden</label></p>')+'</form>';
- $('#lp1').focus();$('#lback').onclick=login;if($('#lload'))$('#lload').onclick=()=>{afterLoad=()=>login()};
- $('#lf2').onsubmit=async e=>{e.preventDefault();const a=$('#lp1').value;
-  if(r){if(await kdf(a,r.salt)!==r.hash){$('#lh2').textContent='Falsches Passwort';$('#lp1').select();return}}
-  else{if(a.length<6){$('#lh2').textContent='Mindestens 6 Zeichen';return}if(a!==$('#lp2').value){$('#lh2').textContent='Passwörter stimmen nicht überein';return}
-   const salt=uid();DATA.einstellungen[ukey(n)]={id:ukey(n),name:n,salt,hash:await kdf(a,salt),at:Date.now(),u:Date.now()};me=n;touch();log(null,'Benutzer angelegt: '+n)}
-  const l=[n,...users().filter(u=>u!==n)].slice(0,8);try{localStorage.setItem('ft_users',JSON.stringify(l));sessionStorage.setItem('ft_me',n)}catch(x){}
-  me=n;o.hidden=true;o.innerHTML='';showWho();render()}}
-function doLogout(){me='';try{sessionStorage.removeItem('ft_me')}catch(e){}if(T3.add)setAdd(false);close();showWho();login()}
+ '<label>Vor- und Nachname</label><input id="lname" list="lusl" placeholder="z. B. Max Mustermann" autocomplete="off"><datalist id="lusl">'+us.map(u=>'<option value="'+esc(u)+'">').join('')+'</datalist>'+
+ '<label>Passwort</label><input type="password" id="lp1" autocomplete="current-password">'+
+ '<div class="prev w" id="lh"></div><div class="row"><button class="p" id="lgo" type="submit">Anmelden</button></div>'+
+ '<p class="k" style="margin-top:12px">Zugänge vergibt der Admin. Ohne Zugang bitte dort melden.</p></form>';
+ if($('#lus'))$('#lus').onclick=e=>{const b=e.target.closest('[data-u]');if(b){$('#lname').value=b.dataset.u;$('#lp1').focus()}};
+ if(PENDING)$('#lname').focus();
+ $('#lf').onsubmit=async e=>{e.preventDefault();const h=$('#lh'),n=capN($('#lname').value||''),pw=$('#lp1').value;
+  if(!PENDING){h.textContent='Bitte zuerst die „Fahrzeugtracker.pdf“ wählen';return}
+  if(n.split(' ').length<2){h.textContent='Bitte Vor- und Nachnamen eingeben';return}if(!pw){h.textContent='Bitte Passwort eingeben';return}
+  $('#lgo').disabled=true;h.textContent='Prüfe …';const r=await unwrapFor(PENDING.schluessel,n,pw);$('#lgo').disabled=false;
+  if(r.err){h.textContent=r.err==='name'?'Für diesen Namen gibt es in dieser Datei keinen Zugang':'Falsches Passwort';(r.err==='pw'?$('#lp1'):$('#lname')).select();return}
+  let d;try{d=await openEnv(PENDING,r.key)}catch(x){h.textContent='Die Datei ist beschädigt oder wurde verändert';return}
+  const lok=!!PENDING.lokal;DEK=r.key;ENV={};mergeEnv(PENDING.schluessel);DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};takeAll([d]);if(lok){changedAt=Date.now()}
+  const u=urec(n);if(!u){DEK=null;ENV={};DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};h.textContent='Dieser Zugang wurde entfernt';return}
+  me=u.name;lastSave=lastSaveOf([d]);lsHide=false;PENDING=null;
+  const l=[me,...users().filter(x=>x!==me)].slice(0,8);try{localStorage.setItem('ft_users',JSON.stringify(l))}catch(x){}
+  if(restoreSnap&&!restoreSnap.data){try{const so=JSON.parse(restoreSnap.txt);if(so&&so.format>=6){restoreSnap.data=await openEnv(so,DEK);restoreSnap.env=so.schluessel}else restoreSnap=null}catch(x){restoreSnap=null}}
+  if(u.must)return mustChange(o);
+  o.hidden=true;o.innerHTML='';showWho();render();status()}}
+function mustChange(o){
+ o.innerHTML='<form class="md" id="mc" autocomplete="off" style="max-width:440px"><h2>Eigenes Passwort festlegen</h2><p class="k">Willkommen, <b style="color:var(--t)">'+esc(me)+'</b>. Du hast dich mit einem Startpasswort angemeldet. Lege jetzt dein persönliches Passwort fest (mindestens 8 Zeichen).</p>'+
+ '<label>Neues Passwort</label><input type="password" id="mc1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="mc2" autocomplete="new-password"><div class="prev w" id="mch"></div><div class="row"><button class="p" type="submit">Festlegen</button></div></form>';
+ $('#mc1').focus();
+ $('#mc').onsubmit=async e=>{e.preventDefault();const a=$('#mc1').value;if(a.length<8){$('#mch').textContent='Mindestens 8 Zeichen';return}if(a!==$('#mc2').value){$('#mch').textContent='Passwörter stimmen nicht überein';return}if(/^Start-/.test(a)){$('#mch').textContent='Bitte ein eigenes Passwort wählen';return}
+  await wrapFor(me,a);put('einstellungen',ukey(me),{must:false});log(null,'Passwort festgelegt: '+me);o.hidden=true;o.innerHTML='';showWho();render();status();
+  modal('<h2>Passwort festgelegt</h2><p class="k">Damit es gilt, jetzt <b style="color:#4ade80">speichern</b> und die neue „Fahrzeugtracker.pdf“ gegen die alte tauschen.</p><div class="row"><button class="g" id="mcs">Jetzt speichern</button><button class="s" data-x>Später</button></div>');$('#mcs').onclick=()=>{close();saveFile()}}}
+async function doLogout(){if(T3.add)setAdd(false);close();const uns=unsaved();
+ try{if(DEK){PENDING=JSON.parse(await encPayload());PENDING.lokal=uns;PENDING.sitzung=true}}catch(e){PENDING=null}
+ me='';DEK=null;ENV={};DATA={fahrzeuge:{},schaeden:{},verlauf:{},einstellungen:{}};cur=null;lastSave=null;if(restoreSnap)restoreSnap={txt:restoreSnap.txt,at:restoreSnap.at};
+ showWho();render();status();login()}
 $('#logout').onclick=()=>{if(!me)return login();
  if(unsaved()){modal('<h2>Vor dem Abmelden speichern?</h2><p class="k">Es gibt Änderungen, die noch nicht in der „Fahrzeugtracker.pdf“ sind.</p><div class="row"><button class="g" id="loS">Erst speichern</button></div><div class="row"><button class="d" id="loX">Ohne Speichern abmelden</button><button class="s" data-x>Abbrechen</button></div>');
   $('#loS').onclick=()=>{close();saveFile()};$('#loX').onclick=doLogout;return}
  modal('<h2>Abmelden?</h2><p class="k">'+esc(me)+' wird abgemeldet. Alles ist gespeichert.</p><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="loY">Abmelden</button></div>');$('#loY').onclick=doLogout};
 $('#setB').onclick=()=>settings();
-function settings(){if(!me)return login();
- modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b></span><span>Geladene Datei</span><span>'+(lastSave?esc((lastSave.by||'unbekannt')+', '+fmt(lastSave.at)):'–')+'</span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span></div>'+
-  '<label>Daten</label><div class="row" style="margin-top:4px"><label class="s" id="seL" for="jsonIn">PDF laden</label><button class="g" id="seS">Speichern</button></div>'+
+function settings(){if(!me)return login();const adm=isAdmin(),bk=DATA.einstellungen.backup;
+ modal('<h2>Einstellungen</h2><div class="inf" style="margin-top:6px"><span>Angemeldet</span><span><b>'+esc(me)+'</b>'+(adm?' · Admin':'')+'</span><span>Geladene Datei</span><span>'+(lastSave?esc((lastSave.by||'unbekannt')+', '+fmt(lastSave.at)):'–')+'</span><span>Status</span><span>'+esc($('#sstT').textContent)+'</span><span>Tagessicherung</span><span>'+(bk?esc(fdt(bk.day)):'noch keine')+'</span></div>'+
+  '<label>Daten</label><div class="row" style="margin-top:4px"><label class="s" id="seL" for="jsonIn">PDF laden</label><button class="g" id="seS">Speichern</button></div><div class="row"><button class="s" id="seR">Schadensübersicht als lesbare PDF</button></div>'+
+  (adm?'<label>Benutzer</label><div class="ul">'+userList().map(r=>'<div class="uli"><span><b>'+esc(r.name)+'</b>'+(r.admin?' <span class="ub">Admin</span>':'')+(r.must?' <span class="ub w">Startpasswort</span>':'')+'</span><span class="ula">'+(r.name!==me?'<button class="s" data-ur="'+esc(r.name)+'">Neues Startpasswort</button><button class="d" data-ud="'+esc(r.name)+'">Entfernen</button>':'')+'</span></div>').join('')+'</div><div class="row"><button class="p" id="seU">Benutzer anlegen</button></div>':'')+
   '<label>Konto</label><div class="row" style="margin-top:4px"><button class="s" id="seP">Passwort ändern</button><button class="s" id="seO">Abmelden</button></div>'+
   '<p class="k" style="margin-top:14px;text-align:center">© 2026 AnzeigenApp · Alle Rechte vorbehalten</p><div class="row"><button class="s" data-x>Schließen</button></div>');
- $('#seL').onclick=()=>setTimeout(close,300);$('#seS').onclick=()=>{close();saveFile()};$('#seO').onclick=()=>{close();$('#logout').click()};$('#seP').onclick=changePw}
-function changePw(){const r=urec(me);
- modal('<h2>Passwort ändern</h2><p class="k">Für '+esc(me)+'. Das neue Passwort gilt auf anderen Geräten erst, wenn du speicherst und dort die neue PDF lädst.</p>'+
-  (r?'<label>Bisheriges Passwort</label><input type="password" id="cp0" autocomplete="current-password">':'')+'<label>Neues Passwort (mind. 6 Zeichen)</label><input type="password" id="cp1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="cp2" autocomplete="new-password"><div class="prev w" id="cph"></div>'+
+ $('#seL').onclick=()=>setTimeout(close,300);$('#seS').onclick=()=>{close();saveFile()};$('#seO').onclick=()=>{close();$('#logout').click()};$('#seP').onclick=changePw;
+ $('#seR').onclick=()=>{download('Fahrzeug-Tracker_Uebersicht_'+today()+'.pdf',new Blob([pdfBytes(null,{report:true})],{type:'application/pdf'}));toast('Übersicht heruntergeladen – lesbar, nur für den Dienstgebrauch')};
+ if(adm){$('#seU').onclick=addUser;$('#ov').querySelectorAll('[data-ur]').forEach(b=>b.onclick=()=>resetUser(b.dataset.ur));$('#ov').querySelectorAll('[data-ud]').forEach(b=>b.onclick=()=>delUser(b.dataset.ud))}}
+function showStart(n,pw,txt){modal('<h2>'+txt+'</h2><p class="k">Gib der Person diese Zugangsdaten. Beim ersten Anmelden muss sie ein eigenes Passwort festlegen.</p><div class="inf"><span>Name</span><span><b>'+esc(n)+'</b></span><span>Startpasswort</span><span><b style="font-family:ui-monospace,Consolas,monospace;font-size:15px">'+esc(pw)+'</b></span></div><p class="k" style="margin-top:10px"><b style="color:#fbbf24">Danach speichern</b> und die neue PDF ablegen, sonst gilt der Zugang nicht.</p><div class="row"><button class="g" id="ssv">Jetzt speichern</button><button class="s" data-x>Später</button></div>');$('#ssv').onclick=()=>{close();saveFile()}}
+function addUser(){const pw=startPw();
+ modal('<h2>Benutzer anlegen</h2><label>Vor- und Nachname</label><input id="un" placeholder="z. B. Max Mustermann"><label>Startpasswort</label><input id="upw" value="'+pw+'"><label class="chk"><input type="checkbox" id="uad"> Admin (darf Benutzer verwalten)</label><div class="prev w" id="uh"></div><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="uok">Anlegen</button></div>');
+ $('#un').focus();$('#uok').onclick=async()=>{const n=capN($('#un').value||''),p=$('#upw').value.trim(),h=$('#uh');
+  if(n.split(' ').length<2){h.textContent='Bitte Vor- und Nachnamen eingeben';return}if(p.length<8){h.textContent='Startpasswort: mindestens 8 Zeichen';return}if(urec(n)){h.textContent='Diesen Benutzer gibt es schon';return}
+  await wrapFor(n,p);put('einstellungen',ukey(n),{name:n,admin:$('#uad').checked,must:true,at:Date.now(),by:me,del:0});log(null,'Benutzer angelegt: '+n);showStart(n,p,'Benutzer angelegt')}}
+async function resetUser(n){const p=startPw();await wrapFor(n,p);put('einstellungen',ukey(n),{must:true});log(null,'Passwort zurückgesetzt: '+n);showStart(n,p,'Neues Startpasswort für '+esc(n))}
+function delUser(n){const r=urec(n);if(!r)return;if(r.admin&&userList().filter(x=>x.admin).length<2){toast('Der letzte Admin kann nicht entfernt werden');return}
+ askPw(esc(n)+' entfernen?','Der Zugang wird aus der Datei entfernt. Zur Bestätigung das Lösch-Passwort eingeben.','Entfernen',async()=>{ENV[await uidOf(n)]={del:1,u:Date.now()};put('einstellungen',ukey(n),{del:1});log(null,'Benutzer entfernt: '+n);close();toast(n+' entfernt – bitte speichern')})}
+function changePw(){
+ modal('<h2>Passwort ändern</h2><p class="k">Für '+esc(me)+'. Das neue Passwort gilt, sobald du gespeichert hast und die neue PDF verwendet wird.</p><label>Bisheriges Passwort</label><input type="password" id="cp0" autocomplete="current-password"><label>Neues Passwort (mind. 8 Zeichen)</label><input type="password" id="cp1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="cp2" autocomplete="new-password"><div class="prev w" id="cph"></div>'+
   '<div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="cpo">Ändern</button></div>');
- (r?$('#cp0'):$('#cp1')).focus();
- $('#cpo').onclick=async()=>{const h=$('#cph');if(r&&(await kdf($('#cp0').value,r.salt))!==r.hash){h.textContent='Bisheriges Passwort falsch';return}
-  const a=$('#cp1').value;if(a.length<6){h.textContent='Mindestens 6 Zeichen';return}if(a!==$('#cp2').value){h.textContent='Passwörter stimmen nicht überein';return}
-  const salt=uid();DATA.einstellungen[ukey(me)]={id:ukey(me),name:me,salt,hash:await kdf(a,salt),at:Date.now(),u:Date.now()};touch();log(null,'Passwort geändert: '+me);close();toast('Passwort geändert – bitte speichern')}}
+ $('#cp0').focus();
+ $('#cpo').onclick=async()=>{const h=$('#cph');if((await unwrapFor(ENV,me,$('#cp0').value)).err){h.textContent='Bisheriges Passwort falsch';return}
+  const a=$('#cp1').value;if(a.length<8){h.textContent='Mindestens 8 Zeichen';return}if(a!==$('#cp2').value){h.textContent='Passwörter stimmen nicht überein';return}
+  await wrapFor(me,a);put('einstellungen',ukey(me),{must:false});log(null,'Passwort geändert: '+me);close();toast('Passwort geändert – bitte speichern')}}
 
 const ST={o:{t:'Vorhanden',c:'#ff5a4e',bd:'n'},rep:{t:'Repariert',c:'#22a85a',bd:'ok'}};
 const TYP={vito:'Mercedes-Benz Vito',smax:'Ford S-Max'};
@@ -495,7 +532,7 @@ function log(v,t){put('verlauf',uid(),{at:Date.now(),by:me,vid:v?v.id:null,kz:v?
 function merge(src){for(const k of KEYS){const s=src&&src[k];if(!s)continue;DATA[k]=DATA[k]||{};for(const id in s){const a=DATA[k][id],b=s[id];if(!a||(b.u||0)>(a.u||0))DATA[k][id]=b}}}
 function covers(j){for(const k of KEYS)for(const id in DATA[k]){const b=j[k]&&j[k][id];if(!b||(b.u||0)<(DATA[k][id].u||0))return false}return true}
 function touch(){dirty=true;changedAt=Date.now();render();status();clearTimeout(saveT);saveT=setTimeout(save,400)}
-const unsaved=()=>changedAt>exportedAt&&Object.keys(DATA.fahrzeuge).length>0;
+const unsaved=()=>changedAt>exportedAt&&!!DEK;
 let dirH=null,oldDir=null,merged=new Set(),restoreSnap=null;
 function status(msg,cls){const e=$('#sst');let t,c;const hm=x=>new Date(x).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
  if(msg){t=msg;c=cls}else if(localFail){t='Browser-Speicher gesperrt – bitte speichern';c='bad'}
@@ -511,18 +548,16 @@ async function getKey(){if(appKey)return appKey;const base=await crypto.subtle.i
  return appKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('ft-salt-2026'),iterations:60000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 const plain=()=>JSON.stringify({app:'Fahrzeug Tracker',format:4,gespeichertAm:new Date().toISOString(),gespeichertVon:me,...DATA});
 const payload=plain;
-async function encPayload(){const raw=new TextEncoder().encode(plain());
- if(!(window.crypto&&crypto.subtle))return plain();
- const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await getKey(),raw));
- return JSON.stringify({app:'Fahrzeug Tracker',format:5,verschluesselt:true,gespeichertAm:new Date().toISOString(),iv:b64(iv),daten:b64(ct)})}
+async function encPayload(){if(!DEK)throw new Error('Nicht angemeldet');const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},DEK,te.encode(plain())));
+ return JSON.stringify({app:'Fahrzeug Tracker',format:6,verschluesselt:true,gespeichertAm:new Date().toISOString(),schluessel:ENV,iv:b64(iv),daten:b64(ct)})}
 async function decObj(o){if(o&&o.verschluesselt&&o.daten){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await getKey(),unb64(o.daten));return JSON.parse(new TextDecoder().decode(pt))}return o}
 async function parseFile(f){const buf=new Uint8Array(await f.arrayBuffer());if(!buf.length)return {empty:true};
  if(buf[0]===0x25&&buf[1]===0x50&&buf[2]===0x44&&buf[3]===0x46){const j=await pdfData(buf);if(!j)throw new Error('In dieser PDF stecken keine Fahrzeug-Tracker-Daten');return j}
- const t=new TextDecoder().decode(buf);if(!t.trim())return {empty:true};return await decObj(JSON.parse(t))}
+ const t=new TextDecoder().decode(buf);if(!t.trim())return {empty:true};return JSON.parse(t)}
 async function save(){
  if(!dirty)return;
  if(saving){clearTimeout(saveT);saveT=setTimeout(save,500);return}
- saving=true;dirty=false;try{await idb('put','data',plain());await idb('put','chg',changedAt);savedAt=Date.now();localFail=false}catch(e){localFail=true}
+ saving=true;dirty=false;try{if(DEK)await idb('put','data',await encPayload());await idb('put','chg',changedAt);savedAt=Date.now();localFail=false}catch(e){localFail=true}
  saving=false;status();
 }
 const idb=(m,k,v)=>new Promise((res,rej)=>{try{const r=indexedDB.open('fahrzeug-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const s=r.result.transaction('kv',m==='get'?'readonly':'readwrite').objectStore('kv');const q=m==='get'?s.get(k):s.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
@@ -537,8 +572,9 @@ async function loadFolder(quiet){if(!dirH)return;try{const r=await readFolder();
 async function pickFolder(){try{const h=await window.showDirectoryPicker({id:'fahrzeugtracker',mode:'readwrite'});if((await h.requestPermission({mode:'readwrite'}))!=='granted'){toast('Ohne Schreibrecht kann nicht gespeichert werden');return false}
  dirH=h;oldDir=h;merged=new Set();try{await idb('put','dir',h)}catch(e){}await loadFolder();return true}catch(e){if(e.name!=='AbortError')toast('Ordner konnte nicht geöffnet werden: '+(e.message||e));return false}}
 async function reconnect(){if(!oldDir)return;try{if((await oldDir.requestPermission({mode:'readwrite'}))==='granted'){dirH=oldDir;merged=new Set();await loadFolder()}else toast('Zugriff nicht erlaubt')}catch(e){toast('Zugriff nicht möglich')}}
-async function doDownload(synced){download(newName(),await fileBlob());exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});log(null,'gespeichert'+(synced?' (mit aktuellem Stand abgeglichen)':' (ohne Abgleich)'));exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();
- toast('„'+newName()+'“ heruntergeladen – jetzt die alte Datei in der Ablage damit ersetzen')}
+async function doDownload(synced){const day=today(),bk=DATA.einstellungen.backup,needB=!bk||bk.day!==day;if(needB)DATA.einstellungen.backup={id:'backup',day,by:me,u:Date.now()};
+ const enc=await encPayload();download(newName(),new Blob([pdfBytes(enc)],{type:'application/pdf'}));if(needB)setTimeout(()=>download('Fahrzeugtracker_Sicherung_'+day+'.pdf',new Blob([pdfBytes(enc,{backup:day})],{type:'application/pdf'})),900);exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});log(null,'gespeichert'+(synced?' (mit aktuellem Stand abgeglichen)':' (ohne Abgleich)'));exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});status();render();
+ toast('„'+newName()+'“ heruntergeladen'+(needB?' (dazu die Tagessicherung)':'')+' – jetzt die alte Datei in der Ablage damit ersetzen')}
 async function saveFile(){
  if(!needName())return;
  if(!FSD){
@@ -555,11 +591,15 @@ async function saveFile(){
 }
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function exportCopy(){download(newName(),await fileBlob());toast('Kopie heruntergeladen')}
-$('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];let bad=0;
- for(const f of fs){try{const j=await parseFile(f);if(j&&j.fahrzeuge)ok.push(j);else bad++}catch(x){bad++}}
- close();if(ok.length){lastSave=lastSaveOf(ok);lsHide=false;takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''));if(afterLoad){const f=afterLoad;afterLoad=null;f()}else if(!me)login()}else toast('Keine Fahrzeug-Tracker-Datei dabei')};
+$('#jsonIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+ if(!me){let o=null;try{o=await parseFile(fs[0])}catch(x){}
+  if(!o||(!o.daten&&!o.fahrzeuge)){toast('Das ist keine Fahrzeug-Tracker-Datei');return}
+  if(!(o.format>=6)){toast('Ältere Datei ohne Benutzerschutz – bitte die aktuelle „Fahrzeugtracker.pdf“ wählen');return}
+  PENDING=o;login();return}
+ const ok=[];let bad=0,msg='';for(const f of fs){try{const o=await parseFile(f);const d=await readData(o);if(o.format>=6)mergeEnv(o.schluessel);ok.push(d)}catch(x){bad++;msg=x&&x.message||''}}
+ close();if(ok.length){const ls=lastSaveOf(ok);if(ls&&(!lastSave||ls.at>lastSave.at)){lastSave=ls;lsHide=false}takeAll(ok);toast(ok.length+' Datei(en) geladen und zusammengeführt'+(bad?' · '+bad+' nicht lesbar':''))}else toast(msg||'Keine passende Datei dabei')};
 $('#syncIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
- try{j=await parseFile(f);if(!j||!j.fahrzeuge)throw new Error('Das ist keine Fahrzeug-Tracker-Datei')}catch(x){toast(x&&x.message||'Datei nicht lesbar');return}
+ try{const o=await parseFile(f);if(!o||!(o.format>=6))throw new Error('Bitte die aktuelle „Fahrzeugtracker.pdf“ wählen');j=await readData(o);mergeEnv(o.schluessel)}catch(x){toast(x&&x.message||'Datei nicht lesbar');return}
  close();const known=DATA.verlauf||{},neu=Object.values(j.verlauf||{}).filter(e=>e&&e.id&&!known[e.id]&&!e.del).sort((a,b)=>(a.at||0)-(b.at||0));
  let rec=0;for(const k of ['fahrzeuge','schaeden'])for(const id in (j[k]||{})){const a=DATA[k][id],b=j[k][id];if(!a||(b.u||0)>(a.u||0))rec++}
  const fs=lastSaveOf([j]);merge(j);changedAt=Date.now();dirty=true;save();render();await doDownload(true);lastSave={at:Date.now(),by:me};lsHide=false;rSetup();
@@ -574,7 +614,7 @@ window.addEventListener('beforeunload',e=>{if(dirty||unsaved()){e.preventDefault
 const WIN={'›':155,'‹':139,'–':150,'—':151,'„':132,'“':147,'”':148,'‚':130,'‘':145,'’':146,'…':133,'€':128,'•':149};
 function win(t){let o='';for(const ch of String(t??'')){const c=ch.codePointAt(0);if(c<128||(c>=160&&c<256))o+=ch;else if(WIN[ch])o+=String.fromCharCode(WIN[ch]);else if(ch==='→')o+='->';else if(ch==='✓')o+='ja';else o+='?'}return o.replace(/[\\()]/g,m=>'\\'+m)}
 const bin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
-function pdfBytes(enc){
+function pdfBytes(enc,opt){opt=opt||{};
  const H=842,ML=50,MW=495,pages=[];let c='',y=0;
  const T=(t,x,yy,sz,b,col)=>{c+='BT /'+(b?'F2':'F1')+' '+sz+' Tf '+(col||'0.1 0.12 0.16')+' rg '+x+' '+yy.toFixed(1)+' Td ('+win(t)+') Tj ET\n'};
  const page=()=>{if(c)pages.push(c);c='';y=H-56};
@@ -583,6 +623,16 @@ function pdfBytes(enc){
  const rule=(yy,g)=>{c+=(g||'0.82')+' G 0.6 w '+ML+' '+yy.toFixed(1)+' m '+(ML+MW)+' '+yy.toFixed(1)+' l S\n'};
  const act=V().sort((a,b)=>a.kz.localeCompare(b.kz,'de')),ds=D();
  page();
+ if(!opt.report){
+  c+='0.12 0.34 0.78 rg '+ML+' '+(y-4)+' 6 26 re f\n';
+  T(opt.backup?'Fahrzeug Tracker – Tagessicherung':'Fahrzeug Tracker – Datendatei',ML+14,y+4,17,1);y-=22;
+  T((opt.backup?'Sicherung vom '+fdt(opt.backup)+' · ':'')+'Stand '+fmt(Date.now()),ML+14,y,9.5,0,'0.4 0.44 0.5');y-=36;
+  const para=(t,sz,col)=>{wrap(t,sz,MW-14).forEach(l=>{T(l,ML+14,y,sz,0,col);y-=sz+4});y-=10};
+  para('Der Inhalt dieser Datei ist verschlüsselt. Lesen und bearbeiten kann man ihn nur im Fahrzeug Tracker, mit Namen und persönlichem Passwort.',11);
+  para('Öffnen: Fahrzeug Tracker aufrufen, „Fahrzeugtracker.pdf wählen“ antippen, dann Name und Passwort eingeben.',10,'0.3 0.34 0.4');
+  para('Bitte nicht in einem PDF-Programm bearbeiten oder neu speichern. Veränderte Dateien lehnt der Fahrzeug Tracker ab.',10,'0.6 0.2 0.15');
+  if(opt.backup)para('Tagessicherung: nicht überschreiben und nicht löschen. Zum Wiederherstellen wie die normale Datei laden.',10,'0.3 0.34 0.4');
+ }else{
  c+='0.12 0.34 0.78 rg '+ML+' '+(y-4)+' 6 26 re f\n';
  T('Fahrzeug Tracker – Schadensübersicht',ML+14,y+4,17,1);y-=22;
  T('Stand '+fmt(Date.now())+' · erstellt von '+(me||'–')+' · '+act.length+' Fahrzeuge · '+ds.filter(d=>d.status==='o').length+' vorhandene Schäden',ML+14,y,9,0,'0.4 0.44 0.5');y-=14;
@@ -599,10 +649,11 @@ function pdfBytes(enc){
   y-=8};
  act.forEach(v=>veh(v,false));
  const tr=TR();if(tr.length){need(40);T('Löschordner',ML,y-6,12,1,'0.5 0.4 0.1');y-=26;tr.forEach(v=>veh(v,true))}
+ }
  pages.push(c);
- const n=pages.length,json=new TextEncoder().encode(enc),objs=[];
+ const n=pages.length,json=new TextEncoder().encode(enc||''),objs=[];
  const fname='Fahrzeugtracker-Daten.json';
- objs[1]='<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [('+fname+') 5 0 R] >> >> /AF [5 0 R] >>';
+ objs[1]=enc?'<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [('+fname+') 5 0 R] >> >> /AF [5 0 R] >>':'<< /Type /Catalog /Pages 2 0 R >>';
  objs[2]='<< /Type /Pages /Count '+n+' /Kids ['+pages.map((_,k)=>(7+2*k)+' 0 R').join(' ')+'] >>';
  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
@@ -625,7 +676,7 @@ async function pdfData(buf){
   let e=s.indexOf('endstream',k);if(e<0)continue;const lm=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);if(lm&&k+(+lm[1])<=e)e=k+(+lm[1]);else{while(e>k&&(s[e-1]==='\n'||s[e-1]==='\r'))e--}
   let data=buf.slice(k,e);
   try{if(/\/FlateDecode/.test(dict)){const ds=new DecompressionStream('deflate');data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer())}
-   const j=await decObj(JSON.parse(new TextDecoder().decode(data)));if(j&&j.fahrzeuge)return j}catch(x){}}
+   const j=JSON.parse(new TextDecoder().decode(data));if(j&&(j.fahrzeuge||j.daten))return j}catch(x){}}
  return null;
 }
 
@@ -723,7 +774,7 @@ function segReg(S,j,xc,yc){if(Q>=2)return segReg2(S,j,xc,yc);
  return xc>S.hood?'hood':'top';
 }
 function buildBody(S,COL){
- const xs=new Set();for(let x=S.xr;x<S.xf;x+=(Q>=3?.02:.04))xs.add(+x.toFixed(3));
+ const xs=new Set();for(let x=S.xr;x<S.xf;x+=(Q>=3?.03:.04))xs.add(+x.toFixed(3));
  [S.xr,S.xf,...(Q>=2?S.wheels.flatMap(w=>[w-S.r-RAO,w+S.r+RAO]):[]),...S.yt.map(a=>a[0]),...S.win.flat(),...(S.ws||[]),...(S.rw||[])].forEach(x=>xs.add(+x.toFixed(3)));
  const X=[...xs].filter(x=>x>=S.xr&&x<=S.xf).sort((a,b)=>a-b);
  const R=X.map(x=>ringPts(S,x)),NP=R[0].length,L=S.xf-S.xr;
@@ -1186,9 +1237,6 @@ function buildCar(type){
   class Hx extends THREE.Curve{constructor(r,h,n){super();this.r=r;this.h=h;this.n=n}getPoint(t,o=new V3()){const a=t*this.n*Math.PI*2;return o.set(Math.cos(a)*this.r,t*this.h,Math.sin(a)*this.r)}}
   const spring=(p,part)=>add(new THREE.TubeGeometry(new Hx(.06,.2,4),64,.011,6),SP,part,p);
   const zW=ax=>W(ax)-.3,zH=ax=>W(ax)-.25;
-  /* Rahmen: 2 Längsträger, 3 Querträger */
-  {const x0=vito?wr-.1:S.xr+.45,x1=S.xf-.575;for(const z of[-.45,.45])rbox(x1-x0,.08,.07,.02,U,'tank',[(x0+x1)/2,yF-.04,z])}
-  for(const [x,p] of[[wf,'under_f'],[(wf+wr)/2,'tank'],[wr+.22,'under_r']])rbox(.08,.98,.05,.02,U,p,[x,yF-.028,0]);
   /* Motor, Getriebe */
   rbox(.52,.44,.14,.05,UM,'under_f',[wf+.33,yF-.07,0]);
   rbox(.46,.26,.12,.05,U,'under_f',[wf-.32,yF-.06,0]);
@@ -1217,15 +1265,14 @@ function buildCar(type){
   tube([wr-.25,yF-.03,.3],[S.xr+.5,ey,.32],.026,HS,'exhaust');
   tube([S.xr+.5,ey,.32],[S.xr+.04,ey,.5],.026,HS,'exhaust');
   add(new THREE.CylinderGeometry(.036,.036,.07,18,1,true),HS,'exhaust',[S.xr+.04,ey,.5],[0,0,Math.PI/2]);
-  if(vito){const sw=add(tyreG,mTyre,'spare',[S.xr+.42,yF-.11,-.08]);sw.scale.set(1,.7,1)}
  }
 }
  meshes.forEach(m=>{m.castShadow=true;m.receiveShadow=true});
  const sm=new THREE.Mesh(new THREE.PlaneGeometry(6.6,3.3),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sm.rotation.x=-Math.PI/2;sm.position.y=.002;g.add(sm);g.userData.shadow=sm;
- return {g,meshes};
+ return {g,meshes:mergeStatic(g,meshes)};
 }
 function zoneOf(h,type){
- const S=SPEC[type],p=h.point,part=h.object.userData.part,sd=p.z>0?'rechts':'links',fr=p.x>0?'vorne':'hinten';
+ const S=SPEC[type],p=h.point,part=h.object.userData.fparts?h.object.userData.fparts[h.faceIndex]:h.object.userData.part,sd=p.z>0?'rechts':'links',fr=p.x>0?'vorne':'hinten';
  if(part==='wheel')return 'Rad / Felge '+fr+' '+sd;
  if(part==='lightbar')return 'Sondersignalanlage (Dach)';
  if(part==='tankflap')return 'Tankklappe';if(part==='well')return 'Radhaus '+fr+' '+sd;if(part==='bumper_f')return 'Stoßstange vorne';if(part==='bumper_r')return 'Stoßstange hinten';if(part==='spoiler')return 'Dachspoiler hinten';if(part==='mirror')return 'Außenspiegel '+sd;
@@ -1253,10 +1300,25 @@ function skyEnv(){const sc=new THREE.Scene();
  for(const [px,pz,w] of[[-30,10,12],[25,-25,16],[-10,-35,10]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,8,6),new THREE.MeshBasicMaterial({color:0x8d939b}));b.position.set(px,3,pz);b.lookAt(0,3,0);sc.add(b)}
  return sc}
 
+/* Viele Einzelteile mit gleichem Material zu einem Objekt zusammenfassen: weniger Zeichenaufrufe, flüssigeres Drehen.
+   Welches Teil getroffen wurde, bleibt je Dreieck gespeichert (fparts). */
+function mergeStatic(g,meshes){
+ g.updateMatrixWorld(true);const keep=[],groups=new Map(),skip=new Set([...(g.userData.plates||[]),g.userData.shadow].filter(Boolean));
+ const sig=m=>{const a=m.material;if(!a||Array.isArray(a))return null;return [a.type,a.color&&a.color.getHex(),a.emissive&&a.emissive.getHex(),a.emissiveIntensity,a.roughness,a.metalness,a.clearcoat,a.clearcoatRoughness,a.transparent,a.opacity,a.side,a.map&&a.map.uuid,a.bumpMap&&a.bumpMap.uuid,a.envMapIntensity,a.toneMapped,a.depthWrite,a.vertexColors].join('|')};
+ for(const m of meshes){const s=(!m.isMesh||m.userData.isBody||skip.has(m)||!m.visible)?null:sig(m);if(s==null){keep.push(m);continue}if(!groups.has(s))groups.set(s,[]);groups.get(s).push(m)}
+ const out=[...keep];
+ for(const list of groups.values()){if(list.length<2){out.push(list[0]);continue}
+  const mat=list[0].material,needUV=!!(mat.map||mat.bumpMap);let nv=0;const geos=[];
+  for(const m of list){const geo=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();geo.applyMatrix4(m.matrixWorld);if(!geo.attributes.normal)geo.computeVertexNormals();geos.push([geo,m.userData.part]);nv+=geo.attributes.position.count;if(m.parent)m.parent.remove(m)}
+  const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=needUV?new Float32Array(nv*2):null,parts=[];let o=0;
+  for(const [geo,part] of geos){const c=geo.attributes.position.count;P.set(geo.attributes.position.array,o*3);N.set(geo.attributes.normal.array,o*3);if(U&&geo.attributes.uv)U.set(geo.attributes.uv.array,o*2);for(let f=0;f<c/3;f++)parts.push(part);o+=c;geo.dispose()}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));if(U)G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.computeBoundingSphere();
+  const mm=new THREE.Mesh(G,mat);mm.castShadow=mm.receiveShadow=true;mm.userData.fparts=parts;mm.userData.part=list[0].userData.part;g.add(mm);out.push(mm)}
+ return out}
 function init3d(){
  if(!window.THREE){$('#v3').insertAdjacentHTML('beforeend','<div class="nogl">3D-Bibliothek konnte nicht geladen werden.</div>');return}
  let R;try{R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true,alpha:true});if(!R.getContext())throw 0}catch(e){$('#v3').insertAdjacentHTML('beforeend','<div class="nogl">Die 3D-Ansicht braucht WebGL. Auf diesem PC ist es nicht verfügbar oder deaktiviert.</div>');return}
- R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.72;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ let dpr=1.5;try{dpr=+localStorage.getItem('ft_dpr')||1.5}catch(e){}T3.dpr=Math.min(window.devicePixelRatio||1,dpr);R.setPixelRatio(T3.dpr);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.72;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.5,60);
  {const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(Q>=3?skyEnv():new THREE.RoomEnvironment(),.035).texture}
  {const gnd=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.38}));gnd.rotation.x=-Math.PI/2;gnd.position.y=.001;gnd.receiveShadow=true;scene.add(gnd);T3.gnd=gnd}
@@ -1270,9 +1332,9 @@ function init3d(){
  new ResizeObserver(resize3).observe($('#v3'));
  const cv=$('#cv');let st=null;
  cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;st={x:e.clientX,y:e.clientY,th:T3.th,ph:T3.ph,t:Date.now(),drag:false};cv.setPointerCapture(e.pointerId)});
- cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.hypot(dx,dy)>5)st.drag=true;if(st.drag){T3.goal=null;T3.th=st.th+dx*.009;T3.ph=Math.max(.12,Math.min(2.95,st.ph-dy*.009));req()}});
- cv.addEventListener('pointerup',e=>{if(st&&!st.drag&&Date.now()-st.t<700)pick(e);st=null});
- cv.addEventListener('pointercancel',()=>st=null);
+ cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.hypot(dx,dy)>5)st.drag=true;if(st.drag){T3.drag=true;T3.goal=null;T3.th=st.th+dx*.009;T3.ph=Math.max(.12,Math.min(2.95,st.ph-dy*.009));req()}});
+ cv.addEventListener('pointerup',e=>{if(st&&!st.drag&&Date.now()-st.t<700)pick(e);st=null;if(T3.drag){T3.drag=false;req()}});
+ cv.addEventListener('pointercancel',()=>{st=null;if(T3.drag){T3.drag=false;req()}});
 }
 function resize3(){const el=$('#v3');const w=el.clientWidth,h=el.clientHeight;if(!w||!h||!T3.ok)return;T3.R.setSize(w,h,false);T3.cam.aspect=w/h;T3.r=Math.max(7.5,Math.min(16,3.25/(Math.tan(15*Math.PI/180)*w/h)));T3.cam.updateProjectionMatrix();req()}
 let rq=0;const req=()=>{if(T3.ok&&!rq)rq=requestAnimationFrame(frame)};
@@ -1280,12 +1342,14 @@ function frame(){rq=0;
  if(T3.goal){let done=true;for(const k of['th','ph']){if(T3.goal[k]==null)continue;const d=T3.goal[k]-T3[k];if(Math.abs(d)>.002){T3[k]+=d*.16;done=false}else T3[k]=T3.goal[k]}if(done)T3.goal=null;else req()}
  const {th,ph,r,tgt,cam}=T3;cam.position.set(tgt.x+r*Math.sin(ph)*Math.cos(th),tgt.y+r*Math.cos(ph),tgt.z+r*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt);
  if(T3.model)T3.model.userData.shadow.visible=cam.position.y>.15;T3.R.render(T3.scene,cam);placePins();
+ /* langsamer Rechner: Auflösung beim Drehen stufenweise senken und merken */
+ const nw=performance.now();if(T3.drag&&T3.lastF&&nw-T3.lastF<250){T3.acc=(T3.acc||16)*.85+(nw-T3.lastF)*.15;if(T3.acc>36&&T3.dpr>.76){T3.dpr=Math.max(.75,T3.dpr-.25);T3.R.setPixelRatio(T3.dpr);T3.acc=18;try{localStorage.setItem('ft_dpr',T3.dpr)}catch(e){}resize3()}}T3.lastF=nw;
 }
 function goTo(o){const g={...o};if(g.th!=null){let d=g.th-T3.th;d=Math.atan2(Math.sin(d),Math.cos(d));g.th=T3.th+d}T3.goal=g;req()}
 const VIEWS={front:{th:0,ph:1.35},back:{th:Math.PI,ph:1.35},left:{th:-Math.PI/2,ph:1.38},right:{th:Math.PI/2,ph:1.38},top:{ph:.14},bottom:{ph:2.9},home:HOME};
 function setModel(v){
  if(!T3.ok)return;const typ=SPEC[v.typ]?v.typ:'vito';
- if(T3.type!==typ){if(T3.model)T3.scene.remove(T3.model);const b=buildCar(typ);T3.model=b.g;T3.meshes=b.meshes;T3.scene.add(b.g);T3.type=typ}
+ if(T3.type!==typ){if(T3.model)T3.scene.remove(T3.model);const b=buildCar(typ);T3.model=b.g;T3.meshes=b.meshes;T3.scene.add(b.g);T3.type=typ;T3.R.shadowMap.needsUpdate=true}
  if(T3.vid!==v.id){T3.vid=v.id;Object.assign(T3,HOME);T3.goal=null}
  if(T3.model.userData.plateKz!==v.kz){T3.model.userData.plateKz=v.kz;for(const p of T3.model.userData.plates){p.material.map.dispose();p.material.map=plateTex(v.kz);p.material.needsUpdate=true}}
  resize3();req();
@@ -1308,10 +1372,10 @@ function buildPins(){
  T3.pinEls=[...box.children];req();
 }
 function placePins(){
- if(!T3.pinEls)return;const el=$('#v3'),w=el.clientWidth,h=el.clientHeight,cp=T3.cam.position;
+ if(!T3.pinEls)return;const el=$('#v3'),w=el.clientWidth,h=el.clientHeight,cp=T3.cam.position,tn=performance.now(),occ=!T3.drag||tn-(T3.occT||0)>250;if(occ)T3.occT=tn;
  T3.pins.forEach((q,i)=>{const e=T3.pinEls[i];if(!e)return;const pp=q.p.clone().addScaledVector(q.n,.015);const s=pp.clone().project(T3.cam);
   e.style.left=((s.x+1)/2*w)+'px';e.style.top=((1-s.y)/2*h)+'px';
-  const dir=pp.clone().sub(cp);const dist=dir.length();T3.ray.set(cp,dir.normalize());const hit=T3.ray.intersectObjects(T3.meshes,false)[0];
+  if(!occ)return;const dir=pp.clone().sub(cp);const dist=dir.length();T3.ray.set(cp,dir.normalize());const hit=T3.ray.intersectObjects(T3.meshes,false)[0];
   e.classList.toggle('hid',q.id!=='tmp'&&!!hit&&hit.distance<dist-.03)});
 }
 function focusD(d){if(!d.n)return;const [x,y,z]=d.n;const o={ph:Math.max(.25,Math.min(1.45,Math.acos(Math.max(-1,Math.min(1,y)))))};if(Math.abs(y)<.85)o.th=Math.atan2(z,x);goTo(o)}
@@ -1333,11 +1397,7 @@ function render(){
 function rSetup(){
  const el=$('#setup');let h='';
  if(lastSave&&me&&!lsHide)h+='<div class="card setup lsc'+(lsRecent()?' warn':'')+'" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1 1 240px"><p class="k" style="margin:0">'+(lsRecent()?'<b style="color:#fbbf24">Achtung:</b> ':'')+lsHtml()+'.'+(lsRecent()?' Vielleicht arbeitet gerade noch jemand daran. Am Ende mit Abgleich speichern, dann geht nichts verloren.':'')+'</p></div><button class="s" data-fa="lsx" style="padding:6px 12px">Ausblenden</button></div>';
- if(restoreSnap)h+='<div class="card setup" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#7a5a12"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">Ungespeicherte Änderungen gefunden</h2><p class="k" style="margin:0">Vom '+esc(fmt(restoreSnap.at))+' auf diesem Gerät, nie in eine Datei gespeichert. Wiederherstellen und danach speichern?</p></div><button class="g" data-fa="rs">Wiederherstellen</button><button class="s" data-fa="rx">Verwerfen</button></div>';
- const empty=!Object.keys(DATA.fahrzeuge).length;
- if(!dirH&&empty)h+='<div class="card setup" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap'+(h?';margin-top:10px':'')+'"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">'+(FSD?'Speicherordner laden':'PDF laden')+'</h2><p class="k" style="margin:0">'+
-  (FSD?'Das Programm lädt immer aus den Dateien im Speicherordner und führt alle Stände zusammen. Jedes <b style="color:#4ade80">Speichern</b> legt dort eine neue Datei an.':'Lade die aktuelle „Fahrzeugtracker.pdf“, dann ist alles wieder da. Am Ende auf <b style="color:#4ade80">Speichern</b>: Der Tracker gleicht vorher noch einmal mit der aktuellen PDF ab und gibt dann die neue aus, mit der du die alte ersetzt.')+'</p></div>'+
-  (FSD&&oldDir?'<button class="g" data-fa="re">Ordner „'+esc(oldDir.name)+'“ laden</button>':'')+(FSD?'<button class="'+(oldDir?'s':'p')+'" data-fa="dir">'+(oldDir?'Anderen Ordner':'Ordner wählen')+'</button>':'')+'<label class="'+(FSD?'s':'p')+'" for="jsonIn">PDF laden</label></div>';
+ if(restoreSnap&&restoreSnap.data)h+='<div class="card setup" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#7a5a12"><div style="flex:1 1 240px"><h2 style="margin:0 0 4px">Ungespeicherte Änderungen gefunden</h2><p class="k" style="margin:0">Vom '+esc(fmt(restoreSnap.at))+' auf diesem Gerät, nie in eine Datei gespeichert. Wiederherstellen und danach speichern?</p></div><button class="g" data-fa="rs">Wiederherstellen</button><button class="s" data-fa="rx">Verwerfen</button></div>';
  el.innerHTML=h;
 }
 function fileModal(){
@@ -1350,7 +1410,7 @@ function fileModal(){
  $('#fmt').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;FMT=b.dataset.fmt;try{localStorage.setItem('ft_fmt',FMT)}catch(x){}$('#fmt').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const a=b.dataset.fa;if(a!=='open')close();
- if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect();else if(a==='lsx'){lsHide=true;rSetup()}else if(a==='rs'&&restoreSnap){try{const j=JSON.parse(restoreSnap.txt);restoreSnap=null;merge(j);changedAt=Date.now();dirty=true;save();render();status();toast('Wiederhergestellt – bitte speichern')}catch(x){restoreSnap=null;render()}}else if(a==='rx'){restoreSnap=null;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});render();status()}});
+ if(a==='open')$('#jsonIn').click();else if(a==='dir')pickFolder();else if(a==='dl')exportCopy();else if(a==='re')reconnect();else if(a==='lsx'){lsHide=true;rSetup()}else if(a==='rs'&&restoreSnap){try{const j=restoreSnap.data,en=restoreSnap.env;restoreSnap=null;if(!j)throw 0;mergeEnv(en);merge(j);changedAt=Date.now();dirty=true;save();render();status();toast('Wiederhergestellt – bitte speichern')}catch(x){restoreSnap=null;render()}}else if(a==='rx'){restoreSnap=null;exportedAt=Date.now();idb('put','exp',exportedAt).catch(()=>{});render();status()}});
 const ruefe=v=>[v.funk,...(v.funkHist||[]).map(h=>h.alt)].filter(Boolean).join(' ');
 function vCard(v){const ds=dOf(v.id);const o=ds.filter(d=>d.status==='o');const ohne=o.filter(d=>!d.sm).length;
  return '<div class="vk'+(v.id===cur&&wide()?' cur':'')+(isTrash(v)?' tr':'')+'"><button class="vm" data-v="'+esc(v.id)+'"><span class="vic">'+(ICON[v.typ]||ICON.vito)+'</span><div class="vt"><b>'+esc(v.kz)+'</b><span class="k">'+esc([v.funk,TYP[v.typ]].filter(Boolean).join(' · '))+'</span><div class="vbs">'+
@@ -1438,7 +1498,7 @@ function trashStep1(v){
 function ownPw(title,text,okLabel,onOk){if(!needName())return;const r=urec(me);
  modal('<h2>'+title+'</h2>'+text+'<label>Dein Passwort</label><input type="password" id="wp" autocomplete="current-password"><div class="prev w" id="wph"></div><div class="row"><button class="s" data-x>Abbrechen</button><button class="p" id="wpo" disabled>'+okLabel+'</button></div>');
  $('#wp').focus();$('#wp').oninput=()=>$('#wpo').disabled=!$('#wp').value;$('#wp').onkeydown=e=>{if(e.key==='Enter'&&$('#wp').value)$('#wpo').click()};
- $('#wpo').onclick=async()=>{if(!r||(await kdf($('#wp').value,r.salt))!==r.hash){$('#wph').textContent='Falsches Passwort';$('#wp').select();return}onOk()}}
+ $('#wpo').onclick=async()=>{if((await unwrapFor(ENV,me,$('#wp').value)).err){$('#wph').textContent='Falsches Passwort';$('#wp').select();return}onOk()}}
 function werkstatt(v){
  if(!v.werk){ownPw('In die Werkstatt?','<p class="k"><b style="color:var(--t)">'+esc(v.kz)+'</b>'+(v.funk?' ('+esc(v.funk)+')':'')+' wird als „in der Werkstatt“ markiert. Zur Bestätigung dein Passwort.</p><label>Bemerkung (optional)</label><input id="wn" placeholder="z. B. Inspektion, Unfallschaden hinten">','In die Werkstatt',()=>{const n=$('#wn').value.trim();
    put('fahrzeuge',v.id,{werk:{at:Date.now(),by:me,funk:v.funk||'',note:n}});log(v,'in die Werkstatt'+(n?': '+n:''));close();toast(v.kz+' ist in der Werkstatt')});return}
@@ -1540,7 +1600,7 @@ let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-l
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  status();render();if(FSD){try{const h=await idb('get','dir');if(h){oldDir=h;
   if((await h.queryPermission({mode:'readwrite'}))==='granted'){dirH=h;await loadFolder(true)}}}catch(e){}}
- gate(()=>{startScreen();render()})})();
+ gate(()=>{login();render()})})();
 /* Zugangsschutz der Anwendung (Passwort als Hash) – einmal pro Browser-Sitzung */
 function gate(next){let ok=false;try{ok=sessionStorage.getItem('ft_gate')==='1'}catch(e){}if(ok)return next();
  const g=$('#gate');g.hidden=false;
