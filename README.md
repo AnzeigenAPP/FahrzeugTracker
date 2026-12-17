@@ -8,7 +8,9 @@ Schäden an Funkstreifenwagen (Mercedes-Benz Vito, Ford S-Max) an einem drehbare
 
 Die Anwendung wird zusammen mit einer `Fahrzeugtracker.pdf` ausgegeben. Beim Start: **Fahrzeugtracker.pdf wählen**, dann Vor- und Nachname und das persönliche Passwort eingeben.
 
-Zugänge legt der Admin unter **Einstellungen → Benutzer** an. Jeder bekommt ein Startpasswort und muss beim ersten Anmelden ein eigenes Passwort festlegen. Selbst registrieren oder ohne Datei starten geht nicht.
+Zugänge legt der Admin unter **Einstellungen → Benutzer** an. Jeder bekommt ein Startpasswort und muss beim ersten Anmelden ein eigenes Passwort festlegen. Selbst registrieren geht nicht.
+
+**Test anmelden:** Auf dem Anmeldebildschirm startet „Test anmelden“ den Tracker ohne Datei, mit zwei Beispielfahrzeugen. Man kann alles ausprobieren, gespeichert wird nichts. Beim Abmelden ist alles wieder weg.
 
 ## Schutz der Daten
 
@@ -30,6 +32,10 @@ Beim Laden zeigt der Tracker, wann die Datei zuletzt gespeichert wurde und von w
 **Tagessicherung:** Beim ersten Speichern eines Tages lädt der Tracker zusätzlich `Fahrzeugtracker_Sicherung_JJJJ-MM-TT.pdf` herunter. Diese Dateien in einem eigenen Ordner sammeln, nicht überschreiben und nicht löschen. Schutz vor Löschen geht nur über die Ordnerrechte der Ablage (IT).
 
 **Datendateien (PDF) niemals in dieses Repository hochladen.** Die Datei `.gitignore` verhindert das.
+
+## 3D-Ansicht
+
+Der Tracker passt die Darstellung an den Rechner an. Auf Rechnern ohne Grafikkarte oder wenn das Drehen ruckelt, schaltet er automatisch auf „Flüssig“. Unter **Einstellungen → 3D-Ansicht** lässt sich das auch fest einstellen (Automatisch, Flüssig, Schön).
 
 ## Technik
 
